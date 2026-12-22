@@ -1,3 +1,4 @@
+import { ChapterBody, type Detail } from "./Chapters";
 import {
   AbsoluteFill,
   Audio,
@@ -16,6 +17,7 @@ type Chapter = {
   label: string;
   layout?: string;
   screenSrc?: string;
+  segments?: { type: string; layout: string; fromMs: number; toMs: number }[];
   startMs: number;
   endMs: number;
 };
@@ -25,8 +27,9 @@ type Overlay = {
   endMs: number;
   src?: string;
   position?: string;
+  value?: number;
 };
-export type PreviewProps = {
+export type PreviewProps = Detail & {
   audio?: string;
   beforeSrc?: string;
   afterSrc?: string;
@@ -460,9 +463,7 @@ export function Preview(props: PreviewProps) {
         ) : ch.id === "image" ? (
           <Compare {...props} startMs={ch.startMs} />
         ) : (
-          <div style={{ margin: "auto", fontSize: 64 }}>
-            {ch.label} · 待确认版式
-          </div>
+          <ChapterBody id={ch.id} d={props} t={ms - ch.startMs} ms={ms} />
         )}
       </AbsoluteFill>
       {audio && <Audio src={staticFile(audio)} />}

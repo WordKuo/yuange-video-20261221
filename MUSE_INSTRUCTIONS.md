@@ -1,6 +1,6 @@
 # 给 Muse 或接手模型的素材替换说明
 
-在仓库的 Yuange-Remotion 目录下操作。当前为 EpisodeHorizontal 横屏界面审样版，已有开场、选题、画面对比。其余四章可以通过 screenSrc 显示整段录屏或图片，留空时仍为待确认版式。请保留原示例、竖屏和 React 源码。只处理获授权的素材，不上传私人文件。
+在仓库的 Yuange-Remotion 目录下操作。当前为 EpisodeHorizontal 横屏界面审样版，七章均有独立版式。请从最新版示例复制配置，保留两条 dataSmash 记录。请保留原示例、竖屏和 React 源码。只处理获授权的素材，不上传私人文件。
 
 ## 最快换脸流程
 
@@ -18,6 +18,8 @@
   "audio": "episodes/01/voice.wav",
   "overlays": [
     {"type":"hostCircle","startMs":0,"endMs":6000,"position":"bottomLeft"},
+    {"type":"dataSmash","startMs":8000,"endMs":12000,"value":693},
+    {"type":"dataSmash","startMs":12000,"endMs":16000,"value":3},
     {"type":"hostCircle","startMs":114000,"endMs":120000,"src":"episodes/01/end.mp4"}
   ]
 }
@@ -50,3 +52,11 @@ npm run studio -- --props=horizontal/01.local.json
 优先用浏览器可解码的 H.264 MP4、PNG、JPG。短片需覆盖指定时段。全片固定 120 秒，30fps。示例时间仅用于定位。换掉模拟内容后再将 isExample 设为 false，手工检查音画同步、榜单、文字长度和来源。校验脚本只查配置和本地路径，无法验证口型或媒体时长。
 
 public/episodes/ 和 horizontal/*.local.json 已加入 Git 忽略。它们仍可能被 Studio、本地预览或打包工具读取。不得把含真人素材的构建目录部署到公开地址。向其他模型提供文件时使用私有工作区。
+
+## 四个新增章节
+
+- 数据复盘。stats 两项的 src 放作品封面或数据截图，留空显示几何封面。overlays 中两项 dataSmash.value 依次为第一、二条播放量。换数字时同步改 cues 文案。示例数字不代表限流结论。
+- 配音。sound.tracks 两项分别填 label、note、amplitudes（0–1 振幅数组，可留空数组）。switchAtMs 相对本章开始，默认 12000。波形只负责显示，实际 A/B 试听须事先混入全片 audio。未准备好真实波形时不要把模拟波形当分析结果。
+- 发布。publish.src 填脱敏截图或录屏可保留左侧三项 steps。若要整页录屏，用 publish 章的 screenSrc，优先级更高。界面不会操作发布。
+- 总结。summary 章 segments 先 bill 后 checklist，时间相对章首。bill.rows 填四项名称与金额，paidAmount 为模拟实付。四条 items 为截图清单。账单始终标为模拟报价。
+- 真实素材接入时保留旧版副本，新建配置。若从三章旧配置迁移，复制旧数据到新版模板对应字段，保留新增章节参数和两条数字叠加。彻底替换示例内容后再关闭 isExample。

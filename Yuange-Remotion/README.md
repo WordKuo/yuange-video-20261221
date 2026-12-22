@@ -46,10 +46,24 @@ npx remotion render DemoPaper out/paper.mp4
 ## 扩展
 从 src/components 导入组件。新场景注册到 src/compositions/Demo.tsx 的 cards，Scene 类型会自动推导。主题在 src/theme.ts。只参考 FredTalk 按表达目的组织组件和单独审片的方式，未打包其媒体或源码。演示中的金额、扫码结果均为示例，组件不会执行真实发布。使用 Remotion 时应遵守其适用许可。
 
-## 横屏界面 · 第一轮审样
+## 横屏界面 · 七章审样
 
-运行 `npm run studio`，选择 EpisodeHorizontal。在第 90、750、2190 帧查看开场、热点雷达及画面对比。其余四章目前仅标明位置。示例数据位于 horizontal/episode.example.json，章节与字幕使用全片毫秒，起点包含、终点不含。示例头像、榜单与模糊效果均用于排版测试。
+运行 `npm run studio`，选择 EpisodeHorizontal。七章依次查看第 90、411、750、1900、2190、2990、3480 帧。第 300、1520、3350 帧分别为第一条播放量、A 轨、模拟账单。示例数据位于 horizontal/episode.example.json，章节与字幕使用全片毫秒，起点包含、终点不含。示例头像、榜单与模糊效果均用于排版测试。
 
 圆形窗使用 overlays 中的 hostCircle，默认 bottomLeft。src 可覆盖全局 hostSrc，两者均缺失则隐藏。文件路径相对于 public/。建议每次展示 3–6 秒。
 
 [给 Muse 的换脸、录屏、字幕与配音接入说明](../MUSE_INSTRUCTIONS.md)
+
+[本地静帧画廊](previews/index.html) 可在解压后双击打开。运行 node horizontal/check.cjs 检查示例，node horizontal/states.cjs 检查组件边界。所有时间均为示例。
+
+| 章节 | 焦点时刻（全片秒，含首尾） | 超过 6 秒的待复核区间 |
+|---|---|---|
+| 开场 | 0 / 6 | 无 |
+| 数据 | 6 / 8 / 12 / 16 / 22 | 无 |
+| 选题 | 22 / 46 | 22–46，待真实雷达录屏 |
+| 配音 | 46 / 58 / 70 | 两段各 12 秒，待真实音频 |
+| 对比 | 70 / 94 | 70–94，待真实对比素材 |
+| 发布 | 94 / 98.5 / 103 / 108 | 无 |
+| 总结 | 108 / 110.8 / 113 / 114 / 114.5 / 120 | 无 |
+
+工程交付为界面，静帧不代表已完成全片节奏或音画同步。

@@ -55,6 +55,10 @@ for (const key of ["chapters", "cues", "overlays"]) {
       check(t.startMs === end, tag + " 章节间存在空档");
       asset(t.screenSrc, tag + ".screenSrc");
     }
+    if (key === "overlays" && t.type === "dataSmash") {
+      check(Number.isFinite(t.value) && t.value >= 0, tag + " 播放量无效");
+      continue;
+    }
     if (key === "overlays") {
       asset(t.src, tag + ".src");
       check(
@@ -92,6 +96,68 @@ check(
         r.trend.every((n) => Number.isFinite(n) && n >= 0 && n <= 100),
     ),
   "榜单需要 1–4 行，trend 应为 0–100 的数值数组",
+);
+const find = (id) => d.chapters.find((c) => c.id === id);
+for (const id of [
+  "hook",
+  "stats",
+  "topic",
+  "sound",
+  "image",
+  "publish",
+  "summary",
+])
+  check(!!find(id), "缺少章节 " + id);
+const metrics = d.overlays.filter((o) => o.type === "dataSmash");
+check(
+  metrics.length === 2 &&
+    metrics.every(
+      (o) =>
+        o.startMs >= find("stats")?.startMs && o.endMs <= find("stats")?.endMs,
+    ) &&
+    metrics[0].endMs <= metrics[1].startMs,
+  "第二章需要两段不重叠的播放量",
+);
+check(d.stats?.length === 2, "stats 需要两项");
+d.stats?.forEach((row, i) => asset(row.src, "stats[" + i + "].src"));
+const sound = find("sound");
+check(
+  d.sound?.tracks?.length === 2 &&
+    d.sound.tracks.every(
+      (t) =>
+        Array.isArray(t.amplitudes) &&
+        t.amplitudes.every((n) => Number.isFinite(n) && n >= 0 && n <= 1),
+    ),
+  "sound.tracks 需要两组 0–1 振幅",
+);
+check(
+  d.sound?.switchAtMs > 0 && d.sound.switchAtMs < sound?.endMs - sound?.startMs,
+  "切轨时间必须在配音章内",
+);
+asset(d.publish?.src, "publish.src");
+check(d.publish?.steps?.length === 3, "发布自查需要三项");
+check(
+  d.bill?.rows?.length === 4 &&
+    d.bill.rows.every((r) => Number.isFinite(r.amount) && r.amount >= 0) &&
+    Number.isFinite(d.bill.paidAmount) &&
+    d.bill.paidAmount >= 0,
+  "检查账单金额",
+);
+check(d.items?.length === 4, "清单需要四项");
+const summary = find("summary"),
+  segments = summary?.segments;
+check(
+  segments?.length === 2 &&
+    segments[0].type === "bill" &&
+    segments[1].type === "checklist" &&
+    segments[0].layout === "data" &&
+    segments[1].layout === "list" &&
+    segments[0].fromMs === 0 &&
+    segments[0].toMs >= 3000 &&
+    segments[0].toMs === segments[1].fromMs &&
+    segments[1].toMs === summary.endMs - summary.startMs &&
+    segments[1].toMs - segments[1].fromMs >= 4500,
+  "检查末章账单和清单的类型、布局与边界",
 );
 if (errors) process.exitCode = 1;
 else console.log("配置、路径与时间范围检查通过。请另行核实媒体时长和口型。");
