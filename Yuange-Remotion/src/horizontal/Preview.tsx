@@ -1,12 +1,12 @@
 import {
   AbsoluteFill,
-  Img,
-  OffthreadVideo,
+  Audio,
   staticFile,
   useCurrentFrame,
   spring,
 } from "remotion";
 import type { CSSProperties } from "react";
+import { Media, Highlight } from "./Media";
 import type { Cue } from "../types";
 const gold = "#ffcf35",
   muted = "#aeb6bf",
@@ -15,6 +15,7 @@ type Chapter = {
   id: string;
   label: string;
   layout?: string;
+  screenSrc?: string;
   startMs: number;
   endMs: number;
 };
@@ -26,6 +27,15 @@ type Overlay = {
   position?: string;
 };
 export type PreviewProps = {
+  audio?: string;
+  beforeSrc?: string;
+  afterSrc?: string;
+  beforeLabel?: string;
+  afterLabel?: string;
+  compareTitle?: string;
+  isExample?: boolean;
+  headline: string[];
+  rows: { title: string; score: number; trend: number[] }[];
   chapters: Chapter[];
   cues: Cue[];
   overlays: Overlay[];
@@ -50,8 +60,7 @@ function Host({
 }) {
   const path = o.src || hostSrc;
   if (!path) return null;
-  const f = frame - o.startMs * 0.03,
-    src = staticFile(path);
+  const f = frame - o.startMs * 0.03;
   const style: CSSProperties = {
     width: "100%",
     height: "100%",
@@ -72,15 +81,11 @@ function Host({
         opacity: Math.min(1, (o.endMs * 0.03 - frame) / 6),
       }}
     >
-      {/\.(mp4|webm|mov)$/i.test(path) ? (
-        <OffthreadVideo muted src={src} style={style} />
-      ) : (
-        <Img src={src} style={style} />
-      )}
+      <Media path={path} style={style} fromMs={o.src ? o.startMs : 0} />
     </div>
   );
 }
-function Hero() {
+function Hero({ headline }: Pick<PreviewProps, "headline">) {
   return (
     <>
       <div
@@ -103,9 +108,9 @@ function Hero() {
           lineHeight: 1.14,
         }}
       >
-        一个人，如何用
+        {headline[0]}
         <br />
-        <span style={{ color: gold }}>AI 做完整条视频？</span>
+        <span style={{ color: gold }}>{headline[1]}</span>
       </div>
       <div style={{ ...pos(408, 765), fontSize: 40, fontWeight: 600 }}>
         选题　<span style={{ color: gold }}>↗</span>　配音　
@@ -180,7 +185,7 @@ function Hero() {
     </>
   );
 }
-function Radar() {
+function Radar({ rows, isExample }: Pick<PreviewProps, "rows" | "isExample">) {
   return (
     <>
       <div style={{ ...pos(82, 143), fontSize: 76, fontWeight: 800 }}>
@@ -207,15 +212,19 @@ function Radar() {
           <span style={{ color: gold }}>◉　</span>热点雷达　
           <span style={{ color: muted, fontSize: 30 }}> /　AI 创作工具</span>
           <span style={{ float: "right", color: muted, fontSize: 32 }}>
-            今日榜单　·　模拟数据
+            今日榜单{isExample ? "　·　模拟数据" : ""}
           </span>
         </div>
         {[
           ["排名", "热门选题", "近 24 小时", "视频潜力分"],
-          ["01", "用一段录音，给整条视频配音", "", "96"],
-          ["02", "让 AI 自动匹配字幕时间轴", "", "88"],
-          ["03", "用一张图生成连续镜头", "", "82"],
-          ["04", "自动整理本周选题清单", "", "75"],
+          ...rows
+            .slice(0, 4)
+            .map((r, i) => [
+              String(i + 1).padStart(2, "0"),
+              r.title,
+              "",
+              String(r.score),
+            ]),
         ].map(([n, t, g, v], i) => (
           <div
             key={n}
@@ -236,13 +245,28 @@ function Radar() {
             {i ? (
               <svg width="245" height="76">
                 <polyline
-                  points={Array.from(
-                    { length: 18 },
-                    (_, j) =>
-                      j * 14 +
-                      "," +
-                      (58 - j * (3.1 - i * 0.35) + Math.sin(i * j * 1.3) * 10),
-                  ).join(" ")}
+                  points={
+                    rows[i - 1].trend?.length
+                      ? rows[i - 1].trend
+                          .map((y, j, arr) =>
+                            [
+                              (j * 242) / Math.max(1, arr.length - 1),
+                              72 - y * 0.68,
+                            ].join(","),
+                          )
+                          .join(" ")
+                      : !isExample
+                        ? ""
+                        : Array.from(
+                            { length: 18 },
+                            (_, j) =>
+                              j * 14 +
+                              "," +
+                              (58 -
+                                j * (3.1 - i * 0.35) +
+                                Math.sin(i * j * 1.3) * 10),
+                          ).join(" ")
+                  }
                   stroke={i === 1 ? gold : "#87a9b7"}
                   strokeWidth="5"
                   fill="none"
@@ -290,11 +314,25 @@ function Radar() {
     </>
   );
 }
-function Compare() {
+function Compare({
+  beforeSrc,
+  afterSrc,
+  beforeLabel,
+  afterLabel,
+  compareTitle,
+  startMs,
+}: PreviewProps & { startMs: number }) {
+  const custom = Boolean(beforeSrc && afterSrc);
   return (
     <>
       <div style={{ ...pos(80, 137), fontSize: 75, fontWeight: 800 }}>
-        同一张脸，<span style={{ color: gold }}>细节差多少？</span>
+        {custom ? (
+          compareTitle
+        ) : (
+          <>
+            同一张脸，<span style={{ color: gold }}>细节差多少？</span>
+          </>
+        )}
       </div>
       {[0, 1].map((i) => (
         <div
@@ -309,13 +347,18 @@ function Compare() {
             background: "#233041",
           }}
         >
-          <Img
-            src={staticFile("horizontal/host.svg")}
-            style={{
-              ...pos(-52, -130),
-              width: 970,
-              filter: i ? "none" : "blur(13px)",
-            }}
+          <Media
+            fromMs={startMs}
+            path={(i ? afterSrc : beforeSrc) || "horizontal/host.svg"}
+            style={
+              custom
+                ? { width: "100%", height: "100%", objectFit: "contain" }
+                : {
+                    ...pos(-52, -130),
+                    width: 970,
+                    filter: i ? "none" : "blur(13px)",
+                  }
+            }
           />
           <div
             style={{
@@ -328,7 +371,13 @@ function Compare() {
               borderRadius: 9,
             }}
           >
-            {i ? "B　清晰示例" : "A　模糊示例"}
+            {custom
+              ? i
+                ? "B　" + afterLabel
+                : "A　" + beforeLabel
+              : i
+                ? "B　清晰示例"
+                : "A　模糊示例"}
           </div>
         </div>
       ))}
@@ -351,7 +400,11 @@ function Compare() {
     </>
   );
 }
-export function Preview({ chapters, cues, overlays, hostSrc }: PreviewProps) {
+export function Preview(props: PreviewProps) {
+  const { chapters, cues, overlays, hostSrc, audio, isExample } = props;
+  if (Boolean(props.beforeSrc) !== Boolean(props.afterSrc))
+    throw new Error("beforeSrc 与 afterSrc 需成对填写");
+
   const frame = useCurrentFrame(),
     ms = (frame * 1000) / 30,
     active = (v: { startMs: number; endMs: number }) =>
@@ -382,7 +435,7 @@ export function Preview({ chapters, cues, overlays, hostSrc }: PreviewProps) {
       >
         <span style={{ color: gold }}>◢ 源哥搞AI</span>　{" "}
         <span style={{ ...mono, color: muted, fontSize: 26 }}>
-          CREATOR LAB　/　界面示例
+          CREATOR LAB{isExample ? "　/　界面示例" : ""}
         </span>
         <span style={{ float: "right" }}>
           <span style={{ color: gold }}>0{chapters.indexOf(ch) + 1}</span> /
@@ -392,18 +445,27 @@ export function Preview({ chapters, cues, overlays, hostSrc }: PreviewProps) {
       <AbsoluteFill
         style={{ transform: "translateX(" + (1 - p) * 30 + "px)", opacity: p }}
       >
-        {ch.layout === "hero" ? (
-          <Hero />
+        {ch.screenSrc ? (
+          <div style={{ ...pos(80, 126), width: 1760, height: 842 }}>
+            <Media
+              path={ch.screenSrc}
+              fromMs={ch.startMs}
+              style={{ width: "100%", height: "100%", objectFit: "contain" }}
+            />
+          </div>
+        ) : ch.layout === "hero" ? (
+          <Hero headline={props.headline} />
         ) : ch.id === "topic" ? (
-          <Radar />
+          <Radar rows={props.rows} isExample={isExample} />
         ) : ch.id === "image" ? (
-          <Compare />
+          <Compare {...props} startMs={ch.startMs} />
         ) : (
           <div style={{ margin: "auto", fontSize: 64 }}>
             {ch.label} · 待确认版式
           </div>
         )}
       </AbsoluteFill>
+      {audio && <Audio src={staticFile(audio)} />}
       {overlays
         .filter(active)
         .map(
@@ -424,16 +486,7 @@ export function Preview({ chapters, cues, overlays, hostSrc }: PreviewProps) {
             lineHeight: "88px",
           }}
         >
-          {cue.text.split(cue.keywords[0]).map((s, i) => (
-            <span key={i}>
-              {i > 0 && (
-                <span style={{ color: gold, fontSize: 68 }}>
-                  {cue.keywords[0]}
-                </span>
-              )}
-              {s}
-            </span>
-          ))}
+          <Highlight {...cue} />
         </div>
       )}
     </AbsoluteFill>

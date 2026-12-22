@@ -51,3 +51,5 @@ npx remotion render DemoPaper out/paper.mp4
 运行 `npm run studio`，选择 EpisodeHorizontal。在第 90、750、2190 帧查看开场、热点雷达及画面对比。其余四章目前仅标明位置。示例数据位于 horizontal/episode.example.json，章节与字幕使用全片毫秒，起点包含、终点不含。示例头像、榜单与模糊效果均用于排版测试。
 
 圆形窗使用 overlays 中的 hostCircle，默认 bottomLeft。src 可覆盖全局 hostSrc，两者均缺失则隐藏。文件路径相对于 public/。建议每次展示 3–6 秒。
+
+[给 Muse 的换脸、录屏、字幕与配音接入说明](../MUSE_INSTRUCTIONS.md)

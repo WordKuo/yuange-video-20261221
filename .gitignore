@@ -6,3 +6,7 @@ out/
 .frames-*/
 voice.mp3
 mix.wav
+
+# Private episode inputs
+/Yuange-Remotion/public/episodes/
+/Yuange-Remotion/horizontal/*.local.json

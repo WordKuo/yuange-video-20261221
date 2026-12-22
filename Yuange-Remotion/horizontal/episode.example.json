@@ -6,43 +6,55 @@
       "label": "开场",
       "layout": "hero",
       "startMs": 0,
-      "endMs": 6000
+      "endMs": 6000,
+      "screenSrc": ""
     },
     {
       "id": "stats",
       "label": "数据复盘",
       "layout": "data",
       "startMs": 6000,
-      "endMs": 22000
+      "endMs": 22000,
+      "screenSrc": ""
     },
     {
       "id": "topic",
       "label": "选题",
       "layout": "stage",
       "startMs": 22000,
-      "endMs": 46000
+      "endMs": 46000,
+      "screenSrc": ""
     },
     {
       "id": "sound",
       "label": "配音",
       "layout": "split",
       "startMs": 46000,
-      "endMs": 70000
+      "endMs": 70000,
+      "screenSrc": ""
     },
     {
       "id": "image",
       "label": "画面对比",
       "layout": "split",
       "startMs": 70000,
-      "endMs": 94000
+      "endMs": 94000,
+      "screenSrc": ""
     },
-    { "id": "publish", "label": "发布", "startMs": 94000, "endMs": 108000 },
+    {
+      "id": "publish",
+      "label": "发布",
+      "startMs": 94000,
+      "endMs": 108000,
+      "screenSrc": ""
+    },
     {
       "id": "summary",
       "label": "总结",
       "layout": "data",
       "startMs": 108000,
-      "endMs": 120000
+      "endMs": 120000,
+      "screenSrc": ""
     }
   ],
   "overlays": [
@@ -52,7 +64,11 @@
       "endMs": 6000,
       "position": "bottomLeft"
     },
-    { "type": "hostCircle", "startMs": 114000, "endMs": 120000 }
+    {
+      "type": "hostCircle",
+      "startMs": 114000,
+      "endMs": 120000
+    }
   ],
   "cues": [
     {
@@ -72,6 +88,36 @@
       "endMs": 76000,
       "text": "同一张图，放大看脸部细节。",
       "keywords": ["脸部细节"]
+    }
+  ],
+  "audio": "",
+  "beforeSrc": "",
+  "afterSrc": "",
+  "beforeLabel": "对比前",
+  "afterLabel": "对比后",
+  "compareTitle": "画面效果对比",
+  "isExample": true,
+  "headline": ["一个人，如何用", "AI 做完整条视频？"],
+  "rows": [
+    {
+      "title": "用一段录音，给整条视频配音",
+      "score": 96,
+      "trend": []
+    },
+    {
+      "title": "让 AI 自动匹配字幕时间轴",
+      "score": 88,
+      "trend": []
+    },
+    {
+      "title": "用一张图生成连续镜头",
+      "score": 82,
+      "trend": []
+    },
+    {
+      "title": "自动整理本周选题清单",
+      "score": 75,
+      "trend": []
     }
   ]
 }
