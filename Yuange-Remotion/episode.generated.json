@@ -1,0 +1,186 @@
+{
+  "brand": "源哥搞AI",
+  "theme": "paper",
+  "audio": "pulse.wav",
+  "scenes": [
+    {
+      "label": "声音实验",
+      "kind": "HookTitle",
+      "props": {
+        "lines": [
+          "停，别划。",
+          "这是 AI 克隆声"
+        ],
+        "keywords": [
+          "AI"
+        ],
+        "sub": "你听到的声音，来自我的声音样本。",
+        "wave": {
+          "label": "AI 克隆声　/　声波示意"
+        }
+      }
+    },
+    {
+      "label": "团队分工",
+      "heading": "以前，要四个人",
+      "kind": "PeopleCard",
+      "props": {
+        "roles": [
+          "编导",
+          "配音",
+          "剪辑",
+          "运营"
+        ]
+      }
+    },
+    {
+      "label": "工作方式",
+      "heading": "一个人，也能组队",
+      "kind": "CompareCard",
+      "props": {
+        "sides": [
+          {
+            "title": "以前",
+            "value": "4 人",
+            "note": "分工协作"
+          },
+          {
+            "title": "现在",
+            "value": "我 + AI",
+            "note": "独立完成"
+          }
+        ],
+        "join": "→",
+        "winner": 1
+      }
+    },
+    {
+      "label": "制作流程",
+      "heading": "四步做完一条视频",
+      "kind": "FlowCard",
+      "props": {
+        "steps": [
+          {
+            "title": "选题",
+            "note": "AI 从候选话题里挑一个"
+          },
+          {
+            "title": "配音",
+            "note": "用我的声音读出文案"
+          },
+          {
+            "title": "画面",
+            "note": "跟着配音生成分镜"
+          },
+          {
+            "title": "发布",
+            "note": "AI 上传成片"
+          }
+        ]
+      }
+    },
+    {
+      "label": "扫码确认",
+      "heading": "我只扫了个码",
+      "kind": "PhoneCard",
+      "props": {
+        "title": "扫码成功",
+        "detail": "已确认本次发布"
+      }
+    },
+    {
+      "label": "成本清单",
+      "heading": "这条视频花了多少？",
+      "kind": "BillCard",
+      "props": {
+        "currency": "¥",
+        "rows": [
+          {
+            "label": "选题",
+            "amount": 0
+          },
+          {
+            "label": "声音克隆",
+            "amount": 0
+          },
+          {
+            "label": "动画渲染",
+            "amount": 0
+          },
+          {
+            "label": "上传",
+            "amount": 0
+          }
+        ],
+        "totalLabel": "合计"
+      }
+    },
+    {
+      "label": "下集预告",
+      "kind": "VerdictTitle",
+      "props": {
+        "title": "选题，交给 AI",
+        "preview": "明天拆第一步，看看它怎么选",
+        "cta": "扣 1，我挨个回"
+      }
+    }
+  ],
+  "cues": [
+    {
+      "text": "停，别划。你听到的声音，是 AI 克隆我的。",
+      "keywords": [
+        "AI 克隆"
+      ],
+      "startMs": 0,
+      "endMs": 4000
+    },
+    {
+      "text": "以前一条视频，要四个人干：编导、配音、剪辑、运营。",
+      "keywords": [
+        "四个人"
+      ],
+      "startMs": 4000,
+      "endMs": 8000
+    },
+    {
+      "text": "现在我加一个 AI，就是一个团队。",
+      "keywords": [
+        "一个团队"
+      ],
+      "startMs": 8000,
+      "endMs": 12000
+    },
+    {
+      "text": "选题 AI 挑，配音 AI 克隆，画面 AI 生成，发布 AI 上传。",
+      "keywords": [
+        "AI"
+      ],
+      "startMs": 12000,
+      "endMs": 16000
+    },
+    {
+      "text": "我只扫了个码。",
+      "keywords": [
+        "扫了个码"
+      ],
+      "startMs": 16000,
+      "endMs": 20000
+    },
+    {
+      "text": "而且，一分钱没花。",
+      "keywords": [
+        "一分钱没花"
+      ],
+      "startMs": 20000,
+      "endMs": 24000
+    },
+    {
+      "text": "明天拆第一步：怎么让 AI 找选题。扣 1，我挨个回。",
+      "keywords": [
+        "扣 1"
+      ],
+      "startMs": 24000,
+      "endMs": 28000
+    }
+  ]
+}

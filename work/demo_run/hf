@@ -1,0 +1,6 @@
+export npm_config_offline=true
+export PATH="$PWD/work/film/node_modules/@ffprobe-installer/darwin-x64:$PATH"
+export HYPERFRAMES_BROWSER_PATH="$HOME/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-x64/chrome-headless-shell"
+export DO_NOT_TRACK=1
+cd work/demo_run || exit
+node ~/.codex/skills/hyperframes/scripts/plugin-cli.mjs "$@"

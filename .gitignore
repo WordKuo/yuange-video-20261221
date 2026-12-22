@@ -1,0 +1,8 @@
+node_modules/
+.env*
+*.log
+.DS_Store
+out/
+.frames-*/
+voice.mp3
+mix.wav
