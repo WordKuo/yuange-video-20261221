@@ -1,0 +1,77 @@
+{
+  "hostSrc": "horizontal/host.svg",
+  "chapters": [
+    {
+      "id": "hook",
+      "label": "开场",
+      "layout": "hero",
+      "startMs": 0,
+      "endMs": 6000
+    },
+    {
+      "id": "stats",
+      "label": "数据复盘",
+      "layout": "data",
+      "startMs": 6000,
+      "endMs": 22000
+    },
+    {
+      "id": "topic",
+      "label": "选题",
+      "layout": "stage",
+      "startMs": 22000,
+      "endMs": 46000
+    },
+    {
+      "id": "sound",
+      "label": "配音",
+      "layout": "split",
+      "startMs": 46000,
+      "endMs": 70000
+    },
+    {
+      "id": "image",
+      "label": "画面对比",
+      "layout": "split",
+      "startMs": 70000,
+      "endMs": 94000
+    },
+    { "id": "publish", "label": "发布", "startMs": 94000, "endMs": 108000 },
+    {
+      "id": "summary",
+      "label": "总结",
+      "layout": "data",
+      "startMs": 108000,
+      "endMs": 120000
+    }
+  ],
+  "overlays": [
+    {
+      "type": "hostCircle",
+      "startMs": 0,
+      "endMs": 6000,
+      "position": "bottomLeft"
+    },
+    { "type": "hostCircle", "startMs": 114000, "endMs": 120000 }
+  ],
+  "cues": [
+    {
+      "startMs": 0,
+      "endMs": 6000,
+      "text": "没团队，没预算，怎么做视频？",
+      "keywords": ["怎么做视频"]
+    },
+    {
+      "startMs": 22000,
+      "endMs": 28000,
+      "text": "选题第一步，先看视频潜力分。",
+      "keywords": ["视频潜力分"]
+    },
+    {
+      "startMs": 70000,
+      "endMs": 76000,
+      "text": "同一张图，放大看脸部细节。",
+      "keywords": ["脸部细节"]
+    }
+  ]
+}

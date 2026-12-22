@@ -1,9 +1,20 @@
+import { Preview } from "./horizontal/Preview";
+import horizontal from "../horizontal/episode.example.json";
 import { Composition } from "remotion";
 import { Demo, type DemoProps } from "./compositions/Demo";
 import { defaults, gallery } from "./examples";
 export function Root() {
   return (
     <>
+      <Composition
+        id="EpisodeHorizontal"
+        component={Preview}
+        defaultProps={horizontal}
+        width={1920}
+        height={1080}
+        fps={30}
+        durationInFrames={3600}
+      />
       {Object.entries<DemoProps>({
         DemoDark: defaults,
         DemoPaper: { ...defaults, theme: "paper" },

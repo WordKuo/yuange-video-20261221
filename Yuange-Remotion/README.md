@@ -45,3 +45,9 @@ npx remotion render DemoPaper out/paper.mp4
 
 ## 扩展
 从 src/components 导入组件。新场景注册到 src/compositions/Demo.tsx 的 cards，Scene 类型会自动推导。主题在 src/theme.ts。只参考 FredTalk 按表达目的组织组件和单独审片的方式，未打包其媒体或源码。演示中的金额、扫码结果均为示例，组件不会执行真实发布。使用 Remotion 时应遵守其适用许可。
+
+## 横屏界面 · 第一轮审样
+
+运行 `npm run studio`，选择 EpisodeHorizontal。在第 90、750、2190 帧查看开场、热点雷达及画面对比。其余四章目前仅标明位置。示例数据位于 horizontal/episode.example.json，章节与字幕使用全片毫秒，起点包含、终点不含。示例头像、榜单与模糊效果均用于排版测试。
+
+圆形窗使用 overlays 中的 hostCircle，默认 bottomLeft。src 可覆盖全局 hostSrc，两者均缺失则隐藏。文件路径相对于 public/。建议每次展示 3–6 秒。
