@@ -169,5 +169,22 @@ if (d.compareFocus) {
     "compareFocus 需要 0–1 坐标和 1–2 的缩放倍数",
   );
 }
+if (d.showExampleLabels != null)
+  check(
+    typeof d.showExampleLabels === "boolean",
+    "showExampleLabels 应为布尔值",
+  );
+if (d.isExample === false) {
+  for (const [id, ready] of [
+    ["stats", d.stats?.every((x) => x.src)],
+    ["image", d.beforeSrc && d.afterSrc],
+    ["publish", d.publish?.src],
+  ])
+    check(find(id)?.screenSrc || ready, id + " 正式模式缺少素材");
+  check(
+    !d.cues.some((c) => /模拟|示例|示意/.test(c.text)),
+    "正式模式仍有示例字幕，请改写",
+  );
+}
 if (errors) process.exitCode = 1;
 else console.log("配置、路径与时间范围检查通过。请另行核实媒体时长和口型。");

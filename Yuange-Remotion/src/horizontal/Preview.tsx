@@ -39,6 +39,7 @@ export type PreviewProps = Detail & {
   compareTitle?: string;
   compareFocus?: { x: number; y: number; scale: number };
   isExample?: boolean;
+  showExampleLabels?: boolean;
   headline: string[];
   rows: { title: string; score: number; trend: number[] }[];
   chapters: Chapter[];
@@ -70,18 +71,23 @@ function Host({
     width: "100%",
     height: "100%",
     objectFit: "cover",
+    objectPosition: "50% 25%",
+    filter:
+      path.includes("host.svg") || path.startsWith("data:image/svg")
+        ? "grayscale(1)"
+        : undefined,
   };
   return (
     <div
       style={{
-        ...pos(o.position === "bottomRight" ? 1560 : 40, 660),
-        width: 320,
-        height: 320,
+        ...pos(o.position === "bottomRight" ? 1576 : 64, 684),
+        width: 280,
+        height: 280,
         borderRadius: "50%",
-        border: "3px solid " + gold,
+        border: "3px solid #ffffff30",
         boxSizing: "border-box",
         overflow: "hidden",
-        boxShadow: "0 18px 55px #000a",
+        boxShadow: "0 16px 48px rgba(0,0,0,0.5)",
         transform: "scale(" + (0.8 + 0.2 * pop(f)) + ")",
         opacity: Math.min(1, (o.endMs * 0.03 - frame) / 6),
       }}
@@ -99,21 +105,21 @@ function Hero({ headline, t }: { headline: string[]; t: number }) {
           ...pos(100, 199),
           ...slide(t, 0, -60),
           fontSize: 38,
-          color: gold,
+          color: muted,
           fontWeight: 700,
           letterSpacing: 6,
         }}
       >
-        01 — 个人创作实录
+        个人创作实录
       </div>
       <div
         style={{
-          ...pos(88, 282),
+          ...pos(88, 300),
           ...slide(t, 90, -100),
           fontWeight: 900,
-          letterSpacing: -6,
-          fontSize: 140,
-          lineHeight: 1.14,
+          letterSpacing: "-0.01em",
+          fontSize: 130,
+          lineHeight: 1.05,
         }}
       >
         {headline[0]}
@@ -136,9 +142,9 @@ function Hero({ headline, t }: { headline: string[]; t: number }) {
           fontWeight: 600,
         }}
       >
-        选题　<span style={{ color: gold }}>↗</span>　配音　
-        <span style={{ color: gold }}>↗</span>　画面　
-        <span style={{ color: gold }}>↗</span>　发布
+        选题　<span style={{ color: muted }}>↗</span>　配音　
+        <span style={{ color: muted }}>↗</span>　画面　
+        <span style={{ color: muted }}>↗</span>　发布
       </div>
       <svg
         style={pos(1160, 110)}
@@ -153,7 +159,7 @@ function Hero({ headline, t }: { headline: string[]; t: number }) {
             cy="372"
             r={r}
             fill="none"
-            stroke={gold}
+            stroke="#88939e"
             strokeOpacity={0.22 + i * 0.13}
             strokeWidth={i === 1 ? 16 : 2}
             strokeDasharray={i === 1 ? "2 12" : "none"}
@@ -164,7 +170,7 @@ function Hero({ headline, t }: { headline: string[]; t: number }) {
           cy="372"
           r="261"
           fill="none"
-          stroke={gold}
+          stroke="#88939e"
           strokeWidth="8"
           strokeDasharray="1080 600"
           transform={"rotate(" + (-96 + phase * 320) + " 374 372)"}
@@ -173,7 +179,7 @@ function Hero({ headline, t }: { headline: string[]; t: number }) {
           cx="374"
           cy="372"
           r={186 + 6 * Math.sin(t * 0.006)}
-          fill={gold}
+          fill="#d5dbe0"
         />
         <path
           d="M329 289L468 372 329 455Z"
@@ -207,7 +213,7 @@ function Hero({ headline, t }: { headline: string[]; t: number }) {
                 y={654 - h / 2}
                 width="4"
                 height={h}
-                fill={i < phase * 70 ? gold : muted}
+                fill={i < phase * 70 ? "#f6f8fa" : muted}
               />
             );
           })}
@@ -228,11 +234,11 @@ function Radar({
   const phase =
     t < 5900 ? 0 : t < 11100 ? 1 : t < 16200 ? 2 : t < 20500 ? 3 : 4;
   const box = [
-    [1430, 493, 185, 82],
-    [1038, 493, 294, 82],
-    [289, 493, 725, 82],
-    [1430, 493, 185, 82],
-    [289, 493, 725, 82],
+    [1420, 453, 185, 82],
+    [1028, 453, 294, 82],
+    [279, 453, 725, 82],
+    [1420, 453, 185, 82],
+    [279, 453, 725, 82],
   ];
   const rect = box[0].map((n, i) =>
     [5900, 11100, 16200, 20500].reduce(
@@ -248,28 +254,36 @@ function Radar({
 
   return (
     <>
-      <div style={{ ...pos(82, 143), fontSize: 76, fontWeight: 800 }}>
-        选题先看<span style={{ color: gold }}>潜力分</span>
+      <div
+        style={{
+          ...pos(82, 157),
+          fontSize: 76,
+          lineHeight: 1.05,
+          letterSpacing: "-0.01em",
+          fontWeight: 800,
+        }}
+      >
+        选题先看潜力分
       </div>
       <div
         style={{
-          ...pos(84, 290),
+          ...pos(84, 271),
           width: 1746,
           background: "#191f25",
-          borderRadius: 26,
+          borderRadius: 12,
           border: "2px solid #363e45",
-          paddingBottom: 30,
+          paddingBottom: 40,
         }}
       >
         <div
           style={{
-            padding: "28px 50px",
+            padding: "20px 40px",
             fontSize: 36,
             fontWeight: 700,
             borderBottom: "1px solid #47505a",
           }}
         >
-          <span style={{ color: gold }}>◉　</span>热点雷达　
+          <span style={{ color: muted }}>◉　</span>热点雷达　
           <span style={{ color: muted, fontSize: 30 }}> /　AI 创作工具</span>
           <span style={{ float: "right", color: muted, fontSize: 32 }}>
             今日榜单{isExample ? "　·　模拟数据" : ""}
@@ -289,14 +303,14 @@ function Radar({
           <div
             key={n}
             style={{
-              height: i ? 112 : 83,
+              height: i ? 120 : 76,
               ...slide(t, i * 105, 0, 50),
               display: "grid",
               gridTemplateColumns: "175px 740px 380px 1fr",
               alignItems: "center",
-              paddingLeft: 50,
-              background: i === 1 ? "#393423" : "transparent",
-              color: i === 1 ? gold : i ? "white" : muted,
+              paddingLeft: 40,
+              background: i === 1 ? "#242a31" : "transparent",
+              color: i ? "white" : muted,
               fontSize: i ? 38 : 32,
               fontWeight: i ? 600 : 500,
             }}
@@ -305,6 +319,8 @@ function Radar({
             <span
               style={{
                 transformOrigin: "left center",
+                color:
+                  i === 1 && (phase === 2 || phase === 4) ? gold : undefined,
                 transform:
                   i === 1 && (phase === 2 || phase === 4)
                     ? "scale(" + (1 + zoom) + ")"
@@ -350,7 +366,7 @@ function Radar({
                                 Math.sin(i * j * 1.3) * 10),
                           ).join(" ")
                   }
-                  stroke={i === 1 ? gold : "#87a9b7"}
+                  stroke={i === 1 && phase === 1 ? gold : "#8995a0"}
                   strokeWidth="5"
                   fill="none"
                 />
@@ -367,7 +383,9 @@ function Radar({
                     : undefined,
                 textAlign: "center",
                 fontSize: i ? 52 : 32,
-                borderRadius: 14,
+                color:
+                  i === 1 && (phase === 0 || phase === 3) ? gold : undefined,
+                borderRadius: 12,
               }}
             >
               {v}
@@ -376,34 +394,32 @@ function Radar({
         ))}
         <div
           style={{
-            ...pos(rect[0] - 84, rect[1] - 290),
+            ...pos(rect[0] - 84, rect[1] - 271),
             width: rect[2],
             height: rect[3],
             border: "4px solid " + gold,
-            borderRadius: 15,
+            borderRadius: 12,
             opacity: ease(t, 800),
-            boxShadow: "0 0 22px #ffcf3530",
           }}
         />
         <Pointer
           t={t}
           stops={[
             [0, 620, 574],
-            [2250, 1510, 263],
-            [6300, 1220, 265],
-            [11500, 853, 265],
-            [16600, 1510, 263],
-            [20900, 853, 265],
+            [2250, 1500, 243],
+            [6300, 1210, 245],
+            [11500, 843, 245],
+            [16600, 1500, 243],
+            [20900, 843, 245],
           ]}
           clicks={[2320, 6500, 11700, 16800, 21000]}
         />
       </div>
       <div
         style={{
-          ...pos(1250, 176),
-          transform: "rotate(-3deg)",
-          background: gold,
-          color: ink,
+          ...pos(1250, 157),
+          background: "#252b32",
+          color: "#e1e6ea",
           fontSize: 38,
           fontWeight: 800,
           padding: "15px 36px",
@@ -453,14 +469,16 @@ function Compare({
     "%";
   return (
     <>
-      <div style={{ ...pos(80, 137), fontSize: 75, fontWeight: 800 }}>
-        {custom ? (
-          compareTitle
-        ) : (
-          <>
-            同一张脸，<span style={{ color: gold }}>细节差多少？</span>
-          </>
-        )}
+      <div
+        style={{
+          ...pos(80, 158),
+          fontSize: 75,
+          lineHeight: 1.05,
+          letterSpacing: "-0.01em",
+          fontWeight: 800,
+        }}
+      >
+        {custom ? compareTitle : <>同一张脸，细节差多少？</>}
       </div>
       {[0, 1].map((i) => (
         <div
@@ -472,8 +490,8 @@ function Compare({
             width: 866,
             height: 650,
             overflow: "hidden",
-            borderRadius: 22,
-            border: "3px solid " + (i ? gold : "#56606a"),
+            borderRadius: 12,
+            border: "2px solid rgba(255,255,255,.12)",
             background: "#233041",
           }}
         >
@@ -494,7 +512,7 @@ function Compare({
                   : {
                       ...pos(-52, -130),
                       width: 970,
-                      filter: i ? "none" : "blur(13px)",
+                      filter: i ? "grayscale(1)" : "grayscale(1) blur(13px)",
                     }
               }
             />
@@ -505,10 +523,10 @@ function Compare({
               opacity: 1 - mix,
               fontSize: 32,
               padding: "10px 24px",
-              background: i ? gold : ink,
-              color: i ? ink : "white",
+              background: "#171c23ee",
+              color: "white",
               fontWeight: 800,
-              borderRadius: 9,
+              borderRadius: 12,
             }}
           >
             {custom
@@ -525,8 +543,10 @@ function Compare({
         style={{
           ...pos(902, 550),
           opacity: (1 - mix) * ease(t, 350),
-          background: gold,
-          color: ink,
+          background: "#232931",
+          color: gold,
+          border: "2px solid " + gold,
+          boxSizing: "border-box",
           width: 116,
           lineHeight: "116px",
           textAlign: "center",
@@ -547,7 +567,7 @@ function Compare({
               opacity: mix,
               width: 380,
               textAlign: "center",
-              color: i ? gold : "#fff",
+              color: "#fff",
               fontSize: 44,
               fontWeight: 800,
             }}
@@ -563,7 +583,6 @@ function Compare({
             width: 5,
             background: gold,
             opacity: mix,
-            boxShadow: "0 0 12px #0009",
           }}
         >
           <div
@@ -587,7 +606,7 @@ function Compare({
         <div
           style={{
             ...pos(1580, 168),
-            color: gold,
+            color: muted,
             fontSize: 42,
             fontWeight: 800,
           }}
@@ -599,7 +618,14 @@ function Compare({
   );
 }
 export function Preview(props: PreviewProps) {
-  const { chapters, cues, overlays, hostSrc, audio, isExample } = props;
+  const { chapters, cues, overlays, hostSrc, audio } = props;
+  const isExample =
+    props.isExample !== false && props.showExampleLabels !== false;
+  const realHost = (path?: string) =>
+    !!path &&
+    !path.endsWith("horizontal/host.svg") &&
+    !path.startsWith("data:image/svg");
+  const view = { ...props, isExample };
   if (Boolean(props.beforeSrc) !== Boolean(props.afterSrc))
     throw new Error("beforeSrc 与 afterSrc 需成对填写");
 
@@ -611,6 +637,15 @@ export function Preview(props: PreviewProps) {
     cue = cues.find(active);
   if (!ch) return null;
   const t = ms - ch.startMs;
+  const needsMedia =
+    !isExample &&
+    !realHost(ch.screenSrc) &&
+    ((ch.id === "image" &&
+      (!realHost(props.beforeSrc) || !realHost(props.afterSrc))) ||
+      (ch.id === "publish" && !realHost(props.publish.src)) ||
+      (ch.id === "stats" && props.stats.some((item) => !realHost(item.src))) ||
+      (props.isExample !== false &&
+        ["topic", "sound", "summary"].includes(ch.id)));
   const p = pop(frame - ch.startMs * 0.03);
   const direction = chapters.indexOf(ch) % 2 ? 1 : -1;
   const leave = ease(ms, ch.endMs - 230, 230);
@@ -620,27 +655,23 @@ export function Preview(props: PreviewProps) {
         fontFamily: '"Noto Sans SC Variable",sans-serif',
         color: "white",
         background:
-          "radial-gradient(circle at 80% 34%,#ffcd3018,transparent 43%),linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px),#101418",
-        backgroundSize: "auto,56px 56px,56px 56px,auto",
+          "radial-gradient(ellipse at 78% 35%,#292928 0%,#111417 65%)",
+        fontVariantNumeric: "tabular-nums",
       }}
     >
       <div
         style={{
-          ...pos(80, 36),
+          ...pos(80, 54),
           width: 1760,
-          borderBottom: "1px solid #ffffff44",
+          borderBottom: "1px solid #ffffff1f",
           paddingBottom: 18,
           fontSize: 34,
           fontWeight: 700,
         }}
       >
-        <span style={{ color: gold }}>◢ 源哥搞AI</span>　{" "}
-        <span style={{ ...mono, color: muted, fontSize: 26 }}>
-          CREATOR LAB{isExample ? "　/　界面示例" : ""}
-        </span>
-        <span style={{ float: "right" }}>
-          <span style={{ color: gold }}>0{chapters.indexOf(ch) + 1}</span> /
-          07　{ch.label}
+        <span>源哥搞AI</span>
+        <span style={{ float: "right", ...mono, color: muted }}>
+          0{chapters.indexOf(ch) + 1} / 07
         </span>
       </div>
       <AbsoluteFill
@@ -650,7 +681,11 @@ export function Preview(props: PreviewProps) {
           opacity: p * (1 - leave * 0.88),
         }}
       >
-        {ch.screenSrc ? (
+        {needsMedia ? (
+          <div style={{ margin: "auto", fontSize: 48, color: muted }}>
+            {ch.label} · 请接入真实素材
+          </div>
+        ) : ch.screenSrc && (isExample || realHost(ch.screenSrc)) ? (
           <div style={{ ...pos(80, 126), width: 1760, height: 842 }}>
             <Media
               path={ch.screenSrc}
@@ -670,9 +705,9 @@ export function Preview(props: PreviewProps) {
       </AbsoluteFill>
       <div
         style={{
-          ...pos(80, 104),
+          ...pos(80, 121),
           height: 4,
-          background: gold,
+          background: "#9ba5af",
           width: (1760 * t) / (ch.endMs - ch.startMs),
         }}
       />
@@ -690,8 +725,8 @@ export function Preview(props: PreviewProps) {
             style={{
               width: 100,
               height: 855,
-              background: "linear-gradient(90deg,transparent,#ffcf3530)",
-              borderRight: "4px solid #ffcf35",
+              background: "linear-gradient(90deg,transparent,#ffffff12)",
+              borderRight: "2px solid #ffffff60",
               transform:
                 "translateX(" +
                 (-240 +
@@ -707,27 +742,32 @@ export function Preview(props: PreviewProps) {
         .filter(active)
         .map(
           (o) =>
-            o.type === "hostCircle" && (
+            o.type === "hostCircle" &&
+            (isExample || realHost(o.src || hostSrc)) && (
               <Host key={o.startMs} o={o} frame={frame} hostSrc={hostSrc} />
             ),
         )}
-      {cue && (
-        <div
-          style={{
-            ...pos(0, 992),
-            transform:
-              "translateY(" + (1 - pop((ms - cue.startMs) * 0.03)) * 18 + "px)",
-            width: 1920,
-            background: "#030405",
-            fontWeight: 800,
-            fontSize: 60,
-            textAlign: "center",
-            lineHeight: "88px",
-          }}
-        >
-          <Highlight {...cue} />
-        </div>
-      )}
+      {cue &&
+        !needsMedia &&
+        (isExample || !/(模拟|示例|示意)/.test(cue.text)) && (
+          <div
+            style={{
+              ...pos(0, 992),
+              transform:
+                "translateY(" +
+                (1 - pop((ms - cue.startMs) * 0.03)) * 18 +
+                "px)",
+              width: 1920,
+              background: "#030405",
+              fontWeight: 800,
+              fontSize: 52,
+              textAlign: "center",
+              lineHeight: "88px",
+            }}
+          >
+            <Highlight {...cue} />
+          </div>
+        )}
     </AbsoluteFill>
   );
 }

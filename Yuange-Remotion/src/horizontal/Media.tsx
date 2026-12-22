@@ -30,7 +30,7 @@ export function Highlight({
     const word = words.find((w) => text.startsWith(w, i));
     if (word) {
       nodes.push(
-        <span key={i} style={{ color: "#ffcf35", fontSize: 68 }}>
+        <span key={i} style={{ color: "#fff", fontWeight: 900, fontSize: 62 }}>
           {word}
         </span>,
       );

@@ -54,7 +54,7 @@ export function Pointer({
             height: 130,
             left: -65,
             top: -65,
-            border: "5px solid #ffcf35",
+            border: "5px solid #ffffff99",
             borderRadius: "50%",
             opacity: 1 - r,
             transform: "scale(" + (0.15 + r) + ")",
@@ -68,7 +68,6 @@ export function Pointer({
         style={{
           transformOrigin: "0 0",
           transform: "scale(" + (1 - 0.22 * dip) + ")",
-          filter: "drop-shadow(1px 4px 5px #0007)",
         }}
       >
         <path

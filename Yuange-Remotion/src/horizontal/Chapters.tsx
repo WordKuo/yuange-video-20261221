@@ -7,7 +7,7 @@ const gold = "#ffcf35",
   white = "#fafafa",
   gray = "#aeb6bf",
   black = "#111417",
-  line = "#394149";
+  line = "rgba(255,255,255,0.12)";
 const at = (left: number, top: number): CSSProperties => ({
   position: "absolute",
   left,
@@ -15,7 +15,7 @@ const at = (left: number, top: number): CSSProperties => ({
 });
 const mono: CSSProperties = { fontFamily: "monospace", letterSpacing: 2 };
 const panel: CSSProperties = {
-  borderRadius: 26,
+  borderRadius: 12,
   background: "#1b2026",
   border: "2px solid " + line,
   boxSizing: "border-box",
@@ -48,8 +48,16 @@ function Stats({ d, t, ms }: Args) {
   const metric = metrics[focus];
   return (
     <>
-      <div style={{ ...at(92, 148), fontSize: 76, fontWeight: 900 }}>
-        两条视频，<span style={{ color: gold }}>两种结果</span>
+      <div
+        style={{
+          ...at(92, 164),
+          fontSize: 76,
+          lineHeight: 1.05,
+          letterSpacing: "-0.01em",
+          fontWeight: 900,
+        }}
+      >
+        两条视频，两种结果
       </div>
       {d.stats.map(({ label, src }, i) => {
         const active = focus === i;
@@ -64,12 +72,12 @@ function Stats({ d, t, ms }: Args) {
           <div
             key={i}
             style={{
-              ...at(128 + i * 337, 330 - i * 20),
+              ...at(140 + i * 336, 338 - i * 20),
               ...panel,
-              width: 340,
-              height: 534,
+              width: 306,
+              height: 544,
               overflow: "hidden",
-              border: active ? "5px solid " + gold : "3px solid #545c67",
+              border: active ? "3px solid #ffffff70" : "2px solid " + line,
               opacity: arrival,
               transform:
                 "translateY(" +
@@ -80,7 +88,7 @@ function Stats({ d, t, ms }: Args) {
                 (1 + 0.06 * lift) +
                 ")",
               zIndex: active ? 2 : 1,
-              boxShadow: "0 24px 42px #0008",
+              boxShadow: "0 16px 48px rgba(0,0,0,0.5)",
             }}
           >
             {src ? (
@@ -89,40 +97,20 @@ function Stats({ d, t, ms }: Args) {
                 style={{ width: "100%", height: "100%", objectFit: "contain" }}
               />
             ) : (
-              <svg width="100%" height="100%" viewBox="0 0 340 534">
-                <rect
-                  width="340"
-                  height="534"
-                  fill={i ? "#292540" : "#103e49"}
-                />
-                {Array.from({ length: 25 }, (_, k) =>
-                  i ? (
-                    <rect
-                      key={k}
-                      x={25 + k * 5}
-                      y={89 + k * 5}
-                      width={290 - k * 10}
-                      height={290 - k * 10}
-                      rx={k + 3}
-                      fill="none"
-                      stroke="#bcabff"
-                      transform={"rotate(" + k * 4 + " 170 234)"}
-                    />
-                  ) : (
-                    <circle
-                      key={k}
-                      cx={238 - k * 3}
-                      cy={294 - k * 4}
-                      r={210 - k * 6}
-                      fill="none"
-                      stroke="#6fecdb"
-                      strokeWidth={2}
-                    />
-                  ),
-                )}
-                <circle cx="170" cy="236" r="64" fill="#0b101acc" />
-                <path d="M154 203L204 236 154 269Z" fill="white" />
-              </svg>
+              <div
+                style={{
+                  height: "100%",
+                  background: "#20252c",
+                  display: "grid",
+                  placeContent: "center",
+                  color: gray,
+                  textAlign: "center",
+                  fontSize: 32,
+                }}
+              >
+                竖屏封面
+                <br />9 × 16
+              </div>
             )}
             <div
               style={{
@@ -130,7 +118,7 @@ function Stats({ d, t, ms }: Args) {
                 ...mono,
                 fontSize: 26,
                 padding: "6px 14px",
-                borderRadius: 9,
+                borderRadius: 12,
                 background: black,
               }}
             >
@@ -219,8 +207,16 @@ function Sound({ d, t }: Args) {
   const duration = d.chapters.find((c) => c.id === "sound")!;
   return (
     <>
-      <div style={{ ...at(84, 146), fontSize: 76, fontWeight: 900 }}>
-        同一句话，<span style={{ color: gold }}>听停顿</span>
+      <div
+        style={{
+          ...at(84, 164),
+          fontSize: 76,
+          lineHeight: 1.05,
+          letterSpacing: "-0.01em",
+          fontWeight: 900,
+        }}
+      >
+        同一句话，听停顿
       </div>
       <div style={{ ...at(1385, 198), fontSize: 31, color: gray }}>
         {d.isExample ? "示例波形　/　" : "波形对比　/　"}A → B
@@ -244,11 +240,6 @@ function Sound({ d, t }: Args) {
             style={{
               ...at(82, 298 + i * 331),
               ...slide(t, 60 + i * 120, i ? 90 : -90),
-              boxShadow: active
-                ? "0 0 " +
-                  (12 + 18 * (1 - ease(t, i ? switchAtMs : 0, 1000))) +
-                  "px #ffcf3520"
-                : "none",
               ...panel,
               width: 1756,
               height: 296,
@@ -295,11 +286,12 @@ function Sound({ d, t }: Args) {
                       x2={x}
                       y1={122 - a * 95}
                       y2={122 + a * 95}
+                      opacity={i === 0 ? 0.55 : 1}
                       stroke={
                         active && j / amplitudes.length <= progress
                           ? gold
                           : i
-                            ? "#b69847"
+                            ? "#8793a1"
                             : "#7e899b"
                       }
                       strokeWidth={Math.min(10, 810 / amplitudes.length)}
@@ -330,10 +322,18 @@ function Publish({ d, t }: Args) {
   const current = t < 4500 ? 0 : t < 9000 ? 1 : 2;
   return (
     <>
-      <div style={{ ...at(88, 194), fontSize: 83, fontWeight: 900 }}>
+      <div
+        style={{
+          ...at(88, 194),
+          fontSize: 83,
+          lineHeight: 1.05,
+          letterSpacing: "-0.01em",
+          fontWeight: 900,
+        }}
+      >
         发布之前
         <br />
-        <span style={{ color: gold }}>再查三项</span>
+        <span style={{ color: white }}>再查三项</span>
       </div>
       {steps.map((s, i) => (
         <div
@@ -367,7 +367,7 @@ function Publish({ d, t }: Args) {
           width: 1100,
           height: 734,
           overflow: "hidden",
-          boxShadow: "0 30px 90px #0006",
+          boxShadow: "0 16px 48px rgba(0,0,0,0.5)",
         }}
       >
         {src ? (
@@ -394,7 +394,7 @@ function Publish({ d, t }: Args) {
                 ...at(52, 147),
                 width: 200,
                 height: 254,
-                borderRadius: 15,
+                borderRadius: 12,
                 background:
                   "repeating-radial-gradient(circle at 85% 80%,#222e38 0 11px,#486176 12px 13px)",
                 fontWeight: 900,
@@ -405,7 +405,7 @@ function Publish({ d, t }: Args) {
             >
               AI 视频
               <br />
-              <span style={{ color: gold }}>怎么做</span>
+              <span style={{ color: white }}>怎么做</span>
             </div>
             <div style={{ ...at(300, 154), fontSize: 32, color: gray }}>
               作品标题
@@ -426,12 +426,12 @@ function Publish({ d, t }: Args) {
                   boxSizing: "border-box",
                   padding: "20px 29px",
                   fontSize: 38,
-                  borderRadius: 14,
+                  borderRadius: 12,
                   border:
                     current === i + 1
-                      ? "3px solid " + gold
+                      ? "3px solid #ffffff77"
                       : "2px solid " + line,
-                  background: current === i + 1 ? "#393423" : "#242931",
+                  background: current === i + 1 ? "#313943" : "#242931",
                 }}
               >
                 {text}
@@ -445,7 +445,7 @@ function Publish({ d, t }: Args) {
                         0.25 *
                           windowAt(t, 4900 + i * 4500, 5090 + i * 4500, 180)) +
                       ")",
-                    background: t >= 4900 + i * 4500 ? gold : line,
+                    background: t >= 4900 + i * 4500 ? white : line,
                     width: 52,
                     textAlign: "center",
                     color: black,
@@ -476,13 +476,12 @@ function Publish({ d, t }: Args) {
         <div
           style={{
             ...at(1480, 140),
-            background: gold,
-            color: black,
+            background: "#303740",
+            color: white,
             padding: "10px 30px",
             borderRadius: 8,
             fontSize: 34,
             fontWeight: 800,
-            transform: "rotate(4deg)",
           }}
         >
           发布前自查
@@ -512,7 +511,9 @@ function Summary({ d, t }: Args) {
       >
         <div style={{ fontSize: 48, fontWeight: 800 }}>
           制作费用{" "}
-          <span style={{ color: gold, fontSize: 34 }}>　/　模拟报价</span>
+          <span style={{ color: gray, fontSize: 34 }}>
+            {d.isExample ? "　/　模拟报价" : ""}
+          </span>
         </div>
         {rows.map((r, i) => (
           <div
@@ -536,7 +537,7 @@ function Summary({ d, t }: Args) {
                   width:
                     640 *
                     Math.max(0, Math.min(1, (local - i * 400 - 300) / 200)),
-                  background: gold,
+                  background: gray,
                   transform: "rotate(-2deg)",
                 }}
               />
@@ -566,97 +567,102 @@ function Summary({ d, t }: Args) {
           >
             ¥{num(Math.round(paidAmount + (total - paidAmount) * (1 - k) ** 3))}
           </div>
-          模拟实付
+          {d.isExample ? "模拟实付" : "实付"}
         </div>
       </div>
     );
   }
   return (
     <>
-      <div style={{ ...at(108, 146), fontSize: 80, fontWeight: 900 }}>
-        四步清单　<span style={{ fontSize: 36, color: gold }}>截图收藏 ↘</span>
+      <div
+        style={{
+          ...at(108, 164),
+          fontSize: 80,
+          lineHeight: 1.05,
+          letterSpacing: "-0.01em",
+          fontWeight: 900,
+        }}
+      >
+        四步清单　<span style={{ fontSize: 36, color: gray }}>截图收藏 ↘</span>
       </div>
       {d.items.map((item, i) => (
         <div
           key={i}
           style={{
-            ...at(404, 315 + i * 146),
+            ...at(382, 315 + i * 146),
             ...rise(local - i * 500),
-            width: 850,
+            width: 744,
             fontSize: 46,
             fontWeight: 700,
             paddingBottom: 28,
             borderBottom: "1px solid " + line,
           }}
         >
-          <span style={{ ...mono, fontSize: 34, color: gold }}>0{i + 1}　</span>
+          <span style={{ ...mono, fontSize: 34, color: gray }}>0{i + 1}　</span>
           {item}
         </div>
       ))}
       <div
         style={{
-          ...at(1350, 244),
-          width: 393,
-          height: 554,
-          background: gold,
-          color: black,
-          borderRadius: 20,
-          opacity: ease(local, 0, 420),
-          transform:
-            "translateX(" +
-            (1 - enter(local)) * 160 +
-            "px) rotate(" +
-            (7 + 12 * (1 - enter(local))) +
-            "deg)",
-          boxShadow: "-17px 18px 0 #514828,-36px 37px 0 #282b30",
+          ...at(1200, 244),
+          ...panel,
+          ...rise(local),
+          width: 610,
+          height: 602,
+          padding: 44,
+          boxShadow: "0 16px 48px rgba(0,0,0,0.5)",
         }}
       >
         <div
           style={{
-            ...at(94, -25),
-            width: 205,
-            height: 68,
-            borderRadius: 15,
-            background: "#343c47",
-            border: "3px solid #697280",
+            fontSize: 36,
+            fontWeight: 800,
+            borderBottom: "2px solid " + line,
+            paddingBottom: 24,
           }}
-        />
-        <div style={{ ...at(36, 83), ...mono, fontSize: 32, fontWeight: 700 }}>
-          WORKFLOW
+        >
+          费用明细
+          <span style={{ float: "right", fontSize: 30, color: gray }}>
+            {d.isExample ? "模拟报价" : ""}
+          </span>
         </div>
-        {[0, 1, 2, 3].map((i) => (
-          <svg key={i} style={at(40, 163 + i * 87)} width="310" height="66">
-            <rect
-              x="4"
-              y="4"
-              width="50"
-              height="50"
-              rx="9"
-              fill="none"
-              stroke={black}
-              strokeWidth="5"
-            />
-            <path
-              d="M14 26L28 40 62 3"
-              fill="none"
-              stroke={black}
-              strokeWidth="8"
-              pathLength="1"
-              strokeDasharray="1"
-              strokeDashoffset={
-                1 - Math.min(1, Math.max(0, (local - i * 500) / 300))
-              }
-            />
-            <rect
-              x="94"
-              y="23"
-              width={i === 3 ? 132 : 208}
-              height="11"
-              rx="5"
-              fill={black}
-            />
-          </svg>
+        {d.bill.rows.map((r, i) => (
+          <div
+            key={i}
+            style={{
+              ...rise(local + i * -160),
+              fontSize: 34,
+              color: gray,
+              marginTop: 19,
+            }}
+          >
+            {r.label}
+            <span style={{ float: "right", color: white }}>
+              ¥{num(r.amount)}
+            </span>
+          </div>
         ))}
+        <div
+          style={{
+            marginTop: 30,
+            borderTop: "2px solid " + line,
+            paddingTop: 23,
+            fontSize: 36,
+            lineHeight: "76px",
+          }}
+        >
+          实付
+          <span
+            style={{
+              float: "right",
+              fontSize: 72,
+              fontWeight: 900,
+              color: gold,
+            }}
+          >
+            ¥{num(d.bill.paidAmount)}
+          </span>
+        </div>
       </div>
     </>
   );

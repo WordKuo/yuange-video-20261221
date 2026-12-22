@@ -40,7 +40,7 @@ npm run studio -- --props=horizontal/01.local.json
 
 | 作用 | 填写位置 | 播放规则 |
 |---|---|---|
-| 圆窗 | 顶层 hostSrc | 照片或全片同步视频，按全片时间取帧。320px 圆形居中裁切，脸留在中心。 |
+| 圆窗 | 顶层 hostSrc | 照片或全片同步视频，按全片时间取帧。280px 圆窗，裁切位置横向 50%、纵向 25%，保留头顶空间。 |
 | 独立短片 | overlays 中单个 hostCircle 的 src | 优先于 hostSrc。每次出镜从该短片第 0 秒播放，适合开头、转场和结尾分别录制。每次 3–6 秒。两种来源都空则隐藏。 |
 | 录屏或截图 | 对应 chapters 条目的 screenSrc | 覆盖本章主体，保留章节条、字幕及圆窗。视频从章首播放，完整显示。清空可恢复榜单、对比等内置布局。 |
 | 对比素材 | 顶层 beforeSrc / afterSrc | 只在 image 章生效。该章 screenSrc 应留空。视频从章首同步播放。 |
@@ -55,10 +55,10 @@ public/episodes/ 和 horizontal/*.local.json 已加入 Git 忽略。它们仍可
 
 ## 四个新增章节
 
-- 数据复盘。stats 两项的 src 放作品封面或数据截图，留空显示几何封面。overlays 中两项 dataSmash.value 依次为第一、二条播放量。换数字时同步改 cues 文案。示例数字不代表限流结论。
+- 数据复盘。stats 两项的 src 放作品封面或数据截图，9∶16 竖图，审样时留空显示中性占位。overlays 中两项 dataSmash.value 依次为第一、二条播放量。换数字时同步改 cues 文案。示例数字不代表限流结论。
 - 配音。sound.tracks 两项分别填 label、note、amplitudes（0–1 振幅数组，可留空数组）。switchAtMs 相对本章开始，默认 12000。波形只负责显示，实际 A/B 试听须事先混入全片 audio。未准备好真实波形时不要把模拟波形当分析结果。
 - 发布。publish.src 填脱敏截图或录屏可保留左侧三项 steps。若要整页录屏，用 publish 章的 screenSrc，优先级更高。界面不会操作发布。
-- 总结。summary 章 segments 先 bill 后 checklist，时间相对章首。bill.rows 填四项名称与金额，paidAmount 为模拟实付。四条 items 为截图清单。账单始终标为模拟报价。
+- 总结。summary 章 segments 先 bill 后 checklist，时间相对章首。bill.rows 填四项名称与金额，paidAmount 为模拟实付。四条 items 为截图清单。审样时账单标注模拟报价，正式版请填真实支出。
 - 真实素材接入时保留旧版副本，新建配置。若从三章旧配置迁移，复制旧数据到新版模板对应字段，保留新增章节参数和两条数字叠加。彻底替换示例内容后再关闭 isExample。
 
 ## 动效与真实素材
@@ -66,3 +66,10 @@ public/episodes/ 和 horizontal/*.local.json 已加入 Git 忽略。它们仍可
 画面对比从并排切到叠放扫线，再回到并排。可在配置顶层加 `"compareFocus":{"x":0.5,"y":0.42,"scale":1.45}`。x 和 y 是对比面板内的归一化缩放中心（0–1），两侧使用同一位置；scale 取 1–2，设为 1 关闭放大。请预先对齐脸部并使用相同画幅，不会自动检测或跟踪人物。第 84 秒适合检查滑动对比。
 
 榜单中的模拟鼠标、焦点框以及发布页勾选仅适用于内置界面。替换 screenSrc 会保留章节入退场，隐藏模板指针；替换 publish.src 也会关闭模拟勾选。波形动画使用输入振幅，未对音频做分析。离线 HTML 为独立示例快照，替换 JSON 后请在 Studio 中查看。
+
+## V5 审样和正式素材
+
+- 默认 isExample 和 showExampleLabels 均为 true，显示带标识的示例内容。保留这份模板，用副本接入真实素材。
+- 只把 showExampleLabels 设为 false 可检查缺失项。此时如 isExample 仍为 true，榜单、波形、账单保留缺素材提示，避免把演示数据误当真实数据。
+- 正式交付前请逐项替换封面、播放数字、榜单和趋势、波形、对比素材、发布录屏、账单与字幕，再把两个开关都设为 false。正式模式下没有头像就不显示圆窗。缺少第二章封面、第五章对比或第六章截图时显示补料提示，也可给对应章节提供 screenSrc。
+- 开关无法判断数据真假。不要只隐藏标签就发布。请检查字幕中的示例字样和示例金额是否已替换。独立 HTML 只用于审样，真实配置请使用 Studio。
