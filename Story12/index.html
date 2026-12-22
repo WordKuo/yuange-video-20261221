@@ -3,8 +3,9 @@
 *{box-sizing:border-box}body{background:#101113;color:#f7f5ef;font:16px system-ui;margin:0}main{width:min(96vw,145vh,1500px);margin:3vh auto}#view{aspect-ratio:16/9;overflow:hidden;position:relative;background:#08090a}#stage{position:absolute;width:1920px;height:1080px;transform-origin:0 0;background:#0c0e11;font-family:"Songti SC",STSong,"Noto Serif CJK SC",serif;overflow:hidden}header,footer{position:absolute;z-index:2;width:100%;text-align:center;text-shadow:0 2px 6px #000}
 header{height:230px;background:linear-gradient(#030409ad,transparent)}
 #notice{font-size:29px;letter-spacing:6px;line-height:52px;background:#0006;color:#ffffffaf}
-#rec{position:absolute;left:45px;top:64px;font:36px Arial;color:#fff}
-#rec:before{content:"";display:inline-block;background:#e51d2d;border-radius:50%;width:17px;height:17px;margin-right:10px;vertical-align:5px}
+#rec{position:absolute;left:43px;top:76px;display:flex;align-items:center;gap:13px;filter:drop-shadow(0 2px 3px #0009)}
+#rec::before{content:"";width:19px;height:19px;border-radius:50%;background:#ff3036;animation:recordBlink 1s steps(1,end) infinite}
+@keyframes recordBlink{0%,100%{opacity:1}55%{opacity:0}}
 
 footer{bottom:0;height:134px;display:grid;grid-template-columns:1fr 460px 1fr;align-items:end;background:linear-gradient(transparent,#030409bd)}
 #brand{font-size:71px;letter-spacing:5px;white-space:nowrap;font-weight:900;line-height:112px;color:#f4cd64}
@@ -18,7 +19,7 @@ footer{bottom:0;height:134px;display:grid;grid-template-columns:1fr 460px 1fr;al
 
 #caption{position:absolute;bottom:165px;width:100%;text-align:center;font-size:48px;font-weight:800;text-shadow:1px 3px 6px black}#caption span{display:inline-block;background:#08090c88;padding:10px 37px 16px;border-radius:8px;max-width:1670px}em{font-style:normal;color:#ffda63}section,nav{display:flex;align-items:center;gap:9px;margin:15px 0;flex-wrap:wrap}button{background:#25272b;color:#f8f7f5;border:0;border-radius:7px;padding:10px 16px;cursor:pointer;font-size:15px}button.on,#play{background:#f0c668;color:#171717}nav button{flex:1;white-space:nowrap;padding:10px}input{flex:1;min-width:80px;accent-color:#eac36c}time{font:14px monospace}#view:fullscreen{width:100vw;height:100vh}small{color:#bbb}
 #notice,#caption,#title{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}#caption{font-weight:500;letter-spacing:2px}#notice{font-size:26px;letter-spacing:4px}#brand{font-family:"Songti SC","STSong","SimSun",serif}</style>
-<main><div id="view"><div id="stage"><header><div id="notice"></div><div id="rec">REC</div></header><div id="film"><div id="back"></div><div id="front"></div><canvas id="intro" width="1920" height="893" style="position:absolute;inset:0;height:100%;width:100%"></canvas><div id="shade"></div><div id="flash"></div><div id="title"></div><div id="caption"><span></span></div></div>
+<main><div id="view"><div id="stage"><header><div id="notice"></div><div id="rec" role="img" aria-label="REC"><svg width="102" height="38" viewBox="0 0 102 38" fill="#fafafa" aria-hidden="true"><path fill-rule="evenodd" d="M0 0H29V22H23L31 38H20L13 23H9V38H0ZM9 7V16H20V7Z"/><path d="M37 0H64V7H46V15H61V22H46V31H64V38H37ZM72 0H101V7H81V31H101V38H72Z"/></svg></div></header><div id="film"><div id="back"></div><div id="front"></div><canvas id="intro" width="1920" height="893" style="position:absolute;inset:0;height:100%;width:100%"></canvas><div id="shade"></div><div id="flash"></div><div id="title"></div><div id="caption"><span></span></div></div>
 <footer><div class="rail"></div><div id="brand"></div><div class="rail"></div></footer></div></div>
 <section><button id="play">播放</button><input aria-label="时间轴" type="range" min="0" step="0.01"><time></time><button id="sound">音效开</button><button id="full">全屏</button></section><nav hidden style="display:none"></nav><small>空格播放或暂停　·　左右键切镜　·　示例无旁白</small></main>
 <script src="episode.js"></script><script src="intro.js"></script><script src="player.js"></script></html>
