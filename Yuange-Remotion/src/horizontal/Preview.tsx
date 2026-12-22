@@ -1,3 +1,4 @@
+import { ease, slide, windowAt, Pointer } from "./Motion";
 import { ChapterBody, type Detail } from "./Chapters";
 import {
   AbsoluteFill,
@@ -36,6 +37,7 @@ export type PreviewProps = Detail & {
   beforeLabel?: string;
   afterLabel?: string;
   compareTitle?: string;
+  compareFocus?: { x: number; y: number; scale: number };
   isExample?: boolean;
   headline: string[];
   rows: { title: string; score: number; trend: number[] }[];
@@ -88,12 +90,14 @@ function Host({
     </div>
   );
 }
-function Hero({ headline }: Pick<PreviewProps, "headline">) {
+function Hero({ headline, t }: { headline: string[]; t: number }) {
+  const phase = t / 6000;
   return (
     <>
       <div
         style={{
           ...pos(100, 199),
+          ...slide(t, 0, -60),
           fontSize: 38,
           color: gold,
           fontWeight: 700,
@@ -105,6 +109,7 @@ function Hero({ headline }: Pick<PreviewProps, "headline">) {
       <div
         style={{
           ...pos(88, 282),
+          ...slide(t, 90, -100),
           fontWeight: 900,
           letterSpacing: -6,
           fontSize: 140,
@@ -113,9 +118,24 @@ function Hero({ headline }: Pick<PreviewProps, "headline">) {
       >
         {headline[0]}
         <br />
-        <span style={{ color: gold }}>{headline[1]}</span>
+        <span
+          style={{
+            display: "inline-block",
+            color: gold,
+            ...slide(t, 400, 0, 45),
+          }}
+        >
+          {headline[1]}
+        </span>
       </div>
-      <div style={{ ...pos(408, 765), fontSize: 40, fontWeight: 600 }}>
+      <div
+        style={{
+          ...pos(408, 765),
+          clipPath: "inset(0 " + (100 - 100 * ease(t, 950, 1500)) + "% 0 0)",
+          fontSize: 40,
+          fontWeight: 600,
+        }}
+      >
         选题　<span style={{ color: gold }}>↗</span>　配音　
         <span style={{ color: gold }}>↗</span>　画面　
         <span style={{ color: gold }}>↗</span>　发布
@@ -147,9 +167,14 @@ function Hero({ headline }: Pick<PreviewProps, "headline">) {
           stroke={gold}
           strokeWidth="8"
           strokeDasharray="1080 600"
-          transform="rotate(-96 374 372)"
+          transform={"rotate(" + (-96 + phase * 320) + " 374 372)"}
         />
-        <circle cx="374" cy="372" r="186" fill={gold} />
+        <circle
+          cx="374"
+          cy="372"
+          r={186 + 6 * Math.sin(t * 0.006)}
+          fill={gold}
+        />
         <path
           d="M329 289L468 372 329 455Z"
           fill={ink}
@@ -169,7 +194,12 @@ function Hero({ headline }: Pick<PreviewProps, "headline">) {
           />
           {Array.from({ length: 70 }, (_, i) => {
             const h =
-              10 + 56 * Math.abs(Math.sin(i * 0.29) * Math.cos(i * 1.6));
+              10 +
+              56 *
+                Math.abs(
+                  Math.sin(i * 0.29 - t * 0.004) *
+                    Math.cos(i * 1.6 + t * 0.003),
+                );
             return (
               <rect
                 key={i}
@@ -177,18 +207,45 @@ function Hero({ headline }: Pick<PreviewProps, "headline">) {
                 y={654 - h / 2}
                 width="4"
                 height={h}
-                fill={i < 43 ? gold : muted}
+                fill={i < phase * 70 ? gold : muted}
               />
             );
           })}
-          <path d="M430 583v144" stroke="white" strokeWidth="4" />
-          <path d="M415 582h30l-15 22Z" fill="white" />
+          <g transform={"translate(" + (phase * 490 - 298) + " 0)"}>
+            <path d="M430 583v144" stroke="white" strokeWidth="4" />
+            <path d="M415 582h30l-15 22Z" fill="white" />
+          </g>
         </g>
       </svg>
     </>
   );
 }
-function Radar({ rows, isExample }: Pick<PreviewProps, "rows" | "isExample">) {
+function Radar({
+  rows,
+  isExample,
+  t,
+}: Pick<PreviewProps, "rows" | "isExample"> & { t: number }) {
+  const phase =
+    t < 5900 ? 0 : t < 11100 ? 1 : t < 16200 ? 2 : t < 20500 ? 3 : 4;
+  const box = [
+    [1430, 493, 185, 82],
+    [1038, 493, 294, 82],
+    [289, 493, 725, 82],
+    [1430, 493, 185, 82],
+    [289, 493, 725, 82],
+  ];
+  const rect = box[0].map((n, i) =>
+    [5900, 11100, 16200, 20500].reduce(
+      (v, a, j) => v + (box[j + 1][i] - box[j][i]) * ease(t, a - 350, 700),
+      n,
+    ),
+  );
+  const zoom =
+    windowAt(t, 2440, 4900) * 0.22 +
+    windowAt(t, 6900, 9900) * 0.19 +
+    windowAt(t, 12100, 15200) * 0.15 +
+    windowAt(t, 17200, 19500) * 0.19;
+
   return (
     <>
       <div style={{ ...pos(82, 143), fontSize: 76, fontWeight: 800 }}>
@@ -228,11 +285,12 @@ function Radar({ rows, isExample }: Pick<PreviewProps, "rows" | "isExample">) {
               "",
               String(r.score),
             ]),
-        ].map(([n, t, g, v], i) => (
+        ].map(([n, title, g, v], i) => (
           <div
             key={n}
             style={{
               height: i ? 112 : 83,
+              ...slide(t, i * 105, 0, 50),
               display: "grid",
               gridTemplateColumns: "175px 740px 380px 1fr",
               alignItems: "center",
@@ -244,10 +302,32 @@ function Radar({ rows, isExample }: Pick<PreviewProps, "rows" | "isExample">) {
             }}
           >
             <span>{n}</span>
-            <span>{t}</span>
+            <span
+              style={{
+                transformOrigin: "left center",
+                transform:
+                  i === 1 && (phase === 2 || phase === 4)
+                    ? "scale(" + (1 + zoom) + ")"
+                    : undefined,
+              }}
+            >
+              {title}
+            </span>
             {i ? (
-              <svg width="245" height="76">
+              <svg
+                width="245"
+                height="76"
+                style={{
+                  transform:
+                    i === 1 && phase === 1
+                      ? "scale(" + (1 + zoom) + ")"
+                      : undefined,
+                }}
+              >
                 <polyline
+                  pathLength="1"
+                  strokeDasharray="1"
+                  strokeDashoffset={1 - ease(t, 420 + 100 * i, 1100)}
                   points={
                     rows[i - 1].trend?.length
                       ? rows[i - 1].trend
@@ -281,20 +361,46 @@ function Radar({ rows, isExample }: Pick<PreviewProps, "rows" | "isExample">) {
             <span
               style={{
                 width: 185,
+                transform:
+                  i === 1 && (phase === 0 || phase === 3)
+                    ? "scale(" + (1 + zoom) + ")"
+                    : undefined,
                 textAlign: "center",
                 fontSize: i ? 52 : 32,
                 borderRadius: 14,
-                border: i === 1 ? "4px solid " + gold : undefined,
               }}
             >
               {v}
             </span>
           </div>
         ))}
+        <div
+          style={{
+            ...pos(rect[0] - 84, rect[1] - 290),
+            width: rect[2],
+            height: rect[3],
+            border: "4px solid " + gold,
+            borderRadius: 15,
+            opacity: ease(t, 800),
+            boxShadow: "0 0 22px #ffcf3530",
+          }}
+        />
+        <Pointer
+          t={t}
+          stops={[
+            [0, 620, 574],
+            [2250, 1510, 263],
+            [6300, 1220, 265],
+            [11500, 853, 265],
+            [16600, 1510, 263],
+            [20900, 853, 265],
+          ]}
+          clicks={[2320, 6500, 11700, 16800, 21000]}
+        />
       </div>
       <div
         style={{
-          ...pos(1300, 176),
+          ...pos(1250, 176),
           transform: "rotate(-3deg)",
           background: gold,
           color: ink,
@@ -304,16 +410,16 @@ function Radar({ rows, isExample }: Pick<PreviewProps, "rows" | "isExample">) {
           borderRadius: 12,
         }}
       >
-        先点开榜首，看实际效果
+        {
+          [
+            "先看榜首的潜力分",
+            "再看近 24 小时趋势",
+            "读一遍，能说清用途吗？",
+            "分数只用来初筛",
+            "最后，把用途写进标题",
+          ][phase]
+        }
       </div>
-      <svg style={pos(1580, 554)} width="80" height="94">
-        <path
-          d="M6 6L68 46 40 51 24 78Z"
-          fill="white"
-          stroke="black"
-          strokeWidth="5"
-        />
-      </svg>
     </>
   );
 }
@@ -324,8 +430,27 @@ function Compare({
   afterLabel,
   compareTitle,
   startMs,
-}: PreviewProps & { startMs: number }) {
+  t,
+  compareFocus,
+}: PreviewProps & { startMs: number; t: number }) {
   const custom = Boolean(beforeSrc && afterSrc);
+  const mix = windowAt(t, 9400, 18400, 750);
+  const cut =
+    0.5 +
+    0.39 * ease(t, 10500, 2200) -
+    0.78 * ease(t, 12900, 3000) +
+    0.39 * ease(t, 16300, 1600);
+  const zoom =
+    1 +
+    ((compareFocus?.scale ?? 1.45) - 1) *
+      (windowAt(t, 3700, 7860, 900) +
+        windowAt(t, 12200, 16800, 1100) +
+        windowAt(t, 19400, 22500, 780));
+  const focus =
+    (compareFocus?.x ?? 0.5) * 100 +
+    "% " +
+    (compareFocus?.y ?? 0.5) * 100 +
+    "%";
   return (
     <>
       <div style={{ ...pos(80, 137), fontSize: 75, fontWeight: 800 }}>
@@ -341,7 +466,9 @@ function Compare({
         <div
           key={i}
           style={{
-            ...pos(80 + i * 894, 284),
+            ...pos(80 + i * 894 + (i ? -447 : 447) * mix, 284),
+            ...slide(t, i * 125, i ? 120 : -120),
+            clipPath: i ? "inset(0 0 0 " + cut * mix * 100 + "%)" : undefined,
             width: 866,
             height: 650,
             overflow: "hidden",
@@ -350,22 +477,32 @@ function Compare({
             background: "#233041",
           }}
         >
-          <Media
-            fromMs={startMs}
-            path={(i ? afterSrc : beforeSrc) || "horizontal/host.svg"}
-            style={
-              custom
-                ? { width: "100%", height: "100%", objectFit: "contain" }
-                : {
-                    ...pos(-52, -130),
-                    width: 970,
-                    filter: i ? "none" : "blur(13px)",
-                  }
-            }
-          />
+          <div
+            style={{
+              width: "100%",
+              height: "100%",
+              transformOrigin: focus,
+              transform: "scale(" + zoom + ")",
+            }}
+          >
+            <Media
+              fromMs={startMs}
+              path={(i ? afterSrc : beforeSrc) || "horizontal/host.svg"}
+              style={
+                custom
+                  ? { width: "100%", height: "100%", objectFit: "contain" }
+                  : {
+                      ...pos(-52, -130),
+                      width: 970,
+                      filter: i ? "none" : "blur(13px)",
+                    }
+              }
+            />
+          </div>
           <div
             style={{
               ...pos(27, 28),
+              opacity: 1 - mix,
               fontSize: 32,
               padding: "10px 24px",
               background: i ? gold : ink,
@@ -387,6 +524,7 @@ function Compare({
       <div
         style={{
           ...pos(902, 550),
+          opacity: (1 - mix) * ease(t, 350),
           background: gold,
           color: ink,
           width: 116,
@@ -400,6 +538,63 @@ function Compare({
       >
         VS
       </div>
+      {mix > 0 &&
+        [beforeLabel || "模糊示例", afterLabel || "清晰示例"].map((name, i) => (
+          <div
+            key={i}
+            style={{
+              ...pos(i ? 1440 : 110, 555),
+              opacity: mix,
+              width: 380,
+              textAlign: "center",
+              color: i ? gold : "#fff",
+              fontSize: 44,
+              fontWeight: 800,
+            }}
+          >
+            {i ? "B" : "A"}　{name}
+          </div>
+        ))}
+      {mix > 0 && (
+        <div
+          style={{
+            ...pos(527 + cut * 872, 284),
+            height: 656,
+            width: 5,
+            background: gold,
+            opacity: mix,
+            boxShadow: "0 0 12px #0009",
+          }}
+        >
+          <div
+            style={{
+              ...pos(-37, 295),
+              width: 80,
+              height: 80,
+              lineHeight: "74px",
+              fontSize: 48,
+              textAlign: "center",
+              color: ink,
+              background: gold,
+              borderRadius: "50%",
+            }}
+          >
+            ↔
+          </div>
+        </div>
+      )}
+      {zoom > 1.01 && (
+        <div
+          style={{
+            ...pos(1580, 168),
+            color: gold,
+            fontSize: 42,
+            fontWeight: 800,
+          }}
+        >
+          同步放大 ×{zoom.toFixed(2)}
+        </div>
+      )}
     </>
   );
 }
@@ -415,7 +610,10 @@ export function Preview(props: PreviewProps) {
   const ch = chapters.find(active),
     cue = cues.find(active);
   if (!ch) return null;
+  const t = ms - ch.startMs;
   const p = pop(frame - ch.startMs * 0.03);
+  const direction = chapters.indexOf(ch) % 2 ? 1 : -1;
+  const leave = ease(ms, ch.endMs - 230, 230);
   return (
     <AbsoluteFill
       style={{
@@ -446,7 +644,11 @@ export function Preview(props: PreviewProps) {
         </span>
       </div>
       <AbsoluteFill
-        style={{ transform: "translateX(" + (1 - p) * 30 + "px)", opacity: p }}
+        style={{
+          transform:
+            "translateX(" + direction * ((1 - p) * 95 - leave * 36) + "px)",
+          opacity: p * (1 - leave * 0.88),
+        }}
       >
         {ch.screenSrc ? (
           <div style={{ ...pos(80, 126), width: 1760, height: 842 }}>
@@ -457,15 +659,49 @@ export function Preview(props: PreviewProps) {
             />
           </div>
         ) : ch.layout === "hero" ? (
-          <Hero headline={props.headline} />
+          <Hero t={t} headline={props.headline} />
         ) : ch.id === "topic" ? (
-          <Radar rows={props.rows} isExample={isExample} />
+          <Radar t={t} rows={props.rows} isExample={isExample} />
         ) : ch.id === "image" ? (
-          <Compare {...props} startMs={ch.startMs} />
+          <Compare t={t} {...props} startMs={ch.startMs} />
         ) : (
           <ChapterBody id={ch.id} d={props} t={ms - ch.startMs} ms={ms} />
         )}
       </AbsoluteFill>
+      <div
+        style={{
+          ...pos(80, 104),
+          height: 4,
+          background: gold,
+          width: (1760 * t) / (ch.endMs - ch.startMs),
+        }}
+      />
+      {t < 500 && (
+        <div
+          style={{
+            ...pos(0, 119),
+            height: 855,
+            width: 1920,
+            overflow: "hidden",
+            pointerEvents: "none",
+          }}
+        >
+          <div
+            style={{
+              width: 100,
+              height: 855,
+              background: "linear-gradient(90deg,transparent,#ffcf3530)",
+              borderRight: "4px solid #ffcf35",
+              transform:
+                "translateX(" +
+                (-240 +
+                  2350 *
+                    (direction < 0 ? ease(t, 0, 500) : 1 - ease(t, 0, 500))) +
+                "px) skewX(-9deg)",
+            }}
+          />
+        </div>
+      )}
       {audio && <Audio src={staticFile(audio)} />}
       {overlays
         .filter(active)
@@ -479,6 +715,8 @@ export function Preview(props: PreviewProps) {
         <div
           style={{
             ...pos(0, 992),
+            transform:
+              "translateY(" + (1 - pop((ms - cue.startMs) * 0.03)) * 18 + "px)",
             width: 1920,
             background: "#030405",
             fontWeight: 800,

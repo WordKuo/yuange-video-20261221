@@ -9,7 +9,7 @@ export function Media({
   style: CSSProperties;
   fromMs?: number;
 }) {
-  const src = staticFile(path);
+  const src = path.startsWith("data:image/") ? path : staticFile(path);
   if (!/\.(mp4|webm|mov)$/i.test(path)) return <Img src={src} style={style} />;
   return (
     <Sequence layout="none" from={Math.ceil((fromMs * 30) / 1000)}>

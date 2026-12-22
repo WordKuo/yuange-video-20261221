@@ -1,3 +1,4 @@
+import { Pointer, ease, slide, windowAt } from "./Motion";
 import { spring } from "remotion";
 import type { CSSProperties } from "react";
 import { Media } from "./Media";
@@ -52,6 +53,13 @@ function Stats({ d, t, ms }: Args) {
       </div>
       {d.stats.map(({ label, src }, i) => {
         const active = focus === i;
+        const lift = windowAt(
+          ms,
+          metrics[i].startMs,
+          metrics[i].endMs - 360,
+          360,
+        );
+        const arrival = ease(t, 80 + i * 130, 510);
         return (
           <div
             key={i}
@@ -62,11 +70,14 @@ function Stats({ d, t, ms }: Args) {
               height: 534,
               overflow: "hidden",
               border: active ? "5px solid " + gold : "3px solid #545c67",
+              opacity: arrival,
               transform:
-                "rotate(" +
-                (i ? 6 : -7) +
+                "translateY(" +
+                ((1 - arrival) * 115 - 18 * lift) +
+                "px) rotate(" +
+                (i ? 6 : -7) * (1 - 0.65 * lift) +
                 "deg) scale(" +
-                (active ? 1.06 : 1) +
+                (1 + 0.06 * lift) +
                 ")",
               zIndex: active ? 2 : 1,
               boxShadow: "0 24px 42px #0008",
@@ -232,6 +243,12 @@ function Sound({ d, t }: Args) {
             key={i}
             style={{
               ...at(82, 298 + i * 331),
+              ...slide(t, 60 + i * 120, i ? 90 : -90),
+              boxShadow: active
+                ? "0 0 " +
+                  (12 + 18 * (1 - ease(t, i ? switchAtMs : 0, 1000))) +
+                  "px #ffcf3520"
+                : "none",
               ...panel,
               width: 1756,
               height: 296,
@@ -345,6 +362,7 @@ function Publish({ d, t }: Args) {
       <div
         style={{
           ...at(708, 174),
+          ...slide(t, 0, 100),
           ...panel,
           width: 1100,
           height: 734,
@@ -421,20 +439,39 @@ function Publish({ d, t }: Args) {
                   style={{
                     float: "right",
                     borderRadius: 12,
-                    background: gold,
+                    transform:
+                      "scale(" +
+                      (1 +
+                        0.25 *
+                          windowAt(t, 4900 + i * 4500, 5090 + i * 4500, 180)) +
+                      ")",
+                    background: t >= 4900 + i * 4500 ? gold : line,
                     width: 52,
                     textAlign: "center",
                     color: black,
                     fontWeight: 900,
                   }}
                 >
-                  ✓
+                  {t >= 4900 + i * 4500 ? "✓" : "　"}
                 </span>
               </div>
             ))}
           </>
         )}
       </div>
+      {!src && (
+        <Pointer
+          t={t}
+          stops={[
+            [0, 1140, 502],
+            [1680, 1480, 460],
+            [4820, 1690, 684],
+            [9320, 1690, 811],
+            [11000, 1720, 850],
+          ]}
+          clicks={[4900, 9400]}
+        />
+      )}
       {!src && (
         <div
           style={{
@@ -564,7 +601,13 @@ function Summary({ d, t }: Args) {
           background: gold,
           color: black,
           borderRadius: 20,
-          transform: "rotate(7deg)",
+          opacity: ease(local, 0, 420),
+          transform:
+            "translateX(" +
+            (1 - enter(local)) * 160 +
+            "px) rotate(" +
+            (7 + 12 * (1 - enter(local))) +
+            "deg)",
           boxShadow: "-17px 18px 0 #514828,-36px 37px 0 #282b30",
         }}
       >

@@ -159,5 +159,15 @@ check(
     segments[1].toMs - segments[1].fromMs >= 4500,
   "检查末章账单和清单的类型、布局与边界",
 );
+if (d.compareFocus) {
+  const { x, y, scale } = d.compareFocus;
+  check(
+    [x, y].every((n) => Number.isFinite(n) && n >= 0 && n <= 1) &&
+      Number.isFinite(scale) &&
+      scale >= 1 &&
+      scale <= 2,
+    "compareFocus 需要 0–1 坐标和 1–2 的缩放倍数",
+  );
+}
 if (errors) process.exitCode = 1;
 else console.log("配置、路径与时间范围检查通过。请另行核实媒体时长和口型。");
