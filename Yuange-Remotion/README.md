@@ -67,3 +67,34 @@ npx remotion render DemoPaper out/paper.mp4
 | 总结 | 108 / 110.8 / 113 / 114 / 114.5 / 120 | 无 |
 
 工程交付为界面，静帧不代表已完成全片节奏或音画同步。
+
+## 财富认知局 · CognitionVideo
+
+在 Yuange-Remotion 目录安装锁定依赖后执行以下命令。先看 5 秒小样，再渲全片。
+
+```bash
+npm ci
+npm run check
+npm run cognition:test
+npm run studio
+npm run cognition:sample
+npm run cognition:contact
+npm run cognition
+```
+
+脚本对应的直接命令如下。
+
+```bash
+npx remotion studio
+npx remotion render CognitionVideo out/sample5.mp4 --props=src/cognition/example-props.json --frames=0-149
+ffmpeg -y -i out/sample5.mp4 -vf "fps=2,scale=480:270,tile=5x2" -frames:v 1 out/contact.jpg
+npx remotion render CognitionVideo out/cognition.mp4 --props=src/cognition/example-props.json
+```
+
+示例取自 Story12/episode.js 和规格附录 A，12 幕共 208.318 秒，30 fps 下为 6250 帧。仓库只提供 Story12 现有照片，原版油画和混音需由制作端提供。默认示例静音。字幕字体为 Google Fonts 的 Noto Serif SC 固定 900 字重，许可见 public/cognition/OFL.txt。Linux 渲染环境请安装 Noto Sans CJK SC 用于声明和署名。
+
+### Muse 接入
+
+1. 复制 src/cognition/example-props.json 到 out/episode.json。把正式图放入 public/cognition/01.jpg 至 12.jpg，或修改各幕 image。将整片混音放在 public/episodes/mix.m4a，在 JSON 顶层加 `"audioSrc":"episodes/mix.m4a"`。片头音效、旁白和 BGM 在外部混好。路径均相对于 public。
+2. 按 src/cognition/types.ts 填入从零递增的场景时间和真实配音绝对秒数。每幕可提供直接定时的 pages，或提供 cues 与人工分好的 pageTable。缺少页表时每句作为一页。指定 hot 数组可覆盖默认词表。fx 留空按 1、2、3、5 轮换。
+3. 先运行 `npx remotion render CognitionVideo out/sample5.mp4 --props=out/episode.json --frames=0-149`。确认后去掉帧范围并改输出名。示例第一章反向滑入可用 `--frames=582-731` 检查。

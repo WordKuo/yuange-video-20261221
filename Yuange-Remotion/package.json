@@ -7,7 +7,11 @@
     "check": "tsc --noEmit",
     "dark": "remotion render DemoDark out/demo.mp4",
     "paper": "remotion render DemoPaper out/paper.mp4",
-    "episode": "remotion render DemoDark out/episode.mp4 --props=example.json"
+    "episode": "remotion render DemoDark out/episode.mp4 --props=example.json",
+    "cognition": "remotion render CognitionVideo out/cognition.mp4 --props=src/cognition/example-props.json",
+    "cognition:sample": "remotion render CognitionVideo out/sample5.mp4 --props=src/cognition/example-props.json --frames=0-149",
+    "cognition:contact": "ffmpeg -y -i out/sample5.mp4 -vf \"fps=2,scale=480:270,tile=5x2\" -frames:v 1 out/contact.jpg",
+    "cognition:test": "tsc src/cognition/pagination.ts --skipLibCheck --target es2022 --module commonjs --outDir out/tests && node tools/cognition-test.cjs"
   },
   "keywords": [],
   "author": "",

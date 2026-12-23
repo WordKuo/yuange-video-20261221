@@ -1,3 +1,6 @@
+import { CognitionVideo, metadata } from "./cognition/CognitionVideo";
+import example from "./cognition/example-props.json";
+import type { CognitionVideoProps } from "./cognition/types";
 import { Preview } from "./horizontal/Preview";
 import horizontal from "../horizontal/episode.example.json";
 import { Composition } from "remotion";
@@ -6,6 +9,16 @@ import { defaults, gallery } from "./examples";
 export function Root() {
   return (
     <>
+      <Composition
+        id="CognitionVideo"
+        component={CognitionVideo}
+        width={1920}
+        height={1080}
+        fps={30}
+        durationInFrames={Math.round(example.durationInSeconds * 30)}
+        defaultProps={example as CognitionVideoProps}
+        calculateMetadata={metadata}
+      />
       <Composition
         id="EpisodeHorizontal"
         component={Preview}

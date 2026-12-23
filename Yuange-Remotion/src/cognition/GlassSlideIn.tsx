@@ -1,0 +1,50 @@
+import { Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { COLORS, black, ease, clamp } from "./theme";
+import type { FxKind } from "./types";
+export function GlassSlideIn({ image, fx }: { image: string; fx: FxKind }) {
+  const u = useCurrentFrame() / useVideoConfig().fps;
+  const ee = ease(u / 0.9),
+    r = 1 - ee,
+    x = clamp((u - 2.4) / 0.9);
+  const ex = x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2,
+    h = 1 - ex;
+  const axis = fx === 3 ? "Y" : "X",
+    dir = fx === 2 ? -1 : 1;
+  const back = `translate${axis}(${-100 * r * dir}%) scale(1.06)`;
+  const front =
+    fx === 5
+      ? `perspective(1400px) translateX(${70 * r}%) rotateY(${38 * r}deg) rotate(${-6 * r}deg) scale(${0.92 + 0.08 * ee})`
+      : `translate${axis}(${130 * r * dir}%)`;
+  const src = staticFile(image),
+    cover = {
+      width: "100%",
+      height: "100%",
+      objectFit: "cover",
+      display: "block",
+    } as const;
+  return (
+    <>
+      <Img
+        src={src}
+        style={{
+          ...cover,
+          position: "absolute",
+          transform: back,
+          filter: `blur(${20 * h}px) grayscale(${0.6 * h}) brightness(${0.72 + 0.28 * ex})`,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          inset: `${9 * h}% ${13 * h}%`,
+          overflow: "hidden",
+          transform: front,
+          border: "2px solid " + COLORS.fgBorder(0.38 * h),
+          boxShadow: `0 18px ${70 * h + 10}px ${black(0.75 * h)}`,
+        }}
+      >
+        <Img src={src} style={{ ...cover, filter: "brightness(1)" }} />
+      </div>
+    </>
+  );
+}

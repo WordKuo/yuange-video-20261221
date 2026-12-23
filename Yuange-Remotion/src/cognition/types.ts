@@ -1,0 +1,39 @@
+export type FxKind = 1 | 2 | 3 | 5; // 注意：没有 4，fx4 圆形扩散已去掉，类型层面就不许出现
+
+export interface Cue {
+  start: number; // 句首时间，秒，全片绝对时间（配音真实时间戳，不许均分估算）
+  text: string; // 整句文案，可带标点（分页时自动去标点）
+  hot?: string[]; // 本句重点词（可选；不传则用 5.3 的默认词表匹配）
+}
+
+export interface SubtitlePage {
+  // 分页结果（也可由外部直接喂，见 5.4）
+  start: number; // 页首时间，秒，全片绝对时间
+  end: number;
+  text: string; // 已去标点，4~10 字，一行
+  anim: SubtitleAnim;
+  hot?: string[];
+}
+
+export type SubtitleAnim =
+  "smash" | "left" | "right" | "fade" | "gold" | "chars";
+
+export interface Scene {
+  image: string; // public/ 下相对路径，如 "cognition/01.jpg"，组件内 staticFile(image)
+  start: number; // 场景开始，秒，全片绝对时间
+  lead?: string; // 如 "第一"（仅供关键词匹配/调试，不直接上屏）
+  key?: string; // 如 "现金"（本章重点词，自动加入 hot 匹配）
+  fx?: FxKind; // 本幕两层动画；不传则按幕序轮换 [1,2,3,5][sceneIndex % 4]
+  cues: Cue[]; // 本幕配音句
+  pageTable?: [string, SubtitleAnim][];
+  pages?: SubtitlePage[]; // 预分页（可选；传了就直接用，不传则 pagination.ts 现算）
+}
+
+export type CognitionVideoProps = {
+  scenes: Scene[];
+  durationInSeconds: number; // 全片时长，秒
+  audioSrc?: string; // 混好的整片音轨，public/ 相对路径
+  brand?: string; // 默认 "财富认知局"，水印显示 "@"+brand
+  notice?: string; // 默认 "本内容为个人观点，仅供参考　｜　独立思考，理性判断"
+  showRec?: boolean; // 默认 true
+};
