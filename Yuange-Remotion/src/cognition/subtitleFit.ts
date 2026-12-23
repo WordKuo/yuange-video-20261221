@@ -1,4 +1,4 @@
-import type { SubtitlePage } from "./types";
+import type { HotColor, SubtitlePage } from "./types";
 const defaults =
   "翻身 现金 十件事 投资 底气 干净 一小时 认知差 眼界 资产 负债 睡眠 复盘 复利 注意力 坚持 努力 维护 清晨 财商 心态 形象 环境 身体".split(
     " ",
@@ -10,10 +10,16 @@ export function subtitleFit(page: SubtitlePage, sceneKey = "") {
     "",
   );
   const marks = new Set<number>();
-  for (const word of page.hot ?? [sceneKey, ...defaults]) {
+  const colors = new Map<number, HotColor>();
+  for (const mark of page.hot ?? [sceneKey, ...defaults]) {
+    const word = typeof mark === "string" ? mark : mark.word;
+    const color = typeof mark === "string" ? "gold" : (mark.color ?? "gold");
     if (!word) continue;
     for (let i = text.indexOf(word); i >= 0; i = text.indexOf(word, i + 1))
-      for (let j = i; j < i + word.length; j++) marks.add(j);
+      for (let j = i; j < i + word.length; j++) {
+        marks.add(j);
+        colors.set(j, color);
+      }
   }
 
   const L = Array.from(text).length;
@@ -27,5 +33,5 @@ export function subtitleFit(page: SubtitlePage, sceneKey = "") {
   }
   // Reserve 120px on each side and account for highlighted margins and tracking.
   const size = Math.min(base, Math.floor((1680 - 2 * L) / Math.max(1, units)));
-  return { text, marks, size, base };
+  return { text, marks, colors, size, base };
 }

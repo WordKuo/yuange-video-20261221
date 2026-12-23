@@ -1,959 +1,1389 @@
 {
- "durationInSeconds": 160.512,
- "audioSrc": "cognition/ep02-mix.m4a",
- "scenes": [
-  {
-   "image": "cognition/ep02/01.webp",
-   "start": 0.0,
-   "lead": "钩子",
-   "key": "回到25岁",
-   "fx": 1,
-   "cues": [
+  "durationInSeconds": 160.512,
+  "audioSrc": "cognition/ep02-mix.m4a",
+  "scenes": [
     {
-     "start": 0.45,
-     "text": "如果能回到25岁，我不会再什么都学。"
+      "image": "cognition/ep02/01.webp",
+      "start": 0.0,
+      "lead": "钩子",
+      "key": "回到25岁",
+      "fx": 1,
+      "cues": [
+        {
+          "start": 0.45,
+          "text": "如果能回到25岁，我不会再什么都学。"
+        },
+        {
+          "start": 4.43,
+          "text": "年轻时总怕落后，课程买了一堆，书翻了几页，哪个都没用上。"
+        },
+        {
+          "start": 10.162,
+          "text": "后来才发现，拉开差距的不是学历，是几个没人教、却天天要用的技能。"
+        },
+        {
+          "start": 16.47,
+          "text": "真正值钱的，不多，就七个。"
+        },
+        {
+          "start": 20.066,
+          "text": "练一个，少吃一次亏。练三年，整个人都不一样。"
+        },
+        {
+          "start": 25.654,
+          "text": "不用一次全练，先挑离自己最近的一个，死磕九十天。"
+        }
+      ],
+      "pages": [
+        {
+          "start": 0.45,
+          "end": 2.494,
+          "text": "如果能回到25岁",
+          "anim": "smash",
+          "hot": [
+            {
+              "word": "25岁",
+              "color": "cyan"
+            }
+          ]
+        },
+        {
+          "start": 2.494,
+          "end": 4.29,
+          "text": "我不会再什么都学",
+          "anim": "gold",
+          "hot": [
+            {
+              "word": "什么都学",
+              "color": "red"
+            }
+          ]
+        },
+        {
+          "start": 4.43,
+          "end": 6.089,
+          "text": "年轻时总怕落后",
+          "anim": "right",
+          "hot": [
+            {
+              "word": "怕落后",
+              "color": "red"
+            }
+          ]
+        },
+        {
+          "start": 6.089,
+          "end": 7.543,
+          "text": "课程买了一堆",
+          "anim": "left",
+          "hot": [
+            {
+              "word": "买了一堆",
+              "color": "red"
+            }
+          ]
+        },
+        {
+          "start": 7.543,
+          "end": 8.793,
+          "text": "书翻了几页",
+          "anim": "fade",
+          "hot": [
+            {
+              "word": "几页",
+              "color": "red"
+            }
+          ]
+        },
+        {
+          "start": 8.793,
+          "end": 10.022,
+          "text": "哪个都没用上",
+          "anim": "chars",
+          "hot": [
+            {
+              "word": "没用上",
+              "color": "red"
+            }
+          ]
+        },
+        {
+          "start": 10.162,
+          "end": 11.364,
+          "text": "后来才发现",
+          "anim": "smash",
+          "hot": [
+            {
+              "word": "发现",
+              "color": "gold"
+            }
+          ]
+        },
+        {
+          "start": 11.364,
+          "end": 13.354,
+          "text": "拉开差距的不是学历",
+          "anim": "gold",
+          "hot": [
+            {
+              "word": "差距",
+              "color": "gold"
+            }
+          ]
+        },
+        {
+          "start": 13.354,
+          "end": 14.754,
+          "text": "是几个没人教",
+          "anim": "right",
+          "hot": [
+            {
+              "word": "没人教",
+              "color": "red"
+            }
+          ]
+        },
+        {
+          "start": 14.754,
+          "end": 16.33,
+          "text": "却天天要用的技能",
+          "anim": "left",
+          "hot": [
+            {
+              "word": "技能",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "start": 16.47,
+          "end": 18.992,
+          "text": "真正值钱的不多",
+          "anim": "fade",
+          "hot": [
+            {
+              "word": "值钱",
+              "color": "gold"
+            }
+          ]
+        },
+        {
+          "start": 18.992,
+          "end": 19.926,
+          "text": "就七个",
+          "anim": "chars",
+          "hot": [
+            {
+              "word": "七个",
+              "color": "gold"
+            }
+          ]
+        },
+        {
+          "start": 20.066,
+          "end": 22.52,
+          "text": "练一个少吃一次亏",
+          "anim": "smash",
+          "hot": [
+            {
+              "word": "少吃",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "start": 22.52,
+          "end": 23.626,
+          "text": "练三年",
+          "anim": "gold",
+          "hot": [
+            {
+              "word": "三年",
+              "color": "cyan"
+            }
+          ]
+        },
+        {
+          "start": 23.626,
+          "end": 25.514,
+          "text": "整个人都不一样",
+          "anim": "right",
+          "hot": [
+            {
+              "word": "不一样",
+              "color": "gold"
+            }
+          ]
+        },
+        {
+          "start": 25.654,
+          "end": 27.198,
+          "text": "不用一次全练",
+          "anim": "left",
+          "hot": [
+            {
+              "word": "全练",
+              "color": "red"
+            }
+          ]
+        },
+        {
+          "start": 27.198,
+          "end": 29.176,
+          "text": "先挑离自己最近的",
+          "anim": "fade",
+          "hot": [
+            {
+              "word": "最近",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "start": 29.176,
+          "end": 30.502,
+          "text": "死磕九十天",
+          "anim": "chars",
+          "hot": [
+            {
+              "word": "死磕九十天",
+              "color": "green"
+            }
+          ]
+        }
+      ]
     },
     {
-     "start": 4.43,
-     "text": "年轻时总怕落后，课程买了一堆，书翻了几页，哪个都没用上。"
+      "image": "cognition/ep02/02.webp",
+      "start": 30.742,
+      "lead": "第一",
+      "key": "说清话",
+      "fx": 2,
+      "cues": [
+        {
+          "start": 30.992,
+          "text": "第一，说清话。"
+        },
+        {
+          "start": 33.316,
+          "text": "汇报、谈价、解释误会，很多机会不是输在能力，是输在说不清。"
+        },
+        {
+          "start": 39.456,
+          "text": "记住顺序：先说结论，再说理由，最后说下一步。"
+        },
+        {
+          "start": 44.372,
+          "text": "话说清了，别人才愿意把事交给你。"
+        }
+      ],
+      "pages": [
+        {
+          "start": 30.992,
+          "end": 33.176,
+          "text": "第一说清话",
+          "anim": "smash",
+          "hot": [
+            {
+              "word": "说清话",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "start": 33.316,
+          "end": 35.4,
+          "text": "汇报谈价解释误会",
+          "anim": "gold",
+          "hot": [
+            {
+              "word": "谈价",
+              "color": "gold"
+            }
+          ]
+        },
+        {
+          "start": 35.4,
+          "end": 37.942,
+          "text": "很多机会不是输在能力",
+          "anim": "right",
+          "hot": [
+            {
+              "word": "机会",
+              "color": "cyan"
+            }
+          ]
+        },
+        {
+          "start": 37.942,
+          "end": 39.316,
+          "text": "是输在说不清",
+          "anim": "left",
+          "hot": [
+            {
+              "word": "说不清",
+              "color": "red"
+            }
+          ]
+        },
+        {
+          "start": 39.456,
+          "end": 40.6,
+          "text": "记住顺序",
+          "anim": "fade",
+          "hot": [
+            {
+              "word": "顺序",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "start": 40.6,
+          "end": 41.743,
+          "text": "先说结论",
+          "anim": "chars",
+          "hot": [
+            {
+              "word": "结论",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "start": 41.743,
+          "end": 42.887,
+          "text": "再说理由",
+          "anim": "smash",
+          "hot": [
+            {
+              "word": "理由",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "start": 42.887,
+          "end": 44.232,
+          "text": "最后说下一步",
+          "anim": "gold",
+          "hot": [
+            {
+              "word": "下一步",
+              "color": "cyan"
+            }
+          ]
+        },
+        {
+          "start": 44.372,
+          "end": 45.49,
+          "text": "话说清了",
+          "anim": "right",
+          "hot": [
+            {
+              "word": "说清",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "start": 45.49,
+          "end": 46.828,
+          "text": "别人才愿意",
+          "anim": "left",
+          "hot": [
+            {
+              "word": "愿意",
+              "color": "gold"
+            }
+          ]
+        },
+        {
+          "start": 46.828,
+          "end": 47.924,
+          "text": "把事交给你",
+          "anim": "fade",
+          "hot": [
+            {
+              "word": "交给你",
+              "color": "gold"
+            }
+          ]
+        }
+      ]
     },
     {
-     "start": 10.162,
-     "text": "后来才发现，拉开差距的不是学历，是几个没人教、却天天要用的技能。"
+      "image": "cognition/ep02/03.webp",
+      "start": 48.164,
+      "lead": "第二",
+      "key": "算清账",
+      "fx": 3,
+      "cues": [
+        {
+          "start": 48.414,
+          "text": "第二，算清账。"
+        },
+        {
+          "start": 50.762,
+          "text": "收入多少不重要，留得下多少才重要。"
+        },
+        {
+          "start": 54.67,
+          "text": "每月固定记账，固定存一笔，先给自己留安全垫。"
+        },
+        {
+          "start": 59.442,
+          "text": "手里有余粮，做决定才不慌，机会来了才敢接。"
+        }
+      ],
+      "pages": [
+        {
+          "start": 48.414,
+          "end": 50.622,
+          "text": "第二算清账",
+          "anim": "smash",
+          "hot": [
+            {
+              "word": "算清账",
+              "color": "gold"
+            }
+          ]
+        },
+        {
+          "start": 50.762,
+          "end": 52.658,
+          "text": "收入多少不重要",
+          "anim": "gold",
+          "hot": [
+            {
+              "word": "收入",
+              "color": "gold"
+            }
+          ]
+        },
+        {
+          "start": 52.658,
+          "end": 54.53,
+          "text": "留得下多少才重要",
+          "anim": "right",
+          "hot": [
+            {
+              "word": "留得下",
+              "color": "gold"
+            }
+          ]
+        },
+        {
+          "start": 54.67,
+          "end": 56.221,
+          "text": "每月固定记账",
+          "anim": "left",
+          "hot": [
+            {
+              "word": "记账",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "start": 56.221,
+          "end": 57.554,
+          "text": "固定存一笔",
+          "anim": "fade",
+          "hot": [
+            {
+              "word": "存一笔",
+              "color": "gold"
+            }
+          ]
+        },
+        {
+          "start": 57.554,
+          "end": 59.302,
+          "text": "先给自己留安全垫",
+          "anim": "chars",
+          "hot": [
+            {
+              "word": "安全垫",
+              "color": "gold"
+            }
+          ]
+        },
+        {
+          "start": 59.442,
+          "end": 60.783,
+          "text": "手里有余粮",
+          "anim": "smash",
+          "hot": [
+            {
+              "word": "余粮",
+              "color": "gold"
+            }
+          ]
+        },
+        {
+          "start": 60.783,
+          "end": 62.343,
+          "text": "做决定才不慌",
+          "anim": "gold",
+          "hot": [
+            {
+              "word": "不慌",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "start": 62.343,
+          "end": 63.882,
+          "text": "机会来了才敢接",
+          "anim": "right",
+          "hot": [
+            {
+              "word": "机会",
+              "color": "cyan"
+            }
+          ]
+        }
+      ]
     },
     {
-     "start": 16.47,
-     "text": "真正值钱的，不多，就七个。"
+      "image": "cognition/ep02/04.webp",
+      "start": 64.122,
+      "lead": "第三",
+      "key": "写下来",
+      "fx": 5,
+      "cues": [
+        {
+          "start": 64.372,
+          "text": "第三，写下来。"
+        },
+        {
+          "start": 66.648,
+          "text": "脑子记不住，纸记得住。"
+        },
+        {
+          "start": 69.524,
+          "text": "想法、复盘、清单，全写下来，人就不靠情绪做决定。"
+        },
+        {
+          "start": 75.76,
+          "text": "写清楚的问题，往往已经解决了一半。"
+        }
+      ],
+      "pages": [
+        {
+          "start": 64.372,
+          "end": 66.508,
+          "text": "第三写下来",
+          "anim": "smash",
+          "hot": [
+            {
+              "word": "写下来",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "start": 66.648,
+          "end": 68.3,
+          "text": "脑子记不住",
+          "anim": "gold",
+          "hot": [
+            {
+              "word": "记不住",
+              "color": "red"
+            }
+          ]
+        },
+        {
+          "start": 68.3,
+          "end": 69.384,
+          "text": "纸记得住",
+          "anim": "right",
+          "hot": [
+            {
+              "word": "纸记得住",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "start": 69.524,
+          "end": 71.465,
+          "text": "想法复盘清单",
+          "anim": "left",
+          "hot": [
+            {
+              "word": "复盘",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "start": 71.465,
+          "end": 72.859,
+          "text": "全写下来",
+          "anim": "fade",
+          "hot": [
+            {
+              "word": "写下来",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "start": 72.859,
+          "end": 74.8,
+          "text": "人就不靠情绪",
+          "anim": "chars",
+          "hot": [
+            {
+              "word": "情绪",
+              "color": "red"
+            }
+          ]
+        },
+        {
+          "start": 74.8,
+          "end": 75.62,
+          "text": "做决定",
+          "anim": "smash",
+          "hot": [
+            {
+              "word": "决定",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "start": 75.76,
+          "end": 77.453,
+          "text": "写清楚的问题",
+          "anim": "gold",
+          "hot": [
+            {
+              "word": "写清楚",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "start": 77.453,
+          "end": 79.6,
+          "text": "往往已经解决了一半",
+          "anim": "right",
+          "hot": [
+            {
+              "word": "一半",
+              "color": "gold"
+            }
+          ]
+        }
+      ]
     },
     {
-     "start": 20.066,
-     "text": "练一个，少吃一次亏。练三年，整个人都不一样。"
+      "image": "cognition/ep02/05.webp",
+      "start": 79.84,
+      "lead": "第四",
+      "key": "卖出去",
+      "fx": 1,
+      "cues": [
+        {
+          "start": 80.09,
+          "text": "第四，卖出去。"
+        },
+        {
+          "start": 82.486,
+          "text": "会做事，还要会让人知道你的价值。"
+        },
+        {
+          "start": 86.274,
+          "text": "介绍自己、谈条件、争取机会，本质都是把价值说给对的人听。"
+        },
+        {
+          "start": 92.174,
+          "text": "酒香也怕巷子深，普通人更要学会开口。"
+        }
+      ],
+      "pages": [
+        {
+          "start": 80.09,
+          "end": 82.346,
+          "text": "第四卖出去",
+          "anim": "smash",
+          "hot": [
+            {
+              "word": "卖出去",
+              "color": "gold"
+            }
+          ]
+        },
+        {
+          "start": 82.486,
+          "end": 83.409,
+          "text": "会做事",
+          "anim": "gold",
+          "hot": [
+            {
+              "word": "做事",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "start": 83.409,
+          "end": 85.233,
+          "text": "还要会让人知道",
+          "anim": "right",
+          "hot": [
+            {
+              "word": "让人知道",
+              "color": "gold"
+            }
+          ]
+        },
+        {
+          "start": 85.233,
+          "end": 86.134,
+          "text": "你的价值",
+          "anim": "left",
+          "hot": [
+            {
+              "word": "价值",
+              "color": "gold"
+            }
+          ]
+        },
+        {
+          "start": 86.274,
+          "end": 87.983,
+          "text": "介绍自己谈条件",
+          "anim": "fade",
+          "hot": [
+            {
+              "word": "谈条件",
+              "color": "gold"
+            }
+          ]
+        },
+        {
+          "start": 87.983,
+          "end": 89.059,
+          "text": "争取机会",
+          "anim": "chars",
+          "hot": [
+            {
+              "word": "机会",
+              "color": "cyan"
+            }
+          ]
+        },
+        {
+          "start": 89.059,
+          "end": 90.768,
+          "text": "本质都是把价值",
+          "anim": "smash",
+          "hot": [
+            {
+              "word": "价值",
+              "color": "gold"
+            }
+          ]
+        },
+        {
+          "start": 90.768,
+          "end": 92.034,
+          "text": "说给对的人听",
+          "anim": "gold",
+          "hot": [
+            {
+              "word": "对的人",
+              "color": "cyan"
+            }
+          ]
+        },
+        {
+          "start": 92.174,
+          "end": 94.129,
+          "text": "酒香也怕巷子深",
+          "anim": "right",
+          "hot": [
+            {
+              "word": "巷子深",
+              "color": "red"
+            }
+          ]
+        },
+        {
+          "start": 94.129,
+          "end": 96.302,
+          "text": "普通人更要学会开口",
+          "anim": "left",
+          "hot": [
+            {
+              "word": "开口",
+              "color": "green"
+            }
+          ]
+        }
+      ]
     },
     {
-     "start": 25.654,
-     "text": "不用一次全练，先挑离自己最近的一个，死磕九十天。"
+      "image": "cognition/ep02/06.webp",
+      "start": 96.542,
+      "lead": "第五",
+      "key": "管时间",
+      "fx": 2,
+      "cues": [
+        {
+          "start": 96.792,
+          "text": "第五，管时间。"
+        },
+        {
+          "start": 99.02,
+          "text": "时间不管理，就会被琐事吃掉。"
+        },
+        {
+          "start": 102.472,
+          "text": "每天只定三件最重要的事，先做完，再处理别的。"
+        },
+        {
+          "start": 107.244,
+          "text": "一天赢一次，三年就赢一千次。"
+        }
+      ],
+      "pages": [
+        {
+          "start": 96.792,
+          "end": 98.88,
+          "text": "第五管时间",
+          "anim": "smash",
+          "hot": [
+            {
+              "word": "管时间",
+              "color": "cyan"
+            }
+          ]
+        },
+        {
+          "start": 99.02,
+          "end": 100.562,
+          "text": "时间不管理",
+          "anim": "gold",
+          "hot": [
+            {
+              "word": "管理",
+              "color": "cyan"
+            }
+          ]
+        },
+        {
+          "start": 100.562,
+          "end": 102.332,
+          "text": "就会被琐事吃掉",
+          "anim": "right",
+          "hot": [
+            {
+              "word": "琐事",
+              "color": "red"
+            }
+          ]
+        },
+        {
+          "start": 102.472,
+          "end": 103.947,
+          "text": "每天只定三件",
+          "anim": "left",
+          "hot": [
+            {
+              "word": "三件",
+              "color": "cyan"
+            }
+          ]
+        },
+        {
+          "start": 103.947,
+          "end": 105.214,
+          "text": "最重要的事",
+          "anim": "fade",
+          "hot": [
+            {
+              "word": "最重要",
+              "color": "gold"
+            }
+          ]
+        },
+        {
+          "start": 105.214,
+          "end": 106.065,
+          "text": "先做完",
+          "anim": "chars",
+          "hot": [
+            {
+              "word": "先做完",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "start": 106.065,
+          "end": 107.104,
+          "text": "再处理别的",
+          "anim": "smash",
+          "hot": [
+            {
+              "word": "别的",
+              "color": "red"
+            }
+          ]
+        },
+        {
+          "start": 107.244,
+          "end": 108.786,
+          "text": "一天赢一次",
+          "anim": "gold",
+          "hot": [
+            {
+              "word": "赢一次",
+              "color": "gold"
+            }
+          ]
+        },
+        {
+          "start": 108.786,
+          "end": 110.556,
+          "text": "三年就赢一千次",
+          "anim": "right",
+          "hot": [
+            {
+              "word": "一千次",
+              "color": "gold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": "cognition/ep02/07.webp",
+      "start": 110.796,
+      "lead": "第六",
+      "key": "练身体",
+      "fx": 3,
+      "cues": [
+        {
+          "start": 111.046,
+          "text": "第六，练身体。"
+        },
+        {
+          "start": 113.346,
+          "text": "身体是所有技能的底盘。"
+        },
+        {
+          "start": 116.246,
+          "text": "睡够、走够、少熬夜，精力稳，判断才稳。"
+        },
+        {
+          "start": 121.474,
+          "text": "年轻时透支的，往后都要连本带利还。"
+        }
+      ],
+      "pages": [
+        {
+          "start": 111.046,
+          "end": 113.206,
+          "text": "第六练身体",
+          "anim": "smash",
+          "hot": [
+            {
+              "word": "练身体",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "start": 113.346,
+          "end": 116.106,
+          "text": "身体是所有技能的底盘",
+          "anim": "gold",
+          "hot": [
+            {
+              "word": "底盘",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "start": 116.246,
+          "end": 118.79,
+          "text": "睡够走够少熬夜",
+          "anim": "right",
+          "hot": [
+            {
+              "word": "少熬夜",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "start": 118.79,
+          "end": 120.078,
+          "text": "精力稳",
+          "anim": "left",
+          "hot": [
+            {
+              "word": "精力",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "start": 120.078,
+          "end": 121.334,
+          "text": "判断才稳",
+          "anim": "fade",
+          "hot": [
+            {
+              "word": "判断",
+              "color": "gold"
+            }
+          ]
+        },
+        {
+          "start": 121.474,
+          "end": 123.109,
+          "text": "年轻时透支的",
+          "anim": "chars",
+          "hot": [
+            {
+              "word": "透支",
+              "color": "red"
+            }
+          ]
+        },
+        {
+          "start": 123.109,
+          "end": 124.283,
+          "text": "往后都要",
+          "anim": "smash",
+          "hot": [
+            {
+              "word": "往后",
+              "color": "cyan"
+            }
+          ]
+        },
+        {
+          "start": 124.283,
+          "end": 125.434,
+          "text": "连本带利还",
+          "anim": "gold",
+          "hot": [
+            {
+              "word": "连本带利",
+              "color": "red"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": "cognition/ep02/08.webp",
+      "start": 125.674,
+      "lead": "第七",
+      "key": "学新工具",
+      "fx": 5,
+      "cues": [
+        {
+          "start": 125.924,
+          "text": "第七，学新工具。"
+        },
+        {
+          "start": 128.392,
+          "text": "新工具不是赶时髦，是省时间。"
+        },
+        {
+          "start": 131.916,
+          "text": "每半年学会一个能提高效率的工具，慢慢就和同龄人拉开距离。"
+        },
+        {
+          "start": 137.576,
+          "text": "不用追最新，先把一个用熟。"
+        }
+      ],
+      "pages": [
+        {
+          "start": 125.924,
+          "end": 128.252,
+          "text": "第七学新工具",
+          "anim": "smash",
+          "hot": [
+            {
+              "word": "新工具",
+              "color": "cyan"
+            }
+          ]
+        },
+        {
+          "start": 128.392,
+          "end": 130.743,
+          "text": "新工具不是赶时髦",
+          "anim": "gold",
+          "hot": [
+            {
+              "word": "赶时髦",
+              "color": "red"
+            }
+          ]
+        },
+        {
+          "start": 130.743,
+          "end": 131.776,
+          "text": "是省时间",
+          "anim": "right",
+          "hot": [
+            {
+              "word": "省时间",
+              "color": "cyan"
+            }
+          ]
+        },
+        {
+          "start": 131.916,
+          "end": 133.442,
+          "text": "每半年学会一个",
+          "anim": "left",
+          "hot": [
+            {
+              "word": "半年",
+              "color": "cyan"
+            }
+          ]
+        },
+        {
+          "start": 133.442,
+          "end": 135.156,
+          "text": "能提高效率的工具",
+          "anim": "fade",
+          "hot": [
+            {
+              "word": "效率",
+              "color": "gold"
+            }
+          ]
+        },
+        {
+          "start": 135.156,
+          "end": 136.682,
+          "text": "慢慢就和同龄人",
+          "anim": "chars",
+          "hot": [
+            {
+              "word": "同龄人",
+              "color": "cyan"
+            }
+          ]
+        },
+        {
+          "start": 136.682,
+          "end": 137.436,
+          "text": "拉开距离",
+          "anim": "smash",
+          "hot": [
+            {
+              "word": "距离",
+              "color": "gold"
+            }
+          ]
+        },
+        {
+          "start": 137.576,
+          "end": 139.113,
+          "text": "不用追最新",
+          "anim": "gold",
+          "hot": [
+            {
+              "word": "最新",
+              "color": "red"
+            }
+          ]
+        },
+        {
+          "start": 139.113,
+          "end": 140.624,
+          "text": "先把一个用熟",
+          "anim": "right",
+          "hot": [
+            {
+              "word": "用熟",
+              "color": "green"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "image": "cognition/ep02/09.webp",
+      "start": 140.864,
+      "lead": "结尾",
+      "key": "练九十天",
+      "fx": 1,
+      "cues": [
+        {
+          "start": 141.114,
+          "text": "技能不在多，在用得上。"
+        },
+        {
+          "start": 144.038,
+          "text": "二十五岁开始不晚，三十五岁开始也不晚。"
+        },
+        {
+          "start": 148.258,
+          "text": "怕的是每年都说，以后再说。"
+        },
+        {
+          "start": 151.47,
+          "text": "先挑一个，练九十天。"
+        },
+        {
+          "start": 154.562,
+          "text": "九十天后，你会感谢今天没继续乱学。"
+        }
+      ],
+      "pages": [
+        {
+          "start": 141.114,
+          "end": 142.795,
+          "text": "技能不在多",
+          "anim": "smash",
+          "hot": [
+            {
+              "word": "不在多",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "start": 142.795,
+          "end": 143.898,
+          "text": "在用得上",
+          "anim": "gold",
+          "hot": [
+            {
+              "word": "用得上",
+              "color": "gold"
+            }
+          ]
+        },
+        {
+          "start": 144.038,
+          "end": 146.089,
+          "text": "二十五岁开始不晚",
+          "anim": "right",
+          "hot": [
+            {
+              "word": "不晚",
+              "color": "cyan"
+            }
+          ]
+        },
+        {
+          "start": 146.089,
+          "end": 148.118,
+          "text": "三十五岁开始也不晚",
+          "anim": "left",
+          "hot": [
+            {
+              "word": "也不晚",
+              "color": "cyan"
+            }
+          ]
+        },
+        {
+          "start": 148.258,
+          "end": 150.314,
+          "text": "怕的是每年都说",
+          "anim": "fade",
+          "hot": [
+            {
+              "word": "每年",
+              "color": "red"
+            }
+          ]
+        },
+        {
+          "start": 150.314,
+          "end": 151.33,
+          "text": "以后再说",
+          "anim": "chars",
+          "hot": [
+            {
+              "word": "以后",
+              "color": "red"
+            }
+          ]
+        },
+        {
+          "start": 151.47,
+          "end": 153.124,
+          "text": "先挑一个",
+          "anim": "smash",
+          "hot": [
+            {
+              "word": "挑一个",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "start": 153.124,
+          "end": 154.422,
+          "text": "练九十天",
+          "anim": "gold",
+          "hot": [
+            {
+              "word": "练九十天",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "start": 154.562,
+          "end": 155.736,
+          "text": "九十天后",
+          "anim": "right",
+          "hot": [
+            {
+              "word": "九十天",
+              "color": "cyan"
+            }
+          ]
+        },
+        {
+          "start": 155.736,
+          "end": 157.371,
+          "text": "你会感谢今天",
+          "anim": "left",
+          "hot": [
+            {
+              "word": "感谢",
+              "color": "gold"
+            }
+          ]
+        },
+        {
+          "start": 157.371,
+          "end": 158.522,
+          "text": "没继续乱学",
+          "anim": "fade",
+          "hot": [
+            {
+              "word": "乱学",
+              "color": "red"
+            }
+          ]
+        }
+      ]
     }
-   ],
-   "pages": [
-    {
-     "start": 0.45,
-     "end": 2.494,
-     "text": "如果能回到25岁",
-     "anim": "smash",
-     "hot": [
-      "25岁"
-     ]
-    },
-    {
-     "start": 2.494,
-     "end": 4.29,
-     "text": "我不会再什么都学",
-     "anim": "gold",
-     "hot": []
-    },
-    {
-     "start": 4.43,
-     "end": 6.089,
-     "text": "年轻时总怕落后",
-     "anim": "right",
-     "hot": []
-    },
-    {
-     "start": 6.089,
-     "end": 7.543,
-     "text": "课程买了一堆",
-     "anim": "left",
-     "hot": []
-    },
-    {
-     "start": 7.543,
-     "end": 8.793,
-     "text": "书翻了几页",
-     "anim": "fade",
-     "hot": []
-    },
-    {
-     "start": 8.793,
-     "end": 10.022,
-     "text": "哪个都没用上",
-     "anim": "chars",
-     "hot": []
-    },
-    {
-     "start": 10.162,
-     "end": 11.364,
-     "text": "后来才发现",
-     "anim": "smash",
-     "hot": []
-    },
-    {
-     "start": 11.364,
-     "end": 13.354,
-     "text": "拉开差距的不是学历",
-     "anim": "gold",
-     "hot": []
-    },
-    {
-     "start": 13.354,
-     "end": 14.754,
-     "text": "是几个没人教",
-     "anim": "right",
-     "hot": []
-    },
-    {
-     "start": 14.754,
-     "end": 16.33,
-     "text": "却天天要用的技能",
-     "anim": "left",
-     "hot": []
-    },
-    {
-     "start": 16.47,
-     "end": 18.992,
-     "text": "真正值钱的不多",
-     "anim": "fade",
-     "hot": []
-    },
-    {
-     "start": 18.992,
-     "end": 19.926,
-     "text": "就七个",
-     "anim": "chars",
-     "hot": [
-      "七个"
-     ]
-    },
-    {
-     "start": 20.066,
-     "end": 22.52,
-     "text": "练一个少吃一次亏",
-     "anim": "smash",
-     "hot": []
-    },
-    {
-     "start": 22.52,
-     "end": 23.626,
-     "text": "练三年",
-     "anim": "gold",
-     "hot": []
-    },
-    {
-     "start": 23.626,
-     "end": 25.514,
-     "text": "整个人都不一样",
-     "anim": "right",
-     "hot": []
-    },
-    {
-     "start": 25.654,
-     "end": 27.198,
-     "text": "不用一次全练",
-     "anim": "left",
-     "hot": []
-    },
-    {
-     "start": 27.198,
-     "end": 29.176,
-     "text": "先挑离自己最近的",
-     "anim": "fade",
-     "hot": []
-    },
-    {
-     "start": 29.176,
-     "end": 30.502,
-     "text": "死磕九十天",
-     "anim": "chars",
-     "hot": [
-      "死磕九十天"
-     ]
-    }
-   ]
-  },
-  {
-   "image": "cognition/ep02/02.webp",
-   "start": 30.742,
-   "lead": "第一",
-   "key": "说清话",
-   "fx": 2,
-   "cues": [
-    {
-     "start": 30.992,
-     "text": "第一，说清话。"
-    },
-    {
-     "start": 33.316,
-     "text": "汇报、谈价、解释误会，很多机会不是输在能力，是输在说不清。"
-    },
-    {
-     "start": 39.456,
-     "text": "记住顺序：先说结论，再说理由，最后说下一步。"
-    },
-    {
-     "start": 44.372,
-     "text": "话说清了，别人才愿意把事交给你。"
-    }
-   ],
-   "pages": [
-    {
-     "start": 30.992,
-     "end": 33.176,
-     "text": "第一说清话",
-     "anim": "smash",
-     "hot": [
-      "第一"
-     ]
-    },
-    {
-     "start": 33.316,
-     "end": 35.4,
-     "text": "汇报谈价解释误会",
-     "anim": "gold",
-     "hot": []
-    },
-    {
-     "start": 35.4,
-     "end": 37.942,
-     "text": "很多机会不是输在能力",
-     "anim": "right",
-     "hot": []
-    },
-    {
-     "start": 37.942,
-     "end": 39.316,
-     "text": "是输在说不清",
-     "anim": "left",
-     "hot": [
-      "说不清"
-     ]
-    },
-    {
-     "start": 39.456,
-     "end": 40.6,
-     "text": "记住顺序",
-     "anim": "fade",
-     "hot": []
-    },
-    {
-     "start": 40.6,
-     "end": 41.743,
-     "text": "先说结论",
-     "anim": "chars",
-     "hot": []
-    },
-    {
-     "start": 41.743,
-     "end": 42.887,
-     "text": "再说理由",
-     "anim": "smash",
-     "hot": []
-    },
-    {
-     "start": 42.887,
-     "end": 44.232,
-     "text": "最后说下一步",
-     "anim": "gold",
-     "hot": []
-    },
-    {
-     "start": 44.372,
-     "end": 45.49,
-     "text": "话说清了",
-     "anim": "right",
-     "hot": []
-    },
-    {
-     "start": 45.49,
-     "end": 46.828,
-     "text": "别人才愿意",
-     "anim": "left",
-     "hot": []
-    },
-    {
-     "start": 46.828,
-     "end": 47.924,
-     "text": "把事交给你",
-     "anim": "fade",
-     "hot": []
-    }
-   ]
-  },
-  {
-   "image": "cognition/ep02/03.webp",
-   "start": 48.164,
-   "lead": "第二",
-   "key": "算清账",
-   "fx": 3,
-   "cues": [
-    {
-     "start": 48.414,
-     "text": "第二，算清账。"
-    },
-    {
-     "start": 50.762,
-     "text": "收入多少不重要，留得下多少才重要。"
-    },
-    {
-     "start": 54.67,
-     "text": "每月固定记账，固定存一笔，先给自己留安全垫。"
-    },
-    {
-     "start": 59.442,
-     "text": "手里有余粮，做决定才不慌，机会来了才敢接。"
-    }
-   ],
-   "pages": [
-    {
-     "start": 48.414,
-     "end": 50.622,
-     "text": "第二算清账",
-     "anim": "smash",
-     "hot": [
-      "第二"
-     ]
-    },
-    {
-     "start": 50.762,
-     "end": 52.658,
-     "text": "收入多少不重要",
-     "anim": "gold",
-     "hot": []
-    },
-    {
-     "start": 52.658,
-     "end": 54.53,
-     "text": "留得下多少才重要",
-     "anim": "right",
-     "hot": [
-      "留得下"
-     ]
-    },
-    {
-     "start": 54.67,
-     "end": 56.221,
-     "text": "每月固定记账",
-     "anim": "left",
-     "hot": []
-    },
-    {
-     "start": 56.221,
-     "end": 57.554,
-     "text": "固定存一笔",
-     "anim": "fade",
-     "hot": []
-    },
-    {
-     "start": 57.554,
-     "end": 59.302,
-     "text": "先给自己留安全垫",
-     "anim": "chars",
-     "hot": [
-      "安全垫"
-     ]
-    },
-    {
-     "start": 59.442,
-     "end": 60.783,
-     "text": "手里有余粮",
-     "anim": "smash",
-     "hot": []
-    },
-    {
-     "start": 60.783,
-     "end": 62.343,
-     "text": "做决定才不慌",
-     "anim": "gold",
-     "hot": []
-    },
-    {
-     "start": 62.343,
-     "end": 63.882,
-     "text": "机会来了才敢接",
-     "anim": "right",
-     "hot": []
-    }
-   ]
-  },
-  {
-   "image": "cognition/ep02/04.webp",
-   "start": 64.122,
-   "lead": "第三",
-   "key": "写下来",
-   "fx": 5,
-   "cues": [
-    {
-     "start": 64.372,
-     "text": "第三，写下来。"
-    },
-    {
-     "start": 66.648,
-     "text": "脑子记不住，纸记得住。"
-    },
-    {
-     "start": 69.524,
-     "text": "想法、复盘、清单，全写下来，人就不靠情绪做决定。"
-    },
-    {
-     "start": 75.76,
-     "text": "写清楚的问题，往往已经解决了一半。"
-    }
-   ],
-   "pages": [
-    {
-     "start": 64.372,
-     "end": 66.508,
-     "text": "第三写下来",
-     "anim": "smash",
-     "hot": [
-      "第三"
-     ]
-    },
-    {
-     "start": 66.648,
-     "end": 68.3,
-     "text": "脑子记不住",
-     "anim": "gold",
-     "hot": []
-    },
-    {
-     "start": 68.3,
-     "end": 69.384,
-     "text": "纸记得住",
-     "anim": "right",
-     "hot": [
-      "纸记得住"
-     ]
-    },
-    {
-     "start": 69.524,
-     "end": 71.465,
-     "text": "想法复盘清单",
-     "anim": "left",
-     "hot": []
-    },
-    {
-     "start": 71.465,
-     "end": 72.859,
-     "text": "全写下来",
-     "anim": "fade",
-     "hot": []
-    },
-    {
-     "start": 72.859,
-     "end": 74.8,
-     "text": "人就不靠情绪",
-     "anim": "chars",
-     "hot": []
-    },
-    {
-     "start": 74.8,
-     "end": 75.62,
-     "text": "做决定",
-     "anim": "smash",
-     "hot": []
-    },
-    {
-     "start": 75.76,
-     "end": 77.453,
-     "text": "写清楚的问题",
-     "anim": "gold",
-     "hot": []
-    },
-    {
-     "start": 77.453,
-     "end": 79.6,
-     "text": "往往已经解决了一半",
-     "anim": "right",
-     "hot": []
-    }
-   ]
-  },
-  {
-   "image": "cognition/ep02/05.webp",
-   "start": 79.84,
-   "lead": "第四",
-   "key": "卖出去",
-   "fx": 1,
-   "cues": [
-    {
-     "start": 80.09,
-     "text": "第四，卖出去。"
-    },
-    {
-     "start": 82.486,
-     "text": "会做事，还要会让人知道你的价值。"
-    },
-    {
-     "start": 86.274,
-     "text": "介绍自己、谈条件、争取机会，本质都是把价值说给对的人听。"
-    },
-    {
-     "start": 92.174,
-     "text": "酒香也怕巷子深，普通人更要学会开口。"
-    }
-   ],
-   "pages": [
-    {
-     "start": 80.09,
-     "end": 82.346,
-     "text": "第四卖出去",
-     "anim": "smash",
-     "hot": [
-      "第四"
-     ]
-    },
-    {
-     "start": 82.486,
-     "end": 83.409,
-     "text": "会做事",
-     "anim": "gold",
-     "hot": []
-    },
-    {
-     "start": 83.409,
-     "end": 85.233,
-     "text": "还要会让人知道",
-     "anim": "right",
-     "hot": []
-    },
-    {
-     "start": 85.233,
-     "end": 86.134,
-     "text": "你的价值",
-     "anim": "left",
-     "hot": [
-      "价值"
-     ]
-    },
-    {
-     "start": 86.274,
-     "end": 87.983,
-     "text": "介绍自己谈条件",
-     "anim": "fade",
-     "hot": []
-    },
-    {
-     "start": 87.983,
-     "end": 89.059,
-     "text": "争取机会",
-     "anim": "chars",
-     "hot": []
-    },
-    {
-     "start": 89.059,
-     "end": 90.768,
-     "text": "本质都是把价值",
-     "anim": "smash",
-     "hot": []
-    },
-    {
-     "start": 90.768,
-     "end": 92.034,
-     "text": "说给对的人听",
-     "anim": "gold",
-     "hot": []
-    },
-    {
-     "start": 92.174,
-     "end": 94.129,
-     "text": "酒香也怕巷子深",
-     "anim": "right",
-     "hot": []
-    },
-    {
-     "start": 94.129,
-     "end": 96.302,
-     "text": "普通人更要学会开口",
-     "anim": "left",
-     "hot": []
-    }
-   ]
-  },
-  {
-   "image": "cognition/ep02/06.webp",
-   "start": 96.542,
-   "lead": "第五",
-   "key": "管时间",
-   "fx": 2,
-   "cues": [
-    {
-     "start": 96.792,
-     "text": "第五，管时间。"
-    },
-    {
-     "start": 99.02,
-     "text": "时间不管理，就会被琐事吃掉。"
-    },
-    {
-     "start": 102.472,
-     "text": "每天只定三件最重要的事，先做完，再处理别的。"
-    },
-    {
-     "start": 107.244,
-     "text": "一天赢一次，三年就赢一千次。"
-    }
-   ],
-   "pages": [
-    {
-     "start": 96.792,
-     "end": 98.88,
-     "text": "第五管时间",
-     "anim": "smash",
-     "hot": [
-      "第五"
-     ]
-    },
-    {
-     "start": 99.02,
-     "end": 100.562,
-     "text": "时间不管理",
-     "anim": "gold",
-     "hot": []
-    },
-    {
-     "start": 100.562,
-     "end": 102.332,
-     "text": "就会被琐事吃掉",
-     "anim": "right",
-     "hot": []
-    },
-    {
-     "start": 102.472,
-     "end": 103.947,
-     "text": "每天只定三件",
-     "anim": "left",
-     "hot": [
-      "三件"
-     ]
-    },
-    {
-     "start": 103.947,
-     "end": 105.214,
-     "text": "最重要的事",
-     "anim": "fade",
-     "hot": []
-    },
-    {
-     "start": 105.214,
-     "end": 106.065,
-     "text": "先做完",
-     "anim": "chars",
-     "hot": []
-    },
-    {
-     "start": 106.065,
-     "end": 107.104,
-     "text": "再处理别的",
-     "anim": "smash",
-     "hot": []
-    },
-    {
-     "start": 107.244,
-     "end": 108.786,
-     "text": "一天赢一次",
-     "anim": "gold",
-     "hot": []
-    },
-    {
-     "start": 108.786,
-     "end": 110.556,
-     "text": "三年就赢一千次",
-     "anim": "right",
-     "hot": []
-    }
-   ]
-  },
-  {
-   "image": "cognition/ep02/07.webp",
-   "start": 110.796,
-   "lead": "第六",
-   "key": "练身体",
-   "fx": 3,
-   "cues": [
-    {
-     "start": 111.046,
-     "text": "第六，练身体。"
-    },
-    {
-     "start": 113.346,
-     "text": "身体是所有技能的底盘。"
-    },
-    {
-     "start": 116.246,
-     "text": "睡够、走够、少熬夜，精力稳，判断才稳。"
-    },
-    {
-     "start": 121.474,
-     "text": "年轻时透支的，往后都要连本带利还。"
-    }
-   ],
-   "pages": [
-    {
-     "start": 111.046,
-     "end": 113.206,
-     "text": "第六练身体",
-     "anim": "smash",
-     "hot": [
-      "第六"
-     ]
-    },
-    {
-     "start": 113.346,
-     "end": 116.106,
-     "text": "身体是所有技能的底盘",
-     "anim": "gold",
-     "hot": [
-      "底盘"
-     ]
-    },
-    {
-     "start": 116.246,
-     "end": 118.79,
-     "text": "睡够走够少熬夜",
-     "anim": "right",
-     "hot": []
-    },
-    {
-     "start": 118.79,
-     "end": 120.078,
-     "text": "精力稳",
-     "anim": "left",
-     "hot": []
-    },
-    {
-     "start": 120.078,
-     "end": 121.334,
-     "text": "判断才稳",
-     "anim": "fade",
-     "hot": []
-    },
-    {
-     "start": 121.474,
-     "end": 123.109,
-     "text": "年轻时透支的",
-     "anim": "chars",
-     "hot": []
-    },
-    {
-     "start": 123.109,
-     "end": 124.283,
-     "text": "往后都要",
-     "anim": "smash",
-     "hot": []
-    },
-    {
-     "start": 124.283,
-     "end": 125.434,
-     "text": "连本带利还",
-     "anim": "gold",
-     "hot": []
-    }
-   ]
-  },
-  {
-   "image": "cognition/ep02/08.webp",
-   "start": 125.674,
-   "lead": "第七",
-   "key": "学新工具",
-   "fx": 5,
-   "cues": [
-    {
-     "start": 125.924,
-     "text": "第七，学新工具。"
-    },
-    {
-     "start": 128.392,
-     "text": "新工具不是赶时髦，是省时间。"
-    },
-    {
-     "start": 131.916,
-     "text": "每半年学会一个能提高效率的工具，慢慢就和同龄人拉开距离。"
-    },
-    {
-     "start": 137.576,
-     "text": "不用追最新，先把一个用熟。"
-    }
-   ],
-   "pages": [
-    {
-     "start": 125.924,
-     "end": 128.252,
-     "text": "第七学新工具",
-     "anim": "smash",
-     "hot": [
-      "第七"
-     ]
-    },
-    {
-     "start": 128.392,
-     "end": 130.743,
-     "text": "新工具不是赶时髦",
-     "anim": "gold",
-     "hot": []
-    },
-    {
-     "start": 130.743,
-     "end": 131.776,
-     "text": "是省时间",
-     "anim": "right",
-     "hot": [
-      "省时间"
-     ]
-    },
-    {
-     "start": 131.916,
-     "end": 133.442,
-     "text": "每半年学会一个",
-     "anim": "left",
-     "hot": []
-    },
-    {
-     "start": 133.442,
-     "end": 135.156,
-     "text": "能提高效率的工具",
-     "anim": "fade",
-     "hot": []
-    },
-    {
-     "start": 135.156,
-     "end": 136.682,
-     "text": "慢慢就和同龄人",
-     "anim": "chars",
-     "hot": []
-    },
-    {
-     "start": 136.682,
-     "end": 137.436,
-     "text": "拉开距离",
-     "anim": "smash",
-     "hot": []
-    },
-    {
-     "start": 137.576,
-     "end": 139.113,
-     "text": "不用追最新",
-     "anim": "gold",
-     "hot": []
-    },
-    {
-     "start": 139.113,
-     "end": 140.624,
-     "text": "先把一个用熟",
-     "anim": "right",
-     "hot": []
-    }
-   ]
-  },
-  {
-   "image": "cognition/ep02/09.webp",
-   "start": 140.864,
-   "lead": "结尾",
-   "key": "练九十天",
-   "fx": 1,
-   "cues": [
-    {
-     "start": 141.114,
-     "text": "技能不在多，在用得上。"
-    },
-    {
-     "start": 144.038,
-     "text": "二十五岁开始不晚，三十五岁开始也不晚。"
-    },
-    {
-     "start": 148.258,
-     "text": "怕的是每年都说，以后再说。"
-    },
-    {
-     "start": 151.47,
-     "text": "先挑一个，练九十天。"
-    },
-    {
-     "start": 154.562,
-     "text": "九十天后，你会感谢今天没继续乱学。"
-    }
-   ],
-   "pages": [
-    {
-     "start": 141.114,
-     "end": 142.795,
-     "text": "技能不在多",
-     "anim": "smash",
-     "hot": []
-    },
-    {
-     "start": 142.795,
-     "end": 143.898,
-     "text": "在用得上",
-     "anim": "gold",
-     "hot": [
-      "用得上"
-     ]
-    },
-    {
-     "start": 144.038,
-     "end": 146.089,
-     "text": "二十五岁开始不晚",
-     "anim": "right",
-     "hot": []
-    },
-    {
-     "start": 146.089,
-     "end": 148.118,
-     "text": "三十五岁开始也不晚",
-     "anim": "left",
-     "hot": []
-    },
-    {
-     "start": 148.258,
-     "end": 150.314,
-     "text": "怕的是每年都说",
-     "anim": "fade",
-     "hot": []
-    },
-    {
-     "start": 150.314,
-     "end": 151.33,
-     "text": "以后再说",
-     "anim": "chars",
-     "hot": []
-    },
-    {
-     "start": 151.47,
-     "end": 153.124,
-     "text": "先挑一个",
-     "anim": "smash",
-     "hot": []
-    },
-    {
-     "start": 153.124,
-     "end": 154.422,
-     "text": "练九十天",
-     "anim": "gold",
-     "hot": [
-      "练九十天"
-     ]
-    },
-    {
-     "start": 154.562,
-     "end": 155.736,
-     "text": "九十天后",
-     "anim": "right",
-     "hot": []
-    },
-    {
-     "start": 155.736,
-     "end": 157.371,
-     "text": "你会感谢今天",
-     "anim": "left",
-     "hot": []
-    },
-    {
-     "start": 157.371,
-     "end": 158.522,
-     "text": "没继续乱学",
-     "anim": "fade",
-     "hot": []
-    }
-   ]
-  }
- ]
+  ]
 }

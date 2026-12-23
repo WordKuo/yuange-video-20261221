@@ -23,7 +23,7 @@ export function CenterSubtitle({
     .reverse()
     .find((p) => p.start <= t);
   if (!page) return null;
-  const { text, marks, size } = subtitleFit(page, sceneKey);
+  const { text, marks, colors, size } = subtitleFit(page, sceneKey);
   const age = t - page.start,
     anim = page.anim;
   let opacity = 1,
@@ -84,9 +84,17 @@ export function CenterSubtitle({
     >
       {Array.from(text, (c, j) => {
         const hot = marks.has(offset);
+        const hotColor =
+          colors.get(offset) === "red"
+            ? COLORS.hotRed
+            : colors.get(offset) === "cyan"
+              ? COLORS.hotCyan
+              : colors.get(offset) === "green"
+                ? COLORS.hotGreen
+                : COLORS.subtitleHot;
         offset += c.length;
         const style: CSSProperties = hot
-          ? { color: COLORS.subtitleHot, fontSize: "1.42em", margin: "0 .07em" }
+          ? { color: hotColor, fontSize: "1.42em", margin: "0 .07em" }
           : {};
         if (isOpening) {
           const q = clamp((age - j * 0.055) / 0.27);
@@ -99,7 +107,7 @@ export function CenterSubtitle({
         } else if (anim === "gold" && hot) {
           const b = Math.sin(clamp(age / 0.5) * Math.PI);
           style.transform = `translateY(${-8 * b}px) scale(${1 + 0.07 * b})`;
-          style.textShadow = `0 0 ${16 * b}px ${COLORS.subtitleHot}, ${shadow}`;
+          style.textShadow = `0 0 ${16 * b}px ${hotColor}, ${shadow}`;
         }
         return (
           <span key={j} style={style}>

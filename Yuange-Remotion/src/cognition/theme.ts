@@ -1,7 +1,10 @@
 export const COLORS = {
   stageBg: "#0c0e11",
   subtitleText: "#fffdf6", // 字幕白字
-  subtitleHot: "#ffda63", // 重点词金色
+  subtitleHot: "#ffda63", // 重点词金色（钱/收益）
+  hotRed: "#ff7a66", // 警告/错误
+  hotCyan: "#7fd8d4", // 时间/机会
+  hotGreen: "#9ad98f", // 行动/坚持
   subtitleStroke: "rgba(60,30,0,0.45)", // 字幕描边
   recRed: "#ff3036",
   recText: "#fafafa",

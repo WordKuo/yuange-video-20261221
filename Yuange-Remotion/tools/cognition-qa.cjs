@@ -104,7 +104,7 @@ function preflight(data, report, requireAudio) {
             p.text.trim() &&
             (p.hot === undefined ||
               (Array.isArray(p.hot) &&
-                p.hot.every((w) => typeof w === "string"))),
+                p.hot.every((w) => typeof w === "string" || (w && typeof w.word === "string" && ["gold","red","cyan","green",undefined].includes(w.color))))),
           label + "字幕或关键词无效",
         );
       });
