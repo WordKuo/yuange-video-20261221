@@ -11,7 +11,9 @@
     "cognition": "remotion render CognitionVideo out/cognition.mp4 --props=src/cognition/example-props.json",
     "cognition:sample": "remotion render CognitionVideo out/sample5.mp4 --props=src/cognition/example-props.json --frames=0-149",
     "cognition:contact": "ffmpeg -y -i out/sample5.mp4 -vf \"fps=2,scale=480:270,tile=5x2\" -frames:v 1 out/contact.jpg",
-    "cognition:test": "tsc src/cognition/pagination.ts --skipLibCheck --target es2022 --module commonjs --outDir out/tests && node tools/cognition-test.cjs"
+    "cognition:test": "npm run cognition:build-qa && node tools/cognition-test.cjs",
+    "cognition:build-qa": "tsc src/cognition/pagination.ts src/cognition/subtitleFit.ts --skipLibCheck --target es2022 --module commonjs --outDir out/tests",
+    "cognition:qa": "npm run cognition:build-qa && node tools/cognition-qa.cjs"
   },
   "keywords": [],
   "author": "",

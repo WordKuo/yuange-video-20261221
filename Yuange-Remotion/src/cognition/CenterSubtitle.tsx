@@ -2,10 +2,7 @@ import type { CSSProperties } from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { COLORS, black, serif, clamp, ease } from "./theme";
 import type { SubtitlePage } from "./types";
-const defaults =
-  "翻身 现金 十件事 投资 底气 干净 一小时 认知差 眼界 资产 负债 睡眠 复盘 复利 注意力 坚持 努力 维护 清晨 财商 心态 形象 环境 身体".split(
-    " ",
-  );
+import { subtitleFit } from "./subtitleFit";
 const shadow = "0 5px 18px " + black(0.85);
 export function CenterSubtitle({
   pages,
@@ -26,19 +23,9 @@ export function CenterSubtitle({
     .reverse()
     .find((p) => p.start <= t);
   if (!page) return null;
-  const text = page.text.replace(
-    /[，。！？、；：,.!?;:"'“”‘’《》【】（）()…—·]/g,
-    "",
-  );
-  const marks = new Set<number>();
-  for (const word of page.hot ?? [sceneKey, ...defaults]) {
-    if (!word) continue;
-    for (let i = text.indexOf(word); i >= 0; i = text.indexOf(word, i + 1))
-      for (let j = i; j < i + word.length; j++) marks.add(j);
-  }
+  const { text, marks, size } = subtitleFit(page, sceneKey);
   const age = t - page.start,
-    anim = page.anim,
-    L = Array.from(text).length;
+    anim = page.anim;
   let opacity = 1,
     x = 0,
     y = 0,
@@ -89,7 +76,8 @@ export function CenterSubtitle({
         textShadow: shadow + ",0 2px 4px " + black(0.69),
         WebkitTextStroke: "2px " + COLORS.subtitleStroke,
         color: COLORS.subtitleText,
-        fontSize: L <= 5 ? 166 : L <= 7 ? 147 : L <= 9 ? 128 : 112,
+        fontSize: size,
+        whiteSpace: "pre",
         opacity,
         transform: `translate(${x}px,${y}px) scale(${scale})`,
       }}

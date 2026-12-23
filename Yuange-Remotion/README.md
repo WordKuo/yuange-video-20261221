@@ -98,3 +98,22 @@ npx remotion render CognitionVideo out/cognition.mp4 --props=src/cognition/examp
 1. 复制 src/cognition/example-props.json 到 out/episode.json。把正式图放入 public/cognition/01.jpg 至 12.jpg，或修改各幕 image。将整片混音放在 public/episodes/mix.m4a，在 JSON 顶层加 `"audioSrc":"episodes/mix.m4a"`。片头音效、旁白和 BGM 在外部混好。路径均相对于 public。
 2. 按 src/cognition/types.ts 填入从零递增的场景时间和真实配音绝对秒数。每幕可提供直接定时的 pages，或提供 cues 与人工分好的 pageTable。缺少页表时每句作为一页。指定 hot 数组可覆盖默认词表。fx 留空按 1、2、3、5 轮换。
 3. 先运行 `npx remotion render CognitionVideo out/sample5.mp4 --props=out/episode.json --frames=0-149`。确认后去掉帧范围并改输出名。示例第一章反向滑入可用 `--frames=582-731` 检查。
+
+### 批量预检和渲染
+
+需要 Node、FFmpeg 和 ffprobe。建议每个 JSON 对应一条视频，沿用上面的完整 props 结构。以下命令在 Yuange-Remotion 目录执行。
+
+```bash
+# 只检查数据和素材
+npm run cognition:qa -- --check out/episode.json
+# 无参数时跑内置示例。传多个文件时按顺序逐条渲染前五秒
+npm run cognition:qa -- out/episode.json out/next.json
+# 样片自动质检通过后接着渲染并检查全片
+npm run cognition:qa -- --full out/episode.json out/next.json
+```
+
+- 每次在 out/qa 新建独立批次，每条保存 report.json，预检通过后保存 props.json。渲染模式另有 sample.mp4 和 contact.jpg，全片模式另有 full.mp4。一条失败仍继续下一条，任一失败最终退出码非零。静音样片允许没有 audioSrc，全片缺音轨需显式加 --silent。
+- 检查图片解码、字体文件头、场景及字幕时间、页表文案和音轨长度。音轨时长容差 0.5 秒。没有语音识别，仍需试听逐句同步。预分页 pages 优先，直接由制作端提供时以页面时间为准。
+- 字幕按中文全角字宽、间距和重点词放大比例估算，超出 1680px 会缩小，低于 64px 时预检提示重新分页。此项不检测动画过程中每个像素的边界。
+- 每帧缩至 320×180 检查平均亮度。每幕起始允许连续最多 5 帧暗场，其余时间亮度不超过 20、连续 6 帧暗场、亮度达到 230 或单帧高出两侧 40 以上均标记复核。报告帧号从零开始。极暗或极亮的素材可能触发误报。
+- 可用 FFMPEG 和 FFPROBE 指定检测用程序路径，QA_BINARIES 指向 Remotion 编码工具目录。默认并发 2 帧，可用 QA_CONCURRENCY 调整。现有 cognition 和 cognition:sample 命令仍可独立使用。
