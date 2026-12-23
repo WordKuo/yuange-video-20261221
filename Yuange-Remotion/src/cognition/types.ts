@@ -1,4 +1,4 @@
-export type FxKind = 1 | 2 | 3 | 5; // 注意：没有 4，fx4 圆形扩散已去掉，类型层面就不许出现
+export type FxKind = 1 | 2 | 3 | 5 | 6 | 7 | 8; // 注意：没有 4，fx4 圆形扩散已去掉；6分裂合并 7四象限拼图 8百叶窗（开头特效，显式指定）
 
 export interface Cue {
   start: number; // 句首时间，秒，全片绝对时间（配音真实时间戳，不许均分估算）

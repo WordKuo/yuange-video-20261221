@@ -8,7 +8,7 @@ import {
   continueRender,
   cancelRender,
 } from "remotion";
-import { ChapterScene, rotation } from "./ChapterScene";
+import { ChapterScene, allFx } from "./ChapterScene";
 import { Notice } from "./Notice";
 import { RecDot } from "./RecDot";
 import { BrandMark } from "./BrandMark";
@@ -25,7 +25,7 @@ export function metadata({ props }: { props: CognitionVideoProps }) {
       )
     )
       throw Error("场景时间需递增且至少一帧");
-    if (fx !== undefined && !rotation.includes(fx))
+    if (fx !== undefined && !(allFx as readonly number[]).includes(fx))
       throw Error("未知转场 " + fx);
   });
   return { durationInFrames: Math.round(durationInSeconds * fps) };

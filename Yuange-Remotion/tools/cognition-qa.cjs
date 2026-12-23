@@ -68,7 +68,7 @@ function preflight(data, report, requireAudio) {
       label + "时间不递增",
     );
     check(
-      s.fx === undefined || [1, 2, 3, 5].includes(s.fx),
+      s.fx === undefined || [1, 2, 3, 5, 6, 7, 8].includes(s.fx),
       label + "转场无效",
     );
     const file = asset(s.image);
