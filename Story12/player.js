@@ -5,14 +5,28 @@ let t=0,idx=-1,run=false,at=0,fx=true,ac,an,bins,hit=false,raf
 if(d.voice)$("small").textContent="空格播放或暂停　·　左右键切镜";const voice=d.voice?new Audio(d.voice):null
 function resize(){let k=Math.min(view.clientWidth/1920,view.clientHeight/1080);stage.style.transform='translate('+((view.clientWidth-1920*k)/2)+'px,'+((view.clientHeight-1080*k)/2)+'px) scale('+k+')'}
 new ResizeObserver(resize).observe(view);resize()
-range.max=d.duration;$('#brand').textContent=d.brand;$('#notice').textContent=d.notice
+cap.parentElement.style.display='none';range.max=d.duration;$('#brand').textContent=d.brand;$('#notice').textContent=d.notice
 
-const rails=[...document.querySelectorAll('.rail')]
-const nodes=d.nodes.map((name,j)=>{
- const b=rails[j>>1].appendChild(document.createElement('button'))
- b.textContent=name;b.onclick=e=>{e.stopPropagation();seek(S[3*j].start)}
- return b
+const chaptersEl=$('#chapters'),foottext=$('#foottext'),progressFill=$('#progressFill')
+const chapterNames=S.slice(1,11).map(s=>s.key)
+const chapterEls=chapterNames.map((name,j)=>{
+ const el=document.createElement('span');el.dataset.name=name;el.textContent=name;chaptersEl.appendChild(el);return el
 })
+function updateFooter(i){
+ progressFill.style.width=(clamp(t/d.duration)*100)+'%'
+ const inChapters=i>=1&&i<=10
+ chaptersEl.style.display=inChapters?'flex':'none'
+ foottext.style.display=inChapters?'none':'block'
+ if(inChapters){
+  chapterEls.forEach((el,j)=>{
+   const state=j<i-1?'done':j===i-1?'current':''
+   if(el.className!==state){el.className=state;el.innerHTML=(state==='done'?'<b>✓</b>':'')+el.dataset.name}
+  })
+ }else{
+  const html=i===0?'普通人最值得长期投入的<em>十件事</em>':'先挑一件，<em>坚持下去</em>'
+  if(foottext.innerHTML!==html)foottext.innerHTML=html
+ }
+}
 const btns=S.map((s,i)=>{let b=$('nav').appendChild(document.createElement('button'));b.textContent=i===0?'引言':i===S.length-1?'结尾':pad(i);b.title=s.lead+s.key;b.onclick=()=>seek(s.start);return b})
 function initAudio(){
  if(!window.AudioContext)return
@@ -35,20 +49,13 @@ function draw(audible=false){
  if(idx!==i){
  idx=i;hit=false;if(audible)sound(false)
  btns.forEach((b,j)=>b.classList.toggle('on',i===j))
- nodes.forEach((b,j)=>b.classList.toggle('current',j===Math.floor(i/3)))
  bg.style.backgroundImage=fg.style.backgroundImage='url('+JSON.stringify(s.image)+')';fg.hidden=!inset
- title.replaceChildren();title.style.fontSize=Math.min(164,1510/(s.lead+s.key).length)+'px'
- Array.from(s.lead+s.key).forEach((c,j)=>{let a=title.appendChild(document.createElement('i'));a.textContent=c;a.style.color=j>=s.lead.length?(red?'#ff886d':'#ffda82'):'#fffdf6'})
  }
  const reveal=clamp(u/.42),z=1+.14*(1-Math.cos(p*Math.PI))/2
  bg.style.transform='scale('+(z+.06)+') translateX('+((1-reveal)**3*8)+'%)'
  bg.style.filter='blur('+((inset?14:0)+18*(1-reveal)**2)+'px)'
  fg.style.transform='scale('+(1+.08*p)+')';fg.style.opacity=reveal
  $('#flash').style.opacity=i&&red?.65*(1-clamp(u/.22)):0
- const delay=Math.min(.055,.75/title.children.length)
- Array.from(title.children).forEach((c,j)=>{let q=clamp((u-.21-(red?0:j*delay))/.34);c.style.opacity=clamp(q*3);c.style.transform='scale('+(red?.15+.85*(1-(1-q)**3):1+.75*(1-q)**3-.05*Math.sin(q*Math.PI))+')'})
- if(red)title.style.transform='scale('+(.6+.4*clamp((u-.18)/.39))+')';else title.style.transform=''
- if(u>=.34+(red?0:s.lead.length*delay)&&!hit){if(audible)sound(true);hit=true}
  const opening=i===0&&d.animatedIntro
  intro.hidden=!opening
  if(opening){
@@ -65,11 +72,19 @@ function draw(audible=false){
  }else title.style.flexWrap='nowrap'
  lastTime=t
  function easeIn(v){return clamp((v-3.04)/.32)}
- const text=s.cues.findLast(c=>t>=c[0])?.[1]||''
- if(cap.dataset.value!==text){cap.dataset.value=text;cap.replaceChildren();const j=text.indexOf(s.key);if(j<0||!s.key)cap.textContent=text;else{cap.append(text.slice(0,j));cap.appendChild(document.createElement('em')).textContent=s.key;cap.append(text.slice(j+s.key.length))}cap.style.display=text?'inline-block':'none'}
- const group=Math.floor(i/3),a=S[group*3].start,b=S[group*3+3]?.start??d.duration
- const progress=(group+clamp((t-a)/(b-a)))/2
- rails.forEach((rail,k)=>{rail.style.setProperty('--progress',clamp(progress-k)*100+'%');rail.style.setProperty('--dot',k===Math.min(1,Math.floor(progress))?'block':'none')})
+ const cue=s.cues.findLast(c=>t>=c[0]),text=cue?.[1]||''
+ if(title.dataset.value!==text){title.dataset.value=text;title.replaceChildren()
+  title.style.cssText='position:absolute;top:320px;width:100%;height:440px;display:flex;align-items:center;align-content:center;justify-content:center;flex-wrap:wrap;font-weight:900;letter-spacing:2px;line-height:1.3;padding:0 230px;box-sizing:border-box;text-shadow:0 5px 18px #000d,0 2px 4px #000b'
+  const L=text.length;title.style.fontSize=(L<=6?150:L<=10?116:L<=14?94:L<=18?80:66)+'px'
+  const kws=[s.key,'投资','底气','干净','一小时','认知差','眼界','资产','负债','睡眠','复盘','复利','注意力','坚持'].filter(k=>k&&text.includes(k))
+  let pos=0;const marks=[]
+  kws.forEach(k=>{let j=text.indexOf(k);while(j>=0){marks.push([j,j+k.length]);j=text.indexOf(k,j+1)}})
+  Array.from(text).forEach((c,j)=>{let a=title.appendChild(document.createElement('i'));a.textContent=c;const hot=marks.some(m=>j>=m[0]&&j<m[1]);a.style.color=hot?'#ffda63':'#fffdf6';if(hot)a.style.fontSize='1.38em'})
+ }
+ const cq=cue?clamp((t-cue[0])/.35):1
+ title.style.opacity=text?clamp(cq*2.5):0
+ title.style.transform='scale('+(1+.22*(1-cq)**3)+')'
+ updateFooter(i)
  range.value=t;$('time').textContent=fmt(t)+' / '+fmt(d.duration)
 }
 function seek(v){t=Math.min(d.duration,Math.max(0,v));at=performance.now()-t*1000;if(voice)voice.currentTime=t;draw()}
