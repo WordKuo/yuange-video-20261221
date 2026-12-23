@@ -1,0 +1,1721 @@
+{
+ "durationInSeconds": 193.45,
+ "audioSrc": "cognition/ep02r-mix.m4a",
+ "scenes": [
+  {
+   "image": "cognition/ep02/01.webp",
+   "start": 0.0,
+   "lead": "钩子",
+   "key": "回到25岁",
+   "fx": 1,
+   "cues": [
+    {
+     "start": 0,
+     "text": "如果让我回到25岁，我会逼自己死磕这7个技能。"
+    },
+    {
+     "start": 5.036,
+     "text": "不是喊你努力的鸡汤，是36岁回头看，真心觉得这些要是早点明白，很多弯路根本不用走。"
+    },
+    {
+     "start": 13.36,
+     "text": "今天我一条一条讲给你听。"
+    }
+   ],
+   "pages": [
+    {
+     "start": 0.0,
+     "text": "如果让我回到25岁",
+     "anim": "smash",
+     "hot": [
+      {
+       "word": "25岁",
+       "color": "cyan"
+      }
+     ],
+     "end": 1.86
+    },
+    {
+     "start": 1.86,
+     "text": "我会逼自己死磕",
+     "anim": "gold",
+     "hot": [
+      {
+       "word": "死磕",
+       "color": "green"
+      }
+     ],
+     "end": 3.15
+    },
+    {
+     "start": 3.15,
+     "text": "这7个技能",
+     "anim": "right",
+     "hot": [
+      {
+       "word": "7个技能",
+       "color": "gold"
+      }
+     ],
+     "end": 5.02
+    },
+    {
+     "start": 5.02,
+     "text": "不是喊你努力的鸡汤",
+     "anim": "left",
+     "hot": [
+      {
+       "word": "鸡汤",
+       "color": "red"
+      }
+     ],
+     "end": 6.5
+    },
+    {
+     "start": 6.5,
+     "text": "是36岁回头看",
+     "anim": "fade",
+     "hot": [
+      {
+       "word": "36岁",
+       "color": "cyan"
+      }
+     ],
+     "end": 8.46
+    },
+    {
+     "start": 8.46,
+     "text": "真心觉得这些",
+     "anim": "chars",
+     "hot": [
+      {
+       "word": "真心",
+       "color": "gold"
+      }
+     ],
+     "end": 9.54
+    },
+    {
+     "start": 9.54,
+     "text": "要是早点明白",
+     "anim": "smash",
+     "hot": [
+      {
+       "word": "早点",
+       "color": "cyan"
+      }
+     ],
+     "end": 10.92
+    },
+    {
+     "start": 10.92,
+     "text": "很多弯路根本不用走",
+     "anim": "gold",
+     "hot": [
+      {
+       "word": "弯路",
+       "color": "red"
+      }
+     ],
+     "end": 13.42
+    },
+    {
+     "start": 13.42,
+     "text": "今天我一条一条",
+     "anim": "right",
+     "hot": [
+      {
+       "word": "一条一条",
+       "color": "green"
+      }
+     ],
+     "end": 14.54
+    },
+    {
+     "start": 14.54,
+     "text": "讲给你听",
+     "anim": "left",
+     "hot": [
+      {
+       "word": "讲给你听",
+       "color": "gold"
+      }
+     ],
+     "end": 15.962
+    }
+   ]
+  },
+  {
+   "image": "cognition/ep02/02.webp",
+   "start": 15.962,
+   "lead": "第一",
+   "key": "沟通能力",
+   "fx": 2,
+   "cues": [
+    {
+     "start": 16.212,
+     "text": "第一，沟通能力。"
+    },
+    {
+     "start": 18.632,
+     "text": "不是让你多说讨好的话，而是几句话，就能把双方的需求和意思说清楚。"
+    },
+    {
+     "start": 24.916,
+     "text": "以前因为不会说话得罪人、搞砸合作，才逼着自己练。"
+    },
+    {
+     "start": 30.048,
+     "text": "后来才明白，要站在对方的角度说。不是讨好，是让话说到别人心里。"
+    }
+   ],
+   "pages": [
+    {
+     "start": 16.16,
+     "text": "第一沟通能力",
+     "anim": "fade",
+     "hot": [
+      {
+       "word": "沟通能力",
+       "color": "gold"
+      }
+     ],
+     "end": 18.62
+    },
+    {
+     "start": 18.62,
+     "text": "不是让你多说",
+     "anim": "chars",
+     "hot": [
+      {
+       "word": "多说",
+       "color": "red"
+      }
+     ],
+     "end": 19.58
+    },
+    {
+     "start": 19.58,
+     "text": "讨好的话",
+     "anim": "smash",
+     "hot": [
+      {
+       "word": "讨好",
+       "color": "red"
+      }
+     ],
+     "end": 20.54
+    },
+    {
+     "start": 20.54,
+     "text": "而是几句话",
+     "anim": "gold",
+     "hot": [
+      {
+       "word": "几句话",
+       "color": "gold"
+      }
+     ],
+     "end": 21.62
+    },
+    {
+     "start": 21.62,
+     "text": "就能把双方的需求",
+     "anim": "right",
+     "hot": [
+      {
+       "word": "需求",
+       "color": "gold"
+      }
+     ],
+     "end": 22.9
+    },
+    {
+     "start": 22.9,
+     "text": "和意思说清楚",
+     "anim": "left",
+     "hot": [
+      {
+       "word": "说清楚",
+       "color": "green"
+      }
+     ],
+     "end": 24.92
+    },
+    {
+     "start": 24.92,
+     "text": "以前因为不会说话",
+     "anim": "fade",
+     "hot": [
+      {
+       "word": "不会说话",
+       "color": "red"
+      }
+     ],
+     "end": 26.3
+    },
+    {
+     "start": 26.3,
+     "text": "得罪人搞砸合作",
+     "anim": "chars",
+     "hot": [
+      {
+       "word": "搞砸",
+       "color": "red"
+      }
+     ],
+     "end": 28.04
+    },
+    {
+     "start": 28.04,
+     "text": "才逼着自己练",
+     "anim": "smash",
+     "hot": [
+      {
+       "word": "逼着自己练",
+       "color": "green"
+      }
+     ],
+     "end": 30.0
+    },
+    {
+     "start": 30.0,
+     "text": "后来才明白",
+     "anim": "gold",
+     "hot": [
+      {
+       "word": "才明白",
+       "color": "gold"
+      }
+     ],
+     "end": 30.94
+    },
+    {
+     "start": 30.94,
+     "text": "要站在对方的角度说",
+     "anim": "right",
+     "hot": [
+      {
+       "word": "对方的角度",
+       "color": "gold"
+      }
+     ],
+     "end": 33.06
+    },
+    {
+     "start": 33.06,
+     "text": "不是讨好",
+     "anim": "left",
+     "hot": [
+      {
+       "word": "不是讨好",
+       "color": "red"
+      }
+     ],
+     "end": 34.22
+    },
+    {
+     "start": 34.22,
+     "text": "是让话说到",
+     "anim": "fade",
+     "hot": [
+      {
+       "word": "说到",
+       "color": "green"
+      }
+     ],
+     "end": 34.94
+    },
+    {
+     "start": 34.94,
+     "text": "别人心里",
+     "anim": "chars",
+     "hot": [
+      {
+       "word": "别人心里",
+       "color": "gold"
+      }
+     ],
+     "end": 36.394
+    }
+   ]
+  },
+  {
+   "image": "cognition/ep02/07.webp",
+   "start": 36.394,
+   "lead": "第二",
+   "key": "精力管理",
+   "fx": 3,
+   "cues": [
+    {
+     "start": 36.644,
+     "text": "第二，精力管理。"
+    },
+    {
+     "start": 38.992,
+     "text": "这一条特别简单：早睡早起、锻炼身体、健康饮食、定期休息，就四件事。"
+    },
+    {
+     "start": 46.452,
+     "text": "二十多岁熬夜扛得住，三十岁后身体加倍还债。"
+    },
+    {
+     "start": 51.464,
+     "text": "早起走一圈，状态好过躺一天。"
+    },
+    {
+     "start": 54.916,
+     "text": "人有精力才能干成事，不会分配时间和精力，生活只会越过越累。"
+    }
+   ],
+   "pages": [
+    {
+     "start": 36.7,
+     "text": "第二精力管理",
+     "anim": "smash",
+     "hot": [
+      {
+       "word": "精力管理",
+       "color": "gold"
+      }
+     ],
+     "end": 38.9
+    },
+    {
+     "start": 38.9,
+     "text": "这一条特别简单",
+     "anim": "gold",
+     "hot": [
+      {
+       "word": "特别简单",
+       "color": "gold"
+      }
+     ],
+     "end": 40.66
+    },
+    {
+     "start": 40.66,
+     "text": "早睡早起",
+     "anim": "right",
+     "hot": [
+      {
+       "word": "早睡早起",
+       "color": "green"
+      }
+     ],
+     "end": 41.427
+    },
+    {
+     "start": 41.427,
+     "text": "锻炼身体",
+     "anim": "left",
+     "hot": [
+      {
+       "word": "锻炼",
+       "color": "green"
+      }
+     ],
+     "end": 42.68
+    },
+    {
+     "start": 42.68,
+     "text": "健康饮食",
+     "anim": "fade",
+     "hot": [
+      {
+       "word": "健康",
+       "color": "green"
+      }
+     ],
+     "end": 43.82
+    },
+    {
+     "start": 43.82,
+     "text": "定期休息",
+     "anim": "chars",
+     "hot": [
+      {
+       "word": "休息",
+       "color": "green"
+      }
+     ],
+     "end": 44.72
+    },
+    {
+     "start": 44.72,
+     "text": "就四件事",
+     "anim": "smash",
+     "hot": [
+      {
+       "word": "四件事",
+       "color": "gold"
+      }
+     ],
+     "end": 46.48
+    },
+    {
+     "start": 46.48,
+     "text": "二十多岁熬夜扛得住",
+     "anim": "gold",
+     "hot": [
+      {
+       "word": "熬夜",
+       "color": "red"
+      }
+     ],
+     "end": 48.48
+    },
+    {
+     "start": 48.48,
+     "text": "三十岁后身体加倍还债",
+     "anim": "right",
+     "hot": [
+      {
+       "word": "加倍还债",
+       "color": "red"
+      }
+     ],
+     "end": 51.38
+    },
+    {
+     "start": 51.38,
+     "text": "早起走一圈",
+     "anim": "left",
+     "hot": [
+      {
+       "word": "早起",
+       "color": "green"
+      }
+     ],
+     "end": 52.8
+    },
+    {
+     "start": 52.8,
+     "text": "状态好过躺一天",
+     "anim": "fade",
+     "hot": [
+      {
+       "word": "躺一天",
+       "color": "red"
+      }
+     ],
+     "end": 54.8
+    },
+    {
+     "start": 54.8,
+     "text": "人有精力才能干成事",
+     "anim": "chars",
+     "hot": [
+      {
+       "word": "精力",
+       "color": "gold"
+      }
+     ],
+     "end": 56.72
+    },
+    {
+     "start": 56.72,
+     "text": "不会分配时间和精力",
+     "anim": "smash",
+     "hot": [
+      {
+       "word": "时间",
+       "color": "cyan"
+      }
+     ],
+     "end": 58.5
+    },
+    {
+     "start": 58.5,
+     "text": "生活只会越过越累",
+     "anim": "gold",
+     "hot": [
+      {
+       "word": "越过越累",
+       "color": "red"
+      }
+     ],
+     "end": 60.758
+    }
+   ]
+  },
+  {
+   "image": "cognition/ep02/06.webp",
+   "start": 60.758,
+   "lead": "第三",
+   "key": "执行力",
+   "fx": 5,
+   "cues": [
+    {
+     "start": 61.008,
+     "text": "第三，执行力。"
+    },
+    {
+     "start": 63.284,
+     "text": "光想没用。我以前脑子里规划得天花乱坠，就是不行动，总觉得没准备好。"
+    },
+    {
+     "start": 70.216,
+     "text": "结果机会没了，别人做成了，我还在原地。"
+    },
+    {
+     "start": 74.316,
+     "text": "后来才彻底明白：不用准备得很完美，但必须马上开始。"
+    },
+    {
+     "start": 79.472,
+     "text": "只有先干起来，问题才会出现，才有机会修正。"
+    },
+    {
+     "start": 84.052,
+     "text": "就凭执行力这一条，你就能跑赢大多数同龄人，这话一点都不夸张。"
+    }
+   ],
+   "pages": [
+    {
+     "start": 61.1,
+     "text": "第三执行力",
+     "anim": "right",
+     "hot": [
+      {
+       "word": "执行力",
+       "color": "gold"
+      }
+     ],
+     "end": 63.18
+    },
+    {
+     "start": 63.18,
+     "text": "光想没用",
+     "anim": "left",
+     "hot": [
+      {
+       "word": "光想",
+       "color": "red"
+      }
+     ],
+     "end": 64.72
+    },
+    {
+     "start": 64.72,
+     "text": "我以前脑子里",
+     "anim": "fade",
+     "hot": [
+      {
+       "word": "脑子里",
+       "color": "red"
+      }
+     ],
+     "end": 65.6
+    },
+    {
+     "start": 65.6,
+     "text": "规划得天花乱坠",
+     "anim": "chars",
+     "hot": [
+      {
+       "word": "天花乱坠",
+       "color": "red"
+      }
+     ],
+     "end": 67.08
+    },
+    {
+     "start": 67.08,
+     "text": "就是不行动",
+     "anim": "smash",
+     "hot": [
+      {
+       "word": "不行动",
+       "color": "red"
+      }
+     ],
+     "end": 68.2
+    },
+    {
+     "start": 68.2,
+     "text": "总觉得没准备好",
+     "anim": "gold",
+     "hot": [
+      {
+       "word": "没准备好",
+       "color": "red"
+      }
+     ],
+     "end": 70.22
+    },
+    {
+     "start": 70.22,
+     "text": "结果机会没了",
+     "anim": "right",
+     "hot": [
+      {
+       "word": "机会",
+       "color": "cyan"
+      }
+     ],
+     "end": 71.56
+    },
+    {
+     "start": 71.56,
+     "text": "别人做成了",
+     "anim": "left",
+     "hot": [
+      {
+       "word": "做成了",
+       "color": "gold"
+      }
+     ],
+     "end": 72.58
+    },
+    {
+     "start": 72.58,
+     "text": "我还在原地",
+     "anim": "fade",
+     "hot": [
+      {
+       "word": "原地",
+       "color": "red"
+      }
+     ],
+     "end": 74.28
+    },
+    {
+     "start": 74.28,
+     "text": "后来才彻底明白",
+     "anim": "chars",
+     "hot": [
+      {
+       "word": "彻底明白",
+       "color": "gold"
+      }
+     ],
+     "end": 75.88
+    },
+    {
+     "start": 75.88,
+     "text": "不用准备得很完美",
+     "anim": "smash",
+     "hot": [
+      {
+       "word": "很完美",
+       "color": "red"
+      }
+     ],
+     "end": 77.3
+    },
+    {
+     "start": 77.3,
+     "text": "但必须马上开始",
+     "anim": "gold",
+     "hot": [
+      {
+       "word": "马上开始",
+       "color": "green"
+      }
+     ],
+     "end": 79.46
+    },
+    {
+     "start": 79.46,
+     "text": "只有先干起来",
+     "anim": "right",
+     "hot": [
+      {
+       "word": "先干起来",
+       "color": "green"
+      }
+     ],
+     "end": 80.7
+    },
+    {
+     "start": 80.7,
+     "text": "问题才会出现",
+     "anim": "left",
+     "hot": [
+      {
+       "word": "问题",
+       "color": "red"
+      }
+     ],
+     "end": 82.0
+    },
+    {
+     "start": 82.0,
+     "text": "才有机会修正",
+     "anim": "fade",
+     "hot": [
+      {
+       "word": "机会",
+       "color": "cyan"
+      }
+     ],
+     "end": 83.94
+    },
+    {
+     "start": 83.94,
+     "text": "就凭执行力这一条",
+     "anim": "chars",
+     "hot": [
+      {
+       "word": "执行力",
+       "color": "gold"
+      }
+     ],
+     "end": 85.94
+    },
+    {
+     "start": 85.94,
+     "text": "你就能跑赢",
+     "anim": "smash",
+     "hot": [
+      {
+       "word": "跑赢",
+       "color": "gold"
+      }
+     ],
+     "end": 86.7
+    },
+    {
+     "start": 86.7,
+     "text": "大多数同龄人",
+     "anim": "gold",
+     "hot": [
+      {
+       "word": "同龄人",
+       "color": "cyan"
+      }
+     ],
+     "end": 87.98
+    },
+    {
+     "start": 87.98,
+     "text": "这话一点都不夸张",
+     "anim": "right",
+     "hot": [
+      {
+       "word": "不夸张",
+       "color": "gold"
+      }
+     ],
+     "end": 90.134
+    }
+   ]
+  },
+  {
+   "image": "cognition/ep02/09.webp",
+   "start": 90.134,
+   "lead": "第四",
+   "key": "掌控情绪",
+   "fx": 1,
+   "cues": [
+    {
+     "start": 90.384,
+     "text": "第四，掌控情绪。"
+    },
+    {
+     "start": 93.044,
+     "text": "发火解决不了任何事，只会让事更糟。"
+    },
+    {
+     "start": 97.144,
+     "text": "先处理事，再处理情绪。"
+    },
+    {
+     "start": 100.188,
+     "text": "今天忍住一句气话，明天就能忍住一个冲动决定。"
+    },
+    {
+     "start": 104.888,
+     "text": "能管住情绪，才能管住人生。"
+    },
+    {
+     "start": 108.436,
+     "text": "厉害的人往往喜怒不形于色，好坏都神色如常。"
+    }
+   ],
+   "pages": [
+    {
+     "start": 90.42,
+     "text": "第四掌控情绪",
+     "anim": "left",
+     "hot": [
+      {
+       "word": "掌控情绪",
+       "color": "gold"
+      }
+     ],
+     "end": 93.1
+    },
+    {
+     "start": 93.1,
+     "text": "发火解决不了任何事",
+     "anim": "fade",
+     "hot": [
+      {
+       "word": "发火",
+       "color": "red"
+      }
+     ],
+     "end": 95.02
+    },
+    {
+     "start": 95.02,
+     "text": "只会让事更糟",
+     "anim": "chars",
+     "hot": [
+      {
+       "word": "更糟",
+       "color": "red"
+      }
+     ],
+     "end": 97.2
+    },
+    {
+     "start": 97.2,
+     "text": "先处理事",
+     "anim": "smash",
+     "hot": [
+      {
+       "word": "处理事",
+       "color": "green"
+      }
+     ],
+     "end": 98.28
+    },
+    {
+     "start": 98.28,
+     "text": "再处理情绪",
+     "anim": "gold",
+     "hot": [
+      {
+       "word": "情绪",
+       "color": "gold"
+      }
+     ],
+     "end": 100.2
+    },
+    {
+     "start": 100.2,
+     "text": "今天忍住一句气话",
+     "anim": "right",
+     "hot": [
+      {
+       "word": "忍住",
+       "color": "green"
+      }
+     ],
+     "end": 101.98
+    },
+    {
+     "start": 101.98,
+     "text": "明天就能忍住",
+     "anim": "left",
+     "hot": [
+      {
+       "word": "忍住",
+       "color": "green"
+      }
+     ],
+     "end": 102.94
+    },
+    {
+     "start": 102.94,
+     "text": "一个冲动决定",
+     "anim": "fade",
+     "hot": [
+      {
+       "word": "冲动",
+       "color": "red"
+      }
+     ],
+     "end": 104.78
+    },
+    {
+     "start": 104.78,
+     "text": "能管住情绪",
+     "anim": "chars",
+     "hot": [
+      {
+       "word": "管住情绪",
+       "color": "green"
+      }
+     ],
+     "end": 106.44
+    },
+    {
+     "start": 106.44,
+     "text": "才能管住人生",
+     "anim": "smash",
+     "hot": [
+      {
+       "word": "管住人生",
+       "color": "gold"
+      }
+     ],
+     "end": 108.48
+    },
+    {
+     "start": 108.48,
+     "text": "厉害的人往往",
+     "anim": "gold",
+     "hot": [
+      {
+       "word": "厉害",
+       "color": "gold"
+      }
+     ],
+     "end": 109.64
+    },
+    {
+     "start": 109.64,
+     "text": "喜怒不形于色",
+     "anim": "right",
+     "hot": [
+      {
+       "word": "喜怒不形于色",
+       "color": "gold"
+      }
+     ],
+     "end": 111.06
+    },
+    {
+     "start": 111.06,
+     "text": "好坏都神色如常",
+     "anim": "left",
+     "hot": [
+      {
+       "word": "神色如常",
+       "color": "gold"
+      }
+     ],
+     "end": 113.198
+    }
+   ]
+  },
+  {
+   "image": "cognition/ep02/08.webp",
+   "start": 113.198,
+   "lead": "第五",
+   "key": "学习力",
+   "fx": 2,
+   "cues": [
+    {
+     "start": 113.448,
+     "text": "第五，学习力。"
+    },
+    {
+     "start": 115.676,
+     "text": "毕业就扔掉书本的人太多了。学历只能证明你上过学，证明不了你能走多远。"
+    },
+    {
+     "start": 122.896,
+     "text": "30岁后我拼命补20多岁就该读的书，有点晚，但只要还在学，就能甩掉大部分不学的人。"
+    }
+   ],
+   "pages": [
+    {
+     "start": 113.36,
+     "text": "第五学习力",
+     "anim": "fade",
+     "hot": [
+      {
+       "word": "学习力",
+       "color": "gold"
+      }
+     ],
+     "end": 115.6
+    },
+    {
+     "start": 115.6,
+     "text": "毕业就扔掉书本",
+     "anim": "chars",
+     "hot": [
+      {
+       "word": "扔掉书本",
+       "color": "red"
+      }
+     ],
+     "end": 116.94
+    },
+    {
+     "start": 116.94,
+     "text": "的人太多了",
+     "anim": "smash",
+     "hot": [
+      {
+       "word": "太多了",
+       "color": "red"
+      }
+     ],
+     "end": 118.26
+    },
+    {
+     "start": 118.26,
+     "text": "学历只能证明",
+     "anim": "gold",
+     "hot": [
+      {
+       "word": "学历",
+       "color": "gold"
+      }
+     ],
+     "end": 119.44
+    },
+    {
+     "start": 119.44,
+     "text": "你上过学",
+     "anim": "right",
+     "hot": [
+      {
+       "word": "上过学",
+       "color": "cyan"
+      }
+     ],
+     "end": 120.44
+    },
+    {
+     "start": 120.44,
+     "text": "证明不了你",
+     "anim": "left",
+     "hot": [
+      {
+       "word": "证明不了",
+       "color": "red"
+      }
+     ],
+     "end": 121.22
+    },
+    {
+     "start": 121.22,
+     "text": "能走多远",
+     "anim": "fade",
+     "hot": [
+      {
+       "word": "走多远",
+       "color": "gold"
+      }
+     ],
+     "end": 122.94
+    },
+    {
+     "start": 122.94,
+     "text": "30岁后我拼命补",
+     "anim": "chars",
+     "hot": [
+      {
+       "word": "30岁",
+       "color": "cyan"
+      }
+     ],
+     "end": 124.48
+    },
+    {
+     "start": 124.48,
+     "text": "20多岁就该读的书",
+     "anim": "smash",
+     "hot": [
+      {
+       "word": "20多岁",
+       "color": "cyan"
+      }
+     ],
+     "end": 126.42
+    },
+    {
+     "start": 126.42,
+     "text": "有点晚但只要还在学",
+     "anim": "gold",
+     "hot": [
+      {
+       "word": "还在学",
+       "color": "green"
+      }
+     ],
+     "end": 128.48
+    },
+    {
+     "start": 128.48,
+     "text": "就能甩掉大部分",
+     "anim": "right",
+     "hot": [
+      {
+       "word": "甩掉",
+       "color": "gold"
+      }
+     ],
+     "end": 129.56
+    },
+    {
+     "start": 129.56,
+     "text": "不学的人",
+     "anim": "left",
+     "hot": [
+      {
+       "word": "不学",
+       "color": "red"
+      }
+     ],
+     "end": 130.85
+    }
+   ]
+  },
+  {
+   "image": "cognition/ep02/04.webp",
+   "start": 130.85,
+   "lead": "第六",
+   "key": "复盘",
+   "fx": 3,
+   "cues": [
+    {
+     "start": 131.1,
+     "text": "第六，复盘。"
+    },
+    {
+     "start": 133.232,
+     "text": "很多人不知道，一个人的成长，三成跟别人学，七成跟自己学。"
+    },
+    {
+     "start": 139.276,
+     "text": "不复盘，同样的错误反复犯，事情就推不动。"
+    },
+    {
+     "start": 143.88,
+     "text": "我每天睡前想三件事：哪里做得差，哪里做错了，怎么才能更好。"
+    },
+    {
+     "start": 149.972,
+     "text": "有些坑不是跳不过去，是自己没看明白。"
+    },
+    {
+     "start": 153.952,
+     "text": "不用跟别人比，今天比昨天强一点，攒久了就是天壤之别。"
+    }
+   ],
+   "pages": [
+    {
+     "start": 131.14,
+     "text": "第六复盘",
+     "anim": "fade",
+     "hot": [
+      {
+       "word": "复盘",
+       "color": "gold"
+      }
+     ],
+     "end": 133.26
+    },
+    {
+     "start": 133.26,
+     "text": "很多人不知道",
+     "anim": "chars",
+     "hot": [
+      {
+       "word": "不知道",
+       "color": "red"
+      }
+     ],
+     "end": 134.48
+    },
+    {
+     "start": 134.48,
+     "text": "一个人的成长",
+     "anim": "smash",
+     "hot": [
+      {
+       "word": "成长",
+       "color": "gold"
+      }
+     ],
+     "end": 135.52
+    },
+    {
+     "start": 135.52,
+     "text": "三成跟别人学",
+     "anim": "gold",
+     "hot": [
+      {
+       "word": "跟别人学",
+       "color": "cyan"
+      }
+     ],
+     "end": 137.2
+    },
+    {
+     "start": 137.2,
+     "text": "七成跟自己学",
+     "anim": "right",
+     "hot": [
+      {
+       "word": "跟自己学",
+       "color": "gold"
+      }
+     ],
+     "end": 139.12
+    },
+    {
+     "start": 139.12,
+     "text": "不复盘同样的",
+     "anim": "left",
+     "hot": [
+      {
+       "word": "不复盘",
+       "color": "red"
+      }
+     ],
+     "end": 140.82
+    },
+    {
+     "start": 140.82,
+     "text": "错误反复犯",
+     "anim": "fade",
+     "hot": [
+      {
+       "word": "反复犯",
+       "color": "red"
+      }
+     ],
+     "end": 142.04
+    },
+    {
+     "start": 142.04,
+     "text": "事情就推不动",
+     "anim": "chars",
+     "hot": [
+      {
+       "word": "推不动",
+       "color": "red"
+      }
+     ],
+     "end": 143.76
+    },
+    {
+     "start": 143.76,
+     "text": "我每天睡前想三件事",
+     "anim": "smash",
+     "hot": [
+      {
+       "word": "睡前",
+       "color": "green"
+      }
+     ],
+     "end": 145.9
+    },
+    {
+     "start": 145.9,
+     "text": "哪里做得差",
+     "anim": "gold",
+     "hot": [
+      {
+       "word": "做得差",
+       "color": "red"
+      }
+     ],
+     "end": 146.94
+    },
+    {
+     "start": 146.94,
+     "text": "哪里做错了",
+     "anim": "right",
+     "hot": [
+      {
+       "word": "做错了",
+       "color": "red"
+      }
+     ],
+     "end": 147.98
+    },
+    {
+     "start": 147.98,
+     "text": "怎么才能更好",
+     "anim": "left",
+     "hot": [
+      {
+       "word": "更好",
+       "color": "gold"
+      }
+     ],
+     "end": 149.86
+    },
+    {
+     "start": 149.86,
+     "text": "有些坑不是跳不过去",
+     "anim": "fade",
+     "hot": [
+      {
+       "word": "有些坑",
+       "color": "red"
+      }
+     ],
+     "end": 151.82
+    },
+    {
+     "start": 151.82,
+     "text": "是自己没看明白",
+     "anim": "chars",
+     "hot": [
+      {
+       "word": "没看明白",
+       "color": "red"
+      }
+     ],
+     "end": 153.9
+    },
+    {
+     "start": 153.9,
+     "text": "不用跟别人比",
+     "anim": "smash",
+     "hot": [
+      {
+       "word": "跟别人比",
+       "color": "red"
+      }
+     ],
+     "end": 155.3
+    },
+    {
+     "start": 155.3,
+     "text": "今天比昨天强一点",
+     "anim": "gold",
+     "hot": [
+      {
+       "word": "强一点",
+       "color": "green"
+      }
+     ],
+     "end": 156.75
+    },
+    {
+     "start": 156.75,
+     "text": "攒久了就是",
+     "anim": "right",
+     "hot": [
+      {
+       "word": "攒久了",
+       "color": "green"
+      }
+     ],
+     "end": 157.74
+    },
+    {
+     "start": 157.74,
+     "text": "天壤之别",
+     "anim": "left",
+     "hot": [
+      {
+       "word": "天壤之别",
+       "color": "gold"
+      }
+     ],
+     "end": 159.242
+    }
+   ]
+  },
+  {
+   "image": "cognition/ep02/03.webp",
+   "start": 159.242,
+   "lead": "最后",
+   "key": "自律",
+   "fx": 5,
+   "cues": [
+    {
+     "start": 159.492,
+     "text": "最后，自律。"
+    },
+    {
+     "start": 161.624,
+     "text": "很多人觉得自律就是吃苦，其实并不是。"
+    },
+    {
+     "start": 165.82,
+     "text": "当你知道想要什么，能看见未来的自己是什么样，因为相信，所以才能管住自己。"
+    },
+    {
+     "start": 172.44,
+     "text": "你管不住自己，就只能被生活管住。"
+    }
+   ],
+   "pages": [
+    {
+     "start": 159.38,
+     "text": "最后自律",
+     "anim": "fade",
+     "hot": [
+      {
+       "word": "自律",
+       "color": "gold"
+      }
+     ],
+     "end": 161.36
+    },
+    {
+     "start": 161.36,
+     "text": "很多人觉得自律",
+     "anim": "chars",
+     "hot": [
+      {
+       "word": "自律",
+       "color": "gold"
+      }
+     ],
+     "end": 163.08
+    },
+    {
+     "start": 163.08,
+     "text": "就是吃苦",
+     "anim": "smash",
+     "hot": [
+      {
+       "word": "吃苦",
+       "color": "red"
+      }
+     ],
+     "end": 164.16
+    },
+    {
+     "start": 164.16,
+     "text": "其实并不是",
+     "anim": "gold",
+     "hot": [
+      {
+       "word": "并不是",
+       "color": "gold"
+      }
+     ],
+     "end": 165.66
+    },
+    {
+     "start": 165.66,
+     "text": "当你知道想要什么",
+     "anim": "right",
+     "hot": [
+      {
+       "word": "想要什么",
+       "color": "gold"
+      }
+     ],
+     "end": 167.34
+    },
+    {
+     "start": 167.34,
+     "text": "能看见未来的自己",
+     "anim": "left",
+     "hot": [
+      {
+       "word": "未来的自己",
+       "color": "cyan"
+      }
+     ],
+     "end": 168.46
+    },
+    {
+     "start": 168.46,
+     "text": "是什么样",
+     "anim": "fade",
+     "hot": [
+      {
+       "word": "是什么样",
+       "color": "cyan"
+      }
+     ],
+     "end": 169.4
+    },
+    {
+     "start": 169.4,
+     "text": "因为相信",
+     "anim": "chars",
+     "hot": [
+      {
+       "word": "相信",
+       "color": "gold"
+      }
+     ],
+     "end": 170.26
+    },
+    {
+     "start": 170.26,
+     "text": "所以才能管住自己",
+     "anim": "smash",
+     "hot": [
+      {
+       "word": "管住自己",
+       "color": "green"
+      }
+     ],
+     "end": 172.3
+    },
+    {
+     "start": 172.3,
+     "text": "你管不住自己",
+     "anim": "gold",
+     "hot": [
+      {
+       "word": "管不住",
+       "color": "red"
+      }
+     ],
+     "end": 173.82
+    },
+    {
+     "start": 173.82,
+     "text": "就只能被生活管住",
+     "anim": "right",
+     "hot": [
+      {
+       "word": "被生活管住",
+       "color": "red"
+      }
+     ],
+     "end": 176.026
+    }
+   ]
+  },
+  {
+   "image": "cognition/ep02/09.webp",
+   "start": 176.026,
+   "lead": "结尾",
+   "key": "最缺哪一个",
+   "fx": 1,
+   "cues": [
+    {
+     "start": 176.276,
+     "text": "25岁没人告诉我这些，等弄明白了，已经36了。"
+    },
+    {
+     "start": 181.504,
+     "text": "挑一个你最缺的，先逼自己一把。"
+    },
+    {
+     "start": 185.076,
+     "text": "35岁时，你会狠狠感谢现在的自己。"
+    },
+    {
+     "start": 189.512,
+     "text": "你最缺哪一个？评论区告诉我。"
+    }
+   ],
+   "pages": [
+    {
+     "start": 176.16,
+     "text": "25岁没人告诉我这些",
+     "anim": "left",
+     "hot": [
+      {
+       "word": "25岁",
+       "color": "cyan"
+      }
+     ],
+     "end": 178.56
+    },
+    {
+     "start": 178.56,
+     "text": "等弄明白了",
+     "anim": "fade",
+     "hot": [
+      {
+       "word": "弄明白",
+       "color": "gold"
+      }
+     ],
+     "end": 179.48
+    },
+    {
+     "start": 179.48,
+     "text": "已经36了",
+     "anim": "chars",
+     "hot": [
+      {
+       "word": "36",
+       "color": "cyan"
+      }
+     ],
+     "end": 181.64
+    },
+    {
+     "start": 181.64,
+     "text": "挑一个你最缺的",
+     "anim": "smash",
+     "hot": [
+      {
+       "word": "最缺",
+       "color": "gold"
+      }
+     ],
+     "end": 183.16
+    },
+    {
+     "start": 183.16,
+     "text": "先逼自己一把",
+     "anim": "gold",
+     "hot": [
+      {
+       "word": "逼自己",
+       "color": "green"
+      }
+     ],
+     "end": 185.06
+    },
+    {
+     "start": 185.06,
+     "text": "35岁时",
+     "anim": "right",
+     "hot": [
+      {
+       "word": "35岁",
+       "color": "cyan"
+      }
+     ],
+     "end": 186.58
+    },
+    {
+     "start": 186.58,
+     "text": "你会狠狠感谢",
+     "anim": "left",
+     "hot": [
+      {
+       "word": "狠狠感谢",
+       "color": "gold"
+      }
+     ],
+     "end": 187.64
+    },
+    {
+     "start": 187.64,
+     "text": "现在的自己",
+     "anim": "fade",
+     "hot": [
+      {
+       "word": "现在的自己",
+       "color": "cyan"
+      }
+     ],
+     "end": 189.38
+    },
+    {
+     "start": 189.38,
+     "text": "你最缺哪一个",
+     "anim": "chars",
+     "hot": [
+      {
+       "word": "最缺哪一个",
+       "color": "gold"
+      }
+     ],
+     "end": 191.34
+    },
+    {
+     "start": 191.34,
+     "text": "评论区告诉我",
+     "anim": "smash",
+     "hot": [
+      {
+       "word": "评论区",
+       "color": "gold"
+      }
+     ],
+     "end": 193.45
+    }
+   ]
+  }
+ ]
+}

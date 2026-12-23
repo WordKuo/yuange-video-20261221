@@ -19,7 +19,9 @@
     "cognition:sample-fx8": "remotion render CognitionVideo out/sample-fx8.mp4 --props=src/cognition/sample-fx8-props.json --frames=0-149",
     "cognition:sample-brand": "remotion render CognitionVideo out/sample-brand15.mp4 --props=src/cognition/sample-brand-props.json --frames=0-449",
     "cognition:ep02-sample15": "remotion render CognitionVideo out/ep02-sample15.mp4 --props=src/cognition/ep02-props.json --frames=0-449",
-    "cognition:ep02": "remotion render CognitionVideo out/ep02.mp4 --props=src/cognition/ep02-props.json"
+    "cognition:ep02": "remotion render CognitionVideo out/ep02.mp4 --props=src/cognition/ep02-props.json",
+    "cognition:ep02r-sample15": "remotion render CognitionVideo out/ep02r-sample15.mp4 --props=src/cognition/ep02r-props.json --frames=0-449",
+    "cognition:ep02r": "remotion render CognitionVideo out/ep02r.mp4 --props=src/cognition/ep02r-props.json"
   },
   "keywords": [],
   "author": "",
