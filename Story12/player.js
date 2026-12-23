@@ -7,6 +7,24 @@ function resize(){let k=Math.min(view.clientWidth/1920,view.clientHeight/1080);s
 new ResizeObserver(resize).observe(view);resize()
 cap.parentElement.style.display='none';range.max=d.duration;$('#brand').textContent=d.brand;$('#notice').textContent=d.notice
 
+const PAGES=[] // subtitle pages injected per episode: [[["text","smash|gold|fade|left|right|chars"],...],...] per scene
+
+const PAGE_TIMES=S.map((s,si)=>{
+ const queue=(PAGES[si]||[]).slice(),out=[]
+ s.cues.forEach((cue,ci)=>{
+  const stripped=cue[1].replace(/[，。！？、；：,.!?;:]/g,'')
+  const punct=new Set();let cnt=0
+  for(const ch of cue[1]){if(/[，。！？、；：,.!?;:]/.test(ch))punct.add(cnt);else cnt++}
+  const mine=[];let got=0
+  while(queue.length&&got<stripped.length){const p=queue.shift();mine.push(p);got+=p[0].length}
+  const next=s.cues[ci+1]?.[0]
+  const speakEnd=next!=null?next-.28:(S[si+1]?S[si+1].start-.38:d.duration-2.03)
+  let pos=0;const weights=mine.map(p=>{pos+=p[0].length;return p[0].length+(punct.has(pos)&&pos<stripped.length?1.1:0)})
+  const total=weights.reduce((a,b)=>a+b,0)||1;let acc=cue[0]
+  mine.forEach((p,j)=>{const dur=Math.max(.12,(speakEnd-cue[0])*weights[j]/total);out.push({start:acc,end:acc+dur,text:p[0],anim:p[1]});acc+=dur})
+ })
+ return out
+})
 const chaptersEl=$('#chapters'),foottext=$('#foottext'),progressFill=$('#progressFill')
 const chapterNames=S.slice(1,11).map(s=>s.key)
 const chapterEls=chapterNames.map((name,j)=>{
@@ -23,7 +41,7 @@ function updateFooter(i){
    if(el.className!==state){el.className=state;el.innerHTML=(state==='done'?'<b>✓</b>':'')+el.dataset.name}
   })
  }else{
-  const html=i===0?'普通人最值得长期投入的<em>十件事</em>':'先挑一件，<em>坚持下去</em>'
+  const html=i===0?(d.footOpen||''):(d.footEnd||'')
   if(foottext.innerHTML!==html)foottext.innerHTML=html
  }
 }
@@ -69,21 +87,35 @@ function draw(audible=false){
  el.style.transform='translateY('+(second?87:5-90*easeIn(u))+ 'px) scale('+(1+.42*(1-q)**3)+')'
  el.style.position='absolute';el.style.left=(960+((second?k-s.lead.length:k)-(second?s.key:s.lead).length/2)*parseFloat(title.style.fontSize))+'px'
  })
- }else title.style.flexWrap='nowrap'
+ }else title.style.flexWrap='wrap'
  lastTime=t
  function easeIn(v){return clamp((v-3.04)/.32)}
- const cue=s.cues.findLast(c=>t>=c[0]),text=cue?.[1]||''
+ const page=PAGE_TIMES[i].findLast(pg=>t>=pg.start)
+ let text=page?page.text:'',pageStart=page?page.start:0,anim=page?page.anim:'fade'
+ text=text.replace(/[，。！？、；：,.!?;:""''《》【】（）()…—·]/g,'')
  if(title.dataset.value!==text){title.dataset.value=text;title.replaceChildren()
-  title.style.cssText='position:absolute;top:320px;width:100%;height:440px;display:flex;align-items:center;align-content:center;justify-content:center;flex-wrap:wrap;font-weight:900;letter-spacing:2px;line-height:1.3;padding:0 230px;box-sizing:border-box;text-shadow:0 5px 18px #000d,0 2px 4px #000b'
-  const L=text.length;title.style.fontSize=(L<=6?150:L<=10?116:L<=14?94:L<=18?80:66)+'px'
-  const kws=[s.key,'投资','底气','干净','一小时','认知差','眼界','资产','负债','睡眠','复盘','复利','注意力','坚持'].filter(k=>k&&text.includes(k))
+  title.style.cssText='position:absolute;top:280px;left:0;width:100%;height:520px;display:flex;align-items:center;align-content:center;justify-content:center;flex-wrap:nowrap;text-align:center;font-family:"Noto Serif SC Black","Noto Serif SC","Songti SC",serif;font-weight:900;font-variation-settings:"wght" 900;letter-spacing:2px;line-height:1.3;padding:0 120px;box-sizing:border-box;text-shadow:0 5px 18px #000d,0 2px 4px #000b'
+  const L=text.length;title.style.fontSize=(L<=5?166:L<=7?147:L<=9?128:112)+'px'
+  const kws=[s.key,...(d.keywords||[])].filter(k=>k&&text.includes(k))
   let pos=0;const marks=[]
   kws.forEach(k=>{let j=text.indexOf(k);while(j>=0){marks.push([j,j+k.length]);j=text.indexOf(k,j+1)}})
-  Array.from(text).forEach((c,j)=>{let a=title.appendChild(document.createElement('i'));a.textContent=c;const hot=marks.some(m=>j>=m[0]&&j<m[1]);a.style.color=hot?'#ffda63':'#fffdf6';if(hot)a.style.fontSize='1.38em'})
+  Array.from(text).forEach((c,j)=>{let a=title.appendChild(document.createElement('i'));a.textContent=c;const hot=marks.some(m=>j>=m[0]&&j<m[1]);a.dataset.hot=hot?'1':'';a.style.color=hot?'#ffda63':'#fffdf6';if(hot){a.style.fontSize='1.42em';a.style.margin='0 .07em'}})
  }
- const cq=cue?clamp((t-cue[0])/.35):1
- title.style.opacity=text?clamp(cq*2.5):0
- title.style.transform='scale('+(1+.22*(1-cq)**3)+')'
+ const age=Math.max(0,t-pageStart),ease=x=>1-(1-clamp(x))**3
+ let op=text?1:0,tx=0,ty=0,sc=1
+ if(anim==='smash'){const q=clamp(age/.34),back=1+2.2*(q-1)**3+1.2*(q-1)**2;sc=1+.6*(1-back);op=clamp(age/.07);if(age<.42){tx=Math.sin(age*95)*(1-q)*7;ty=Math.cos(age*83)*(1-q)*5}}
+ else if(anim==='left'){const q=ease(age/.38);tx=-460*(1-q);op=q}
+ else if(anim==='right'){const q=ease(age/.38);tx=460*(1-q);op=q}
+ else if(anim==='fade'){const q=ease(age/.42);ty=34*(1-q);op=q}
+ else if(anim==='gold'){const q=ease(age/.34);ty=18*(1-q);sc=.96+.04*q;op=q}
+ else if(anim==='chars'){op=1}
+ title.style.opacity=op
+ title.style.transform='translate('+tx+'px,'+ty+'px) scale('+sc+')'
+ Array.from(title.children).forEach((el,j)=>{
+  if(anim==='chars'){const q=ease((age-j*.06)/.26);el.style.opacity=q;el.style.transform='translateY('+(26*(1-q))+'px)';el.style.textShadow=''}
+  else if(anim==='gold'&&el.dataset.hot){const q=clamp(age/.5),b=Math.sin(q*Math.PI);el.style.opacity=1;el.style.transform='translateY('+(-8*b)+'px) scale('+(1+.07*b)+')';el.style.textShadow='0 0 '+(16*b)+'px #ffda63,0 5px 18px #000d'}
+  else{el.style.opacity=1;el.style.transform='';el.style.textShadow=''}
+ })
  updateFooter(i)
  range.value=t;$('time').textContent=fmt(t)+' / '+fmt(d.duration)
 }
