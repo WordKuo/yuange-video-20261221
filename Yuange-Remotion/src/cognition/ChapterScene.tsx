@@ -30,10 +30,11 @@ export function ChapterScene({
     <>
       {(() => {
         const fx = scene.fx ?? rotation[sceneIndex % rotation.length];
+        const kb = { sceneIndex, sceneDuration: durationInFrames / fps };
         return fx >= 6 ? (
-          <GlassSplitIn image={scene.image} fx={fx as 6 | 7 | 8} />
+          <GlassSplitIn image={scene.image} fx={fx as 6 | 7 | 8} {...kb} />
         ) : (
-          <GlassSlideIn image={scene.image} fx={fx} />
+          <GlassSlideIn image={scene.image} fx={fx} {...kb} />
         );
       })()}
       <div style={{ position: "absolute", inset: 0, background: filmShade }} />

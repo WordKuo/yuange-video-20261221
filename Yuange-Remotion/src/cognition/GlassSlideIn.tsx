@@ -1,8 +1,19 @@
 import { Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { COLORS, black, ease, clamp } from "./theme";
+import { COLORS, black, ease, clamp, kenBurns } from "./theme";
 import type { FxKind } from "./types";
-export function GlassSlideIn({ image, fx }: { image: string; fx: FxKind }) {
+export function GlassSlideIn({
+  image,
+  fx,
+  sceneIndex,
+  sceneDuration,
+}: {
+  image: string;
+  fx: FxKind;
+  sceneIndex: number;
+  sceneDuration: number;
+}) {
   const u = useCurrentFrame() / useVideoConfig().fps;
+  const kb = kenBurns(u, sceneIndex, sceneDuration);
   const ee = ease(u / 0.9),
     r = 1 - ee,
     x = clamp((u - 2.4) / 0.9);
@@ -43,7 +54,14 @@ export function GlassSlideIn({ image, fx }: { image: string; fx: FxKind }) {
           boxShadow: `0 18px ${70 * h + 10}px ${black(0.75 * h)}`,
         }}
       >
-        <Img src={src} style={{ ...cover, filter: "brightness(1)" }} />
+        <Img
+          src={src}
+          style={{
+            ...cover,
+            filter: "brightness(1)",
+            transform: `scale(${kb})`,
+          }}
+        />
       </div>
     </>
   );

@@ -1,5 +1,5 @@
 import { Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { COLORS, black, ease, clamp } from "./theme";
+import { COLORS, black, ease, clamp, kenBurns } from "./theme";
 import type { FxKind } from "./types";
 
 // fx6 分裂合并 / fx7 四象限拼图 / fx8 百叶窗
@@ -8,11 +8,16 @@ import type { FxKind } from "./types";
 export function GlassSplitIn({
   image,
   fx,
+  sceneIndex,
+  sceneDuration,
 }: {
   image: string;
   fx: Extract<FxKind, 6 | 7 | 8>;
+  sceneIndex: number;
+  sceneDuration: number;
 }) {
   const u = useCurrentFrame() / useVideoConfig().fps;
+  const kb = kenBurns(u, sceneIndex, sceneDuration);
   const x = clamp((u - 2.4) / 0.9);
   const ex = x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2,
     h = 1 - ex;
@@ -106,12 +111,22 @@ export function GlassSplitIn({
         style={{
           position: "absolute",
           inset: `${9 * h}% ${13 * h}%`,
-          perspective: 1400,
+          overflow: "hidden",
           border: "2px solid " + COLORS.fgBorder(0.38 * h * joined),
           boxShadow: `0 18px ${70 * h + 10}px ${black(0.75 * h * joined)}`,
         }}
       >
-        {pieces.map((p, i) => (
+        {/* Ken Burns：整幅拼图一起缩放保拼缝，外层 overflow hidden 裁切不露边 */}
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            overflow: "hidden",
+            perspective: 1400,
+            transform: `scale(${kb})`,
+          }}
+        >
+          {pieces.map((p, i) => (
           <div
             key={i}
             style={{
@@ -140,7 +155,8 @@ export function GlassSplitIn({
               }}
             />
           </div>
-        ))}
+          ))}
+        </div>
       </div>
     </>
   );
