@@ -7,7 +7,7 @@ import { sans, COLORS, black } from "./theme";
 // 避让区（1920×1080）：中间字幕区 y 280~800——底弧最高 y≈886（字幕下方），
 // 顶弧最低 y≈227（字幕上方），左右弧贴边 x≈1760/197，不进字幕字形范围；
 // 顶部声明 y 0~52、REC 左上 (43,76)：顶弧与左上锚点均在其下方/右侧，不重叠。
-const TRAVEL = 7; // 每条弧线移动秒数（慢速，不晃眼），无停留、连续漂移
+const TRAVEL = 14; // 每条弧线移动秒数（慢速，不晃眼），无停留、连续漂移，全周期56秒
 const ANCHORS: [number, number][] = [
   [250, 972], // 底部左
   [1670, 972], // 底部右
@@ -62,7 +62,7 @@ export function BrandMark({ brand = "财富认知局" }: { brand?: string }) {
         letterSpacing: 2,
         color: COLORS.watermark,
         // 白色带一点透明：看得清防盗用，又不像实白字抢眼
-        opacity: 0.8,
+        opacity: 0.55,
         textShadow: `0 2px 8px ${black(0.8)},0 1px 3px ${black()}`,
       }}
     >
