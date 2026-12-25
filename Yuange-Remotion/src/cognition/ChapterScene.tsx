@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { Img, Video, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { GlassSlideIn } from "./GlassSlideIn";
 import { GlassSplitIn } from "./GlassSplitIn";
 import { CenterSubtitle } from "./CenterSubtitle";
@@ -6,7 +7,41 @@ import { paginate } from "./pagination";
 import type { Scene } from "./types";
 import { fps, filmShade } from "./theme";
 export const rotation = [1, 2, 3, 5] as const; // 默认轮换不变；fx6/7/8 开头特效需在 scene.fx 显式指定
-export const allFx = [1, 2, 3, 5, 6, 7, 8] as const;
+export const allFx = [0, 1, 2, 3, 5, 6, 7, 8] as const;
+// fx0 静态全屏：素材铺满、无滑入动画，仅保留 Ken Burns 缓慢放大/缩小。
+// 速率与 ep02 一致（15 秒走完 1.0↔1.08），长章内来回折返，避免整章摊薄到看不见；
+// 奇数章（sceneIndex 偶数）先放大、偶数章先缩小，scale 恒 ≥1 不露边。
+function StaticFull({
+  image,
+  sceneIndex,
+}: {
+  image: string;
+  sceneIndex: number;
+  sceneDuration: number;
+}) {
+  const u = useCurrentFrame() / useVideoConfig().fps;
+  const travel = (u * 0.08) / 15;
+  const cycle = travel % 0.16;
+  const offset = cycle <= 0.08 ? cycle : 0.16 - cycle;
+  const kb = sceneIndex % 2 === 0 ? 1 + offset : 1.08 - offset;
+  const style = {
+    width: "100%",
+    height: "100%",
+    objectFit: "cover",
+    display: "block",
+    transform: `scale(${kb})`,
+  } as const;
+  return (
+    <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
+      {/\.(mp4|webm|mov)$/i.test(image) ? (
+        // 后面章节微动：全屏原速播放（素材已乒乓无缝循环），无滑入
+        <Video src={staticFile(image)} muted style={style} />
+      ) : (
+        <Img src={staticFile(image)} style={style} />
+      )}
+    </div>
+  );
+}
 export function ChapterScene({
   scene,
   sceneIndex,
@@ -31,7 +66,9 @@ export function ChapterScene({
       {(() => {
         const fx = scene.fx ?? rotation[sceneIndex % rotation.length];
         const kb = { sceneIndex, sceneDuration: durationInFrames / fps };
-        return fx >= 6 ? (
+        return fx === 0 ? (
+          <StaticFull image={scene.image} {...kb} />
+        ) : fx >= 6 ? (
           <GlassSplitIn image={scene.image} fx={fx as 6 | 7 | 8} {...kb} />
         ) : (
           <GlassSlideIn image={scene.image} fx={fx} {...kb} />

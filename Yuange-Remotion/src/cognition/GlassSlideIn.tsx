@@ -1,6 +1,14 @@
-import { Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { Img, Video, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { COLORS, black, ease, clamp, kenBurns } from "./theme";
 import type { FxKind } from "./types";
+function Media({ src, style }: { src: string; style: React.CSSProperties }) {
+  return /\.(mp4|webm|mov)$/i.test(src) ? (
+    // 1.0 原速：0.88 会周期性重复帧、微动发卡；循环靠素材本身乒乓无缝
+    <Video src={src} muted style={style} />
+  ) : (
+    <Img src={src} style={style} />
+  );
+}
 export function GlassSlideIn({
   image,
   fx,
@@ -35,8 +43,8 @@ export function GlassSlideIn({
     } as const;
   return (
     <>
-      <Img
-        src={src}
+      <Media
+        src={src.replace(/-motion\.(mp4|webm|mov)$/i, ".webp")}
         style={{
           ...cover,
           position: "absolute",
@@ -54,7 +62,7 @@ export function GlassSlideIn({
           boxShadow: `0 18px ${70 * h + 10}px ${black(0.75 * h)}`,
         }}
       >
-        <Img
+        <Media
           src={src}
           style={{
             ...cover,

@@ -1,0 +1,84 @@
+{
+ "audioSrc": "cognition/ep04-open15-v2.m4a",
+ "durationInSeconds": 15,
+ "scenes": [
+  {
+   "cues": [
+    {
+     "start": 0.08,
+     "text": "中产家庭最怕的，不是赚得太少，"
+    }
+   ],
+   "fx": 1,
+   "image": "cognition/ep04/01-motion.mp4",
+   "key": "中产家庭",
+   "lead": "钩子",
+   "pages": [
+    {
+     "anim": "smash",
+     "end": 3.6,
+     "hot": [
+      {
+       "color": "gold",
+       "word": "中产家庭"
+      }
+     ],
+     "start": 0.08,
+     "text": "中产家庭最怕的"
+    },
+    {
+     "anim": "gold",
+     "end": 7.2,
+     "hot": [
+      {
+       "color": "red",
+       "word": "太少"
+      }
+     ],
+     "start": 3.6,
+     "text": "不是赚得太少"
+    }
+   ],
+   "start": 0
+  },
+  {
+   "cues": [
+    {
+     "start": 7.2,
+     "text": "是一场意外来临，全家回到原点。"
+    }
+   ],
+   "fx": 0,
+   "image": "cognition/ep04/03-motion-sister.mp4",
+   "key": "意外",
+   "lead": "面子消费",
+   "pages": [
+    {
+     "anim": "right",
+     "end": 11.0,
+     "hot": [
+      {
+       "color": "red",
+       "word": "意外"
+      }
+     ],
+     "start": 7.2,
+     "text": "是一场意外来临"
+    },
+    {
+     "anim": "smash",
+     "end": 15.0,
+     "hot": [
+      {
+       "color": "cyan",
+       "word": "回到原点"
+      }
+     ],
+     "start": 11.0,
+     "text": "全家回到原点"
+    }
+   ],
+   "start": 7.2
+  }
+ ]
+}
