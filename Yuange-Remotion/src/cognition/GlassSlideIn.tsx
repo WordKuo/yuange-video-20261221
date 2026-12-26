@@ -4,7 +4,7 @@ import type { FxKind } from "./types";
 function Media({ src, style }: { src: string; style: React.CSSProperties }) {
   return /\.(mp4|webm|mov)$/i.test(src) ? (
     // 1.0 原速：0.88 会周期性重复帧、微动发卡；循环靠素材本身乒乓无缝
-    <Video src={src} muted style={style} />
+    <Video src={src} muted loop style={style} />
   ) : (
     <Img src={src} style={style} />
   );

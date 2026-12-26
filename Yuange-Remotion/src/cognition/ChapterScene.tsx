@@ -35,7 +35,7 @@ function StaticFull({
     <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
       {/\.(mp4|webm|mov)$/i.test(image) ? (
         // 后面章节微动：全屏原速播放（素材已乒乓无缝循环），无滑入
-        <Video src={staticFile(image)} muted style={style} />
+        <Video src={staticFile(image)} muted loop style={style} />
       ) : (
         <Img src={staticFile(image)} style={style} />
       )}
