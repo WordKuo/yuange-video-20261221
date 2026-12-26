@@ -24,7 +24,9 @@ export function GlassSlideIn({
   const kb = kenBurns(u, sceneIndex, sceneDuration);
   const ee = ease(u / 0.9),
     r = 1 - ee,
-    x = clamp((u - 2.4) / 0.9);
+    // 展开必须在本幕结束前完成：短幕（如钩子2.74s）提前展开，避免切幕时一下跳满屏
+    expandStart = Math.max(0.9, Math.min(2.4, sceneDuration - 1.1)),
+    x = clamp((u - expandStart) / 0.9);
   const ex = x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2,
     h = 1 - ex;
   const axis = fx === 3 ? "Y" : "X",
