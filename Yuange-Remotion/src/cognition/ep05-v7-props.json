@@ -12,7 +12,7 @@
      "text": "人穷的时候",
      "hot": [
       {
-       "word": "穷",
+       "word": "人穷",
        "color": "red"
       }
      ]
@@ -72,7 +72,7 @@
      "text": "那我建议你耐着性子",
      "hot": [
       {
-       "word": "性子",
+       "word": "耐着性子",
        "color": "gold"
       }
      ]
@@ -93,7 +93,7 @@
      "hot": [
       {
        "word": "为自己",
-       "color": "gold"
+       "color": "green"
       }
      ]
     },
@@ -114,7 +114,7 @@
      "hot": [
       {
        "word": "四个字",
-       "color": "gold"
+       "color": "cyan"
       }
      ]
     },
@@ -177,11 +177,11 @@
      "text": "认知和行动上",
      "hot": [
       {
-       "word": "知",
+       "word": "认知",
        "color": "gold"
       },
       {
-       "word": "动",
+       "word": "行动",
        "color": "green"
       }
      ]
@@ -270,11 +270,11 @@
      "text": "第一先认穷别装",
      "hot": [
       {
-       "word": "穷",
+       "word": "先认穷",
        "color": "gold"
       },
       {
-       "word": "装",
+       "word": "别装",
        "color": "red"
       }
      ]
@@ -284,7 +284,7 @@
      "text": "死要面子活受罪",
      "hot": [
       {
-       "word": "要面子",
+       "word": "死要面子",
        "color": "red"
       }
      ]
@@ -314,11 +314,11 @@
      "text": "没钱还要换新手机",
      "hot": [
       {
-       "word": "钱",
+       "word": "没钱",
        "color": "red"
       },
       {
-       "word": "机",
+       "word": "新手机",
        "color": "gold"
       }
      ]
@@ -338,7 +338,7 @@
      "text": "日子却越过越紧",
      "hot": [
       {
-       "word": "过越紧",
+       "word": "越过越紧",
        "color": "red"
       }
      ]
@@ -348,11 +348,11 @@
      "text": "认穷不是认命",
      "hot": [
       {
-       "word": "穷",
+       "word": "认穷",
        "color": "gold"
       },
       {
-       "word": "命",
+       "word": "认命",
        "color": "red"
       }
      ]
@@ -372,7 +372,7 @@
      "text": "知道自己站在哪里",
      "hot": [
       {
-       "word": "哪里",
+       "word": "站在哪里",
        "color": "cyan"
       }
      ]
@@ -382,7 +382,7 @@
      "text": "才知道往哪里走",
      "hot": [
       {
-       "word": "哪里走",
+       "word": "往哪里走",
        "color": "green"
       }
      ]
@@ -457,7 +457,7 @@
      "text": "越穷的人脾气越大",
      "hot": [
       {
-       "word": "越大",
+       "word": "脾气越大",
        "color": "red"
       }
      ]
@@ -467,7 +467,7 @@
      "text": "一点小事就炸",
      "hot": [
       {
-       "word": "炸",
+       "word": "就炸",
        "color": "red"
       }
      ]
@@ -487,7 +487,7 @@
      "text": "先把人得罪光了",
      "hot": [
       {
-       "word": "罪光了",
+       "word": "得罪光了",
        "color": "red"
       }
      ]
@@ -497,7 +497,7 @@
      "text": "真正想翻身的人",
      "hot": [
       {
-       "word": "想翻身",
+       "word": "翻身",
        "color": "gold"
       }
      ]
@@ -527,7 +527,7 @@
      "text": "没有感情的搞钱机器",
      "hot": [
       {
-       "word": "机器",
+       "word": "搞钱机器",
        "color": "gold"
       }
      ]
@@ -537,12 +537,8 @@
      "text": "冷静判断冷静行动",
      "hot": [
       {
-       "word": "断",
+       "word": "冷静判断",
        "color": "cyan"
-      },
-      {
-       "word": "动",
-       "color": "green"
       }
      ]
     }
@@ -602,11 +598,7 @@
      "text": "第三切断无效社交",
      "hot": [
       {
-       "word": "断",
-       "color": "red"
-      },
-      {
-       "word": "交",
+       "word": "切断",
        "color": "red"
       }
      ]
@@ -616,11 +608,11 @@
      "text": "猛兽总是独行",
      "hot": [
       {
-       "word": "兽",
+       "word": "猛兽",
        "color": "gold"
       },
       {
-       "word": "行",
+       "word": "独行",
        "color": "green"
       }
      ]
@@ -630,11 +622,7 @@
      "text": "牛羊才成群结队",
      "hot": [
       {
-       "word": "羊",
-       "color": "red"
-      },
-      {
-       "word": "队",
+       "word": "牛羊",
        "color": "red"
       }
      ]
@@ -644,7 +632,7 @@
      "text": "酒局散了什么也没留下",
      "hot": [
       {
-       "word": "留下",
+       "word": "也没留下",
        "color": "red"
       }
      ]
@@ -688,12 +676,8 @@
      "text": "陪家人提升自己",
      "hot": [
       {
-       "word": "人",
+       "word": "陪家人",
        "color": "green"
-      },
-      {
-       "word": "己",
-       "color": "gold"
       }
      ]
     },
@@ -712,11 +696,11 @@
      "text": "最划算的投资",
      "hot": [
       {
-       "word": "算",
+       "word": "最划算",
        "color": "gold"
       },
       {
-       "word": "资",
+       "word": "投资",
        "color": "gold"
       }
      ]
@@ -777,7 +761,7 @@
      "text": "第四无论多难",
      "hot": [
       {
-       "word": "论多难",
+       "word": "无论多难",
        "color": "red"
       }
      ]
@@ -797,7 +781,7 @@
      "text": "投资脖子以上",
      "hot": [
       {
-       "word": "子以上",
+       "word": "脖子以上",
        "color": "gold"
       }
      ]
@@ -817,12 +801,8 @@
      "text": "靠的是信息差和认知差",
      "hot": [
       {
-       "word": "差",
+       "word": "信息差",
        "color": "cyan"
-      },
-      {
-       "word": "差",
-       "color": "gold"
       }
      ]
     },
@@ -851,11 +831,11 @@
      "text": "别人想不通的账",
      "hot": [
       {
-       "word": "通",
+       "word": "想不通",
        "color": "red"
       },
       {
-       "word": "账",
+       "word": "的账",
        "color": "gold"
       }
      ]
@@ -960,7 +940,7 @@
      "text": "当成唯一的本钱",
      "hot": [
       {
-       "word": "的本钱",
+       "word": "一的本钱",
        "color": "gold"
       }
      ]
@@ -990,11 +970,11 @@
      "text": "早睡一点动起来",
      "hot": [
       {
-       "word": "睡",
+       "word": "早睡",
        "color": "green"
       },
       {
-       "word": "来",
+       "word": "动起来",
        "color": "green"
       }
      ]
@@ -1004,12 +984,8 @@
      "text": "少熬夜少透支",
      "hot": [
       {
-       "word": "夜",
+       "word": "少熬夜",
        "color": "green"
-      },
-      {
-       "word": "支",
-       "color": "red"
       }
      ]
     },
@@ -1018,7 +994,7 @@
      "text": "你要翻身",
      "hot": [
       {
-       "word": "你要翻身",
+       "word": "翻身",
        "color": "gold"
       }
      ]
@@ -1038,11 +1014,11 @@
      "text": "能扛事的身体",
      "hot": [
       {
-       "word": "事",
+       "word": "能扛事",
        "color": "gold"
       },
       {
-       "word": "体",
+       "word": "身体",
        "color": "green"
       }
      ]
@@ -1052,7 +1028,7 @@
      "text": "它是你最后的本钱",
      "hot": [
       {
-       "word": "本钱",
+       "word": "后的本钱",
        "color": "gold"
       }
      ]
@@ -1163,7 +1139,7 @@
      "text": "别等准备完美",
      "hot": [
       {
-       "word": "备完美",
+       "word": "准备完美",
        "color": "red"
       }
      ]
@@ -1173,12 +1149,8 @@
      "text": "先完成再完美",
      "hot": [
       {
-       "word": "成",
+       "word": "先完成",
        "color": "green"
-      },
-      {
-       "word": "美",
-       "color": "gold"
       }
      ]
     },
@@ -1187,11 +1159,11 @@
      "text": "每天推进一小步",
      "hot": [
       {
-       "word": "进",
+       "word": "推进",
        "color": "green"
       },
       {
-       "word": "步",
+       "word": "一小步",
        "color": "cyan"
       }
      ]
@@ -1201,7 +1173,7 @@
      "text": "一个月就是一大步",
      "hot": [
       {
-       "word": "大步",
+       "word": "一大步",
        "color": "gold"
       }
      ]
@@ -1211,11 +1183,11 @@
      "text": "行动本身就会给你答案",
      "hot": [
       {
-       "word": "动",
+       "word": "行动",
        "color": "green"
       },
       {
-       "word": "案",
+       "word": "答案",
        "color": "gold"
       }
      ]
@@ -1276,7 +1248,7 @@
      "text": "第七学会延迟满足",
      "hot": [
       {
-       "word": "满足",
+       "word": "延迟满足",
        "color": "gold"
       }
      ]
@@ -1286,7 +1258,7 @@
      "text": "把赚到的每一分钱",
      "hot": [
       {
-       "word": "分钱",
+       "word": "每一分钱",
        "color": "gold"
       }
      ]
@@ -1316,7 +1288,7 @@
      "text": "别一有钱就奖励自己",
      "hot": [
       {
-       "word": "自己",
+       "word": "奖励自己",
        "color": "red"
       }
      ]
@@ -1390,7 +1362,7 @@
      "text": "可怕的是习惯了穷",
      "hot": [
       {
-       "word": "了穷",
+       "word": "习惯了穷",
        "color": "red"
       }
      ]
@@ -1430,12 +1402,8 @@
      "text": "你的命掌握在自己手里",
      "hot": [
       {
-       "word": "握",
+       "word": "命掌握",
        "color": "gold"
-      },
-      {
-       "word": "里",
-       "color": "green"
       }
      ]
     },
@@ -1444,7 +1412,7 @@
      "text": "别指望任何人来救你",
      "hot": [
       {
-       "word": "指望",
+       "word": "别指望",
        "color": "red"
       }
      ]
@@ -1485,7 +1453,11 @@
      "text": "从今天开始",
      "hot": [
       {
-       "word": "今天开始",
+       "word": "今天",
+       "color": "green"
+      },
+      {
+       "word": "开始",
        "color": "gold"
       }
      ]
@@ -1495,7 +1467,7 @@
      "text": "做一个能把自己",
      "hot": [
       {
-       "word": "把自己",
+       "word": "能把自己",
        "color": "cyan"
       }
      ]
