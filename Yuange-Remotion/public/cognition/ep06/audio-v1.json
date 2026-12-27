@@ -1,0 +1,353 @@
+{
+ "version": "ep06-v1",
+ "voice": "zh-CN-YunjianNeural",
+ "pitch": "+0Hz fixed",
+ "rate": "+30%",
+ "tempo": "none",
+ "hanzi": 408,
+ "duration_s": 75.24,
+ "hanzi_per_min": 325.4,
+ "loudness_lufs": -13.28,
+ "true_peak": -0.16,
+ "voice_start_s": 0.08,
+ "bgm": "nastelbom-inspiring-piano",
+ "bgm_below_voice_db": 18,
+ "phrases": [
+  {
+   "text": "越有钱的人，",
+   "start": 0.08,
+   "dur": 0.703,
+   "pause_after": 0.16,
+   "stressed": true
+  },
+  {
+   "text": "家里越空。越穷的人，",
+   "start": 0.943,
+   "dur": 1.762,
+   "pause_after": 0.16,
+   "stressed": true
+  },
+  {
+   "text": "家里越满。",
+   "start": 2.865,
+   "dur": 0.606,
+   "pause_after": 0.34,
+   "stressed": false
+  },
+  {
+   "text": "你去看看那些日子过得紧巴巴的家庭，",
+   "start": 3.811,
+   "dur": 2.282,
+   "pause_after": 0.16,
+   "stressed": false
+  },
+  {
+   "text": "进门就知道，",
+   "start": 6.253,
+   "dur": 0.796,
+   "pause_after": 0.16,
+   "stressed": false
+  },
+  {
+   "text": "这家人难翻身。",
+   "start": 7.209,
+   "dur": 0.936,
+   "pause_after": 0.34,
+   "stressed": false
+  },
+  {
+   "text": "阳台上堆着十年没穿过的旧鞋，",
+   "start": 8.485,
+   "dur": 2.207,
+   "pause_after": 0.34,
+   "stressed": false
+  },
+  {
+   "text": "厨房吊柜塞满超时送的塑料饭盒，",
+   "start": 11.032,
+   "dur": 2.386,
+   "pause_after": 0.34,
+   "stressed": false
+  },
+  {
+   "text": "冰箱冷冻层，",
+   "start": 13.757,
+   "dur": 0.904,
+   "pause_after": 0.16,
+   "stressed": false
+  },
+  {
+   "text": "甚至还有去年过年剩的半只鸡。",
+   "start": 14.821,
+   "dur": 2.06,
+   "pause_after": 0.34,
+   "stressed": false
+  },
+  {
+   "text": "什么都舍不得扔，",
+   "start": 17.222,
+   "dur": 0.906,
+   "pause_after": 0.16,
+   "stressed": false
+  },
+  {
+   "text": "总觉得以后用得上。",
+   "start": 18.288,
+   "dur": 1.106,
+   "pause_after": 0.34,
+   "stressed": false
+  },
+  {
+   "text": "结果人呢，住在仓库里，",
+   "start": 19.733,
+   "dur": 1.702,
+   "pause_after": 0.16,
+   "stressed": false
+  },
+  {
+   "text": "被东西埋了。",
+   "start": 21.595,
+   "dur": 0.647,
+   "pause_after": 0.34,
+   "stressed": false
+  },
+  {
+   "text": "囤积不是节俭，",
+   "start": 22.582,
+   "dur": 0.896,
+   "pause_after": 0.16,
+   "stressed": false
+  },
+  {
+   "text": "是病，是穷怕了的人骨子里刻着的那股匮乏感。",
+   "start": 23.638,
+   "dur": 3.137,
+   "pause_after": 0.34,
+   "stressed": false
+  },
+  {
+   "text": "总怕不够，总怕没有，",
+   "start": 27.115,
+   "dur": 1.441,
+   "pause_after": 0.16,
+   "stressed": false
+  },
+  {
+   "text": "这恰恰是穷人的通病，为什么？",
+   "start": 28.716,
+   "dur": 2.09,
+   "pause_after": 0.3,
+   "stressed": false
+  },
+  {
+   "text": "这恰恰是穷人的通病，",
+   "start": 31.106,
+   "dur": 1.377,
+   "pause_after": 0.34,
+   "stressed": false
+  },
+  {
+   "text": "因为富人会断舍离，",
+   "start": 32.823,
+   "dur": 1.114,
+   "pause_after": 0.16,
+   "stressed": false
+  },
+  {
+   "text": "他们会舍弃掉那些负资产，",
+   "start": 34.097,
+   "dur": 1.449,
+   "pause_after": 0.16,
+   "stressed": false
+  },
+  {
+   "text": "而留下真正有用的东西。",
+   "start": 35.706,
+   "dur": 1.405,
+   "pause_after": 0.34,
+   "stressed": false
+  },
+  {
+   "text": "因为家里越满，",
+   "start": 37.451,
+   "dur": 0.79,
+   "pause_after": 0.16,
+   "stressed": false
+  },
+  {
+   "text": "人越挤，财越进不来。",
+   "start": 38.401,
+   "dur": 1.576,
+   "pause_after": 0.3,
+   "stressed": false
+  },
+  {
+   "text": "学会留白，才是富的开始。",
+   "start": 40.277,
+   "dur": 1.675,
+   "pause_after": 0.34,
+   "stressed": false
+  },
+  {
+   "text": "真正的智慧，",
+   "start": 42.292,
+   "dur": 0.728,
+   "pause_after": 0.16,
+   "stressed": false
+  },
+  {
+   "text": "不在填满，在留出位置。",
+   "start": 43.18,
+   "dur": 1.565,
+   "pause_after": 0.3,
+   "stressed": false
+  },
+  {
+   "text": "就像中国山水画，",
+   "start": 45.045,
+   "dur": 1.135,
+   "pause_after": 0.16,
+   "stressed": false
+  },
+  {
+   "text": "妙处不在画了什么，",
+   "start": 46.34,
+   "dur": 1.147,
+   "pause_after": 0.16,
+   "stressed": false
+  },
+  {
+   "text": "在没画什么，",
+   "start": 47.646,
+   "dur": 0.772,
+   "pause_after": 0.16,
+   "stressed": false
+  },
+  {
+   "text": "留白才是大师手笔。",
+   "start": 48.579,
+   "dur": 1.067,
+   "pause_after": 0.34,
+   "stressed": false
+  },
+  {
+   "text": "字与字的空隙，",
+   "start": 49.986,
+   "dur": 0.954,
+   "pause_after": 0.16,
+   "stressed": true
+  },
+  {
+   "text": "让书法有了气韵；",
+   "start": 51.099,
+   "dur": 0.918,
+   "pause_after": 0.16,
+   "stressed": false
+  },
+  {
+   "text": "人与物的距离，",
+   "start": 52.177,
+   "dur": 0.849,
+   "pause_after": 0.16,
+   "stressed": false
+  },
+  {
+   "text": "让生活有了呼吸。",
+   "start": 53.186,
+   "dur": 1.022,
+   "pause_after": 0.34,
+   "stressed": false
+  },
+  {
+   "text": "水流起来才不臭，",
+   "start": 54.549,
+   "dur": 0.872,
+   "pause_after": 0.16,
+   "stressed": false
+  },
+  {
+   "text": "钱转起来才生钱，",
+   "start": 55.581,
+   "dur": 1.123,
+   "pause_after": 0.16,
+   "stressed": false
+  },
+  {
+   "text": "人空出来才装得下好东西。",
+   "start": 56.863,
+   "dur": 1.613,
+   "pause_after": 0.34,
+   "stressed": true
+  },
+  {
+   "text": "把房间腾出来，",
+   "start": 58.816,
+   "dur": 0.824,
+   "pause_after": 0.16,
+   "stressed": false
+  },
+  {
+   "text": "把精力空出来，",
+   "start": 59.8,
+   "dur": 0.824,
+   "pause_after": 0.16,
+   "stressed": true
+  },
+  {
+   "text": "把时间空出来。",
+   "start": 60.784,
+   "dur": 0.781,
+   "pause_after": 0.34,
+   "stressed": true
+  },
+  {
+   "text": "那些被杂物或是烂人占着的地方，",
+   "start": 61.905,
+   "dur": 2.018,
+   "pause_after": 0.16,
+   "stressed": false
+  },
+  {
+   "text": "清掉之后，好运才有位置坐。",
+   "start": 64.083,
+   "dur": 1.847,
+   "pause_after": 0.34,
+   "stressed": false
+  },
+  {
+   "text": "那些堆满杂物的房子，",
+   "start": 66.27,
+   "dur": 1.378,
+   "pause_after": 0.16,
+   "stressed": false
+  },
+  {
+   "text": "不是家，是仓库。",
+   "start": 67.809,
+   "dur": 1.189,
+   "pause_after": 0.3,
+   "stressed": false
+  },
+  {
+   "text": "仓库里住不出富人，",
+   "start": 69.298,
+   "dur": 1.295,
+   "pause_after": 0.16,
+   "stressed": false
+  },
+  {
+   "text": "只能住出仓库管理员。",
+   "start": 70.753,
+   "dur": 1.292,
+   "pause_after": 0.3,
+   "stressed": false
+  },
+  {
+   "text": "而你，不是来这世上当仓库管理员的。",
+   "start": 72.345,
+   "dur": 2.264,
+   "pause_after": 0.45,
+   "stressed": false
+  }
+ ]
+}
