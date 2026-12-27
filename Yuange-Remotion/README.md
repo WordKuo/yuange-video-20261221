@@ -117,3 +117,29 @@ npm run cognition:qa -- --full out/episode.json out/next.json
 - 字幕按中文全角字宽、间距和重点词放大比例估算，超出 1680px 会缩小，低于 64px 时预检提示重新分页。此项不检测动画过程中每个像素的边界。
 - 每帧缩至 320×180 检查平均亮度。每幕起始允许连续最多 5 帧暗场，其余时间亮度不超过 20、连续 6 帧暗场、亮度达到 230 或单帧高出两侧 40 以上均标记复核。报告帧号从零开始。极暗或极亮的素材可能触发误报。
 - 可用 FFMPEG 和 FFPROBE 指定检测用程序路径，QA_BINARIES 指向 Remotion 编码工具目录。默认并发 2 帧，可用 QA_CONCURRENCY 调整。现有 cognition 和 cognition:sample 命令仍可独立使用。
+
+### 可配置毛笔字
+
+在一条 cue 或预分页 pages 的一页上加 brush 即可。用 pageTable 时同步修改对应文字。普通字幕省略 brush。整句分成多页时，每页沿用该句配置。
+
+```json
+{
+  "start": 9.411,
+  "text": "我要翻身",
+  "brush": {
+    "size": 352, "y": 525, "enter": 0.14,
+    "red": "#bd0512", "strokeHeight": 0.48, "angle": -1.6,
+    "weight": 0.022,
+    "gold": ["#fff3ad", "#ba8129", "#ffdc70", "#f6c74c", "#ffe99c"]
+  }
+}
+```
+
+size 是最大字号，y 为画面中心纵坐标（像素），enter 是扫入秒数，red 设为 false 可关闭红刷。angle 为红刷旋转度数，strokeHeight 和 weight 分别控制红刷高度与字形加粗量，按字号比例计算。采用本地 Zhi Mang Xing 行草字体（OFL），以固定种子绘制笔触，使用 screen 混合。仅视觉效果，不增加音轨。
+
+要复现「财路大开」预览，可在项目目录运行以下命令。它只替换第一幕中的对应文案、重点词和页表，保留原配置。
+
+```bash
+node -e 'const fs=require("fs"),d=require("./src/cognition/ep05-v7-props.json");d.scenes[0]=JSON.parse(JSON.stringify(d.scenes[0]).replaceAll("我要翻身","财路大开"));fs.mkdirSync("out",{recursive:true});fs.writeFileSync("out/cailu.json",JSON.stringify(d))'
+npx remotion still CognitionVideo out/cailu.png --props=out/cailu.json --frame=291
+```

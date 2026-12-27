@@ -8,7 +8,7 @@ export function paginate(
   const table = scene.pageTable,
     out: SubtitlePage[] = [];
   let index = 0;
-  scene.cues.forEach(({ start, text, hot }, i) => {
+  scene.cues.forEach(({ start, text, hot, brush }, i) => {
     const pauses = new Set<number>();
     let count = 0;
     for (const c of text)
@@ -41,7 +41,7 @@ export function paginate(
     for (const row of group) {
       const stop =
         time + Math.max(0.12, ((end - start) * row.weight) / (total || 1));
-      out.push({ start: time, end: stop, text: row.text, anim: row.anim, hot });
+      out.push({ start: time, end: stop, text: row.text, anim: row.anim, hot, brush });
       time = stop;
     }
   });
