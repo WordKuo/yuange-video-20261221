@@ -1,5 +1,4 @@
-import {Sequence} from "remotion";
-import {BrushLettering} from "../components/brush-lettering";
+import { BrushTitle } from "./BrushTitle";
 import type { CSSProperties } from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { COLORS, black, serif, clamp, ease } from "./theme";
@@ -26,6 +25,7 @@ export function CenterSubtitle({
     .find((p) => p.start <= t);
   if (!page) return null;
   const { text, marks, colors, size } = subtitleFit(page, sceneKey);
+  if (page.brush) return <BrushTitle text={text} style={page.brush} age={t-page.start} />;
   const age = t - page.start,
     anim = page.anim;
   let opacity = 1,
@@ -84,7 +84,7 @@ export function CenterSubtitle({
         transform: `translate(${x}px,${y}px) scale(${scale})`,
       }}
     >
-      {text === '我要翻身' ? (<Sequence from={Math.round((page.start - sceneStart) * fps)} layout="none"><div style={{position: 'absolute', inset: 0, transform: 'translateY(-300px) scale(0.8)'}}><div style={{position: 'absolute', inset: 0, transform: 'translate(10px,12px) scale(1.035)', opacity: 0.92}}><BrushLettering words="我要翻身" answer="" color="#c8102e" background="transparent" size={300} brush={0.075} rate={10} hold={10} boil={0} spacing={0.04} /></div><BrushLettering words="我要翻身" answer="" color="#f5b921" background="transparent" size={300} brush={0.04} rate={10} hold={10} boil={0} spacing={0.04} /></div></Sequence>) : Array.from(text, (c, j) => {
+      {Array.from(text, (c, j) => {
         const hot = marks.has(offset);
         const hotColor =
           colors.get(offset) === "red"
