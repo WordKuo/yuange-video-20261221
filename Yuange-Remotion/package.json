@@ -21,7 +21,8 @@
     "cognition:ep02-sample15": "remotion render CognitionVideo out/ep02-sample15.mp4 --props=src/cognition/ep02-props.json --frames=0-449",
     "cognition:ep02": "remotion render CognitionVideo out/ep02.mp4 --props=src/cognition/ep02-props.json",
     "cognition:ep02r-sample15": "remotion render CognitionVideo out/ep02r-sample15.mp4 --props=src/cognition/ep02r-props.json --frames=0-449",
-    "cognition:ep02r": "remotion render CognitionVideo out/ep02r.mp4 --props=src/cognition/ep02r-props.json"
+    "cognition:ep02r": "remotion render CognitionVideo out/ep02r.mp4 --props=src/cognition/ep02r-props.json",
+    "cognition:ep04-open15": "remotion render CognitionVideo out/ep04-open15.mp4 --props=src/cognition/ep04-open15-props.json --frames=0-449"
   },
   "keywords": [],
   "author": "",
@@ -29,9 +30,11 @@
   "dependencies": {
     "@fontsource-variable/noto-sans-sc": "5.3.2",
     "@remotion/cli": "4.0.551",
+    "@remotion/google-fonts": "^4.0.551",
     "@types/node": "22.20.8",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "culori": "^4.0.2",
     "prettier": "3.10.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",

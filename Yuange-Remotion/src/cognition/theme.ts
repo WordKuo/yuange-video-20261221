@@ -29,8 +29,8 @@ export const kenBurns = (
   sceneIndex: number,
   sceneDuration: number,
 ) => {
-  const p = clamp((u - 3.3) / Math.max(0.001, sceneDuration - 3.3));
-  return sceneIndex % 2 === 0 ? 1 + 0.08 * p : 1.08 - 0.08 * p;
+  const phase = u / 15 + (sceneIndex % 2);
+  return 1.04 - 0.04 * Math.cos(Math.PI * phase);
 };
 export const filmShade =
   "linear-gradient(#05080922,#08050470 48%,#04070a33 62%,#05090ed9)";

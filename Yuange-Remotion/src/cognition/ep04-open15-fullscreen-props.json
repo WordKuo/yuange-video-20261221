@@ -1,0 +1,74 @@
+{
+  "durationInSeconds": 15,
+  "scenes": [
+    {
+      "image": "cognition/wealth-ep4/01-opening-bills.webp",
+      "start": 0,
+      "lead": "开场",
+      "key": "账",
+      "fx": 1,
+      "cues": [
+        {
+          "start": 0.3,
+          "text": "每个月工资一到账，账单就排着队来。",
+          "hot": [
+            {
+              "word": "账单",
+              "color": "red"
+            }
+          ]
+        },
+        {
+          "start": 2.8,
+          "text": "钱还没捂热，就已经有了去处。"
+        }
+      ]
+    },
+    {
+      "image": "cognition/wealth-ep4/02-single-income.webp",
+      "start": 5,
+      "lead": "开场",
+      "key": "源",
+      "fx": 9,
+      "cues": [
+        {
+          "start": 5.3,
+          "text": "如果收入只有一个来源，",
+          "hot": [
+            {
+              "word": "一个来源",
+              "color": "gold"
+            }
+          ]
+        },
+        {
+          "start": 7.8,
+          "text": "日子就只能跟着它走。"
+        }
+      ]
+    },
+    {
+      "image": "cognition/wealth-ep4/03-face-consumption.webp",
+      "start": 10,
+      "lead": "开场",
+      "key": "面",
+      "fx": 9,
+      "cues": [
+        {
+          "start": 10.3,
+          "text": "再加上为面子花的钱，",
+          "hot": [
+            {
+              "word": "面子",
+              "color": "cyan"
+            }
+          ]
+        },
+        {
+          "start": 12.8,
+          "text": "财富，就这样一点点漏掉。"
+        }
+      ]
+    }
+  ]
+}

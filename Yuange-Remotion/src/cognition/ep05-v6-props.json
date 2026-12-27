@@ -1,0 +1,1612 @@
+{
+ "scenes": [
+  {
+   "image": "cognition/ep05/00-opening.jpg",
+   "start": 0,
+   "lead": "人穷的时候",
+   "key": "应该干什么？",
+   "fx": 1,
+   "cues": [
+    {
+     "start": 0.1,
+     "text": "人穷的时候",
+     "hot": [
+      {
+       "word": "穷",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 0.946,
+     "text": "应该干什么",
+     "hot": [
+      {
+       "word": "干什么",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 1.681,
+     "text": "这话可能很难听",
+     "hot": [
+      {
+       "word": "难听",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 2.941,
+     "text": "但如果你现在",
+     "hot": [
+      {
+       "word": "现在",
+       "color": "cyan"
+      }
+     ]
+    },
+    {
+     "start": 3.71,
+     "text": "正处于低谷",
+     "hot": [
+      {
+       "word": "低谷",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 4.653,
+     "text": "兜里比脸还干净",
+     "hot": [
+      {
+       "word": "还干净",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 6.008,
+     "text": "那我建议你耐着性子",
+     "hot": [
+      {
+       "word": "性子",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 7.239,
+     "text": "把这内容看完",
+     "hot": [
+      {
+       "word": "看完",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 8.161,
+     "text": "现在就为自己写下",
+     "hot": [
+      {
+       "word": "为自己",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 9.411,
+     "text": "我要翻身",
+     "hot": [
+      {
+       "word": "我要翻身",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 9.939,
+     "text": "四个字它会提醒你",
+     "hot": [
+      {
+       "word": "四个字",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 11.314,
+     "text": "穷不可怕",
+     "hot": [
+      {
+       "word": "不可怕",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "start": 12.084,
+     "text": "怕的是不认",
+     "hot": [
+      {
+       "word": "不认",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 12.949,
+     "text": "不改不动",
+     "hot": [
+      {
+       "word": "不改",
+       "color": "red"
+      },
+      {
+       "word": "不动",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 13.667,
+     "text": "先承认现状",
+     "hot": [
+      {
+       "word": "承认现状",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 14.686,
+     "text": "再把力气用在",
+     "hot": [
+      {
+       "word": "力气",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "start": 15.6,
+     "text": "认知和行动上",
+     "hot": [
+      {
+       "word": "知",
+       "color": "gold"
+      },
+      {
+       "word": "动",
+       "color": "green"
+      }
+     ]
+    }
+   ],
+   "pageTable": [
+    [
+     "人穷的时候",
+     "smash"
+    ],
+    [
+     "应该干什么",
+     "chars"
+    ],
+    [
+     "这话可能很难听",
+     "fade"
+    ],
+    [
+     "但如果你现在",
+     "gold"
+    ],
+    [
+     "正处于低谷",
+     "smash"
+    ],
+    [
+     "兜里比脸还干净",
+     "left"
+    ],
+    [
+     "那我建议你耐着性子",
+     "gold"
+    ],
+    [
+     "把这内容看完",
+     "fade"
+    ],
+    [
+     "现在就为自己写下",
+     "left"
+    ],
+    [
+     "我要翻身",
+     "smash"
+    ],
+    [
+     "四个字它会提醒你",
+     "left"
+    ],
+    [
+     "穷不可怕",
+     "gold"
+    ],
+    [
+     "怕的是不认",
+     "left"
+    ],
+    [
+     "不改不动",
+     "up"
+    ],
+    [
+     "先承认现状",
+     "gold"
+    ],
+    [
+     "再把力气用在",
+     "fade"
+    ],
+    [
+     "认知和行动上",
+     "gold"
+    ]
+   ]
+  },
+  {
+   "image": "cognition/ep05/01-no-face.jpg",
+   "start": 16.571,
+   "lead": "第一",
+   "key": "先认穷，别装",
+   "fx": 0,
+   "cues": [
+    {
+     "start": 16.591,
+     "text": "第一先认穷别装",
+     "hot": [
+      {
+       "word": "穷",
+       "color": "gold"
+      },
+      {
+       "word": "装",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 18.135,
+     "text": "死要面子活受罪",
+     "hot": [
+      {
+       "word": "要面子",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 19.385,
+     "text": "是穷人最大的通病",
+     "hot": [
+      {
+       "word": "通病",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 20.689,
+     "text": "没钱还要请客",
+     "hot": [
+      {
+       "word": "没钱",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 21.852,
+     "text": "没钱还要换新手机",
+     "hot": [
+      {
+       "word": "钱",
+       "color": "red"
+      },
+      {
+       "word": "机",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 23.151,
+     "text": "面子撑起来了",
+     "hot": [
+      {
+       "word": "面子",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 24.083,
+     "text": "日子却越过越紧",
+     "hot": [
+      {
+       "word": "过越紧",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 25.212,
+     "text": "认穷不是认命",
+     "hot": [
+      {
+       "word": "穷",
+       "color": "gold"
+      },
+      {
+       "word": "命",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 26.347,
+     "text": "是先把账算清",
+     "hot": [
+      {
+       "word": "账算清",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 27.452,
+     "text": "知道自己站在哪里",
+     "hot": [
+      {
+       "word": "哪里",
+       "color": "cyan"
+      }
+     ]
+    },
+    {
+     "start": 28.731,
+     "text": "才知道往哪里走",
+     "hot": [
+      {
+       "word": "哪里走",
+       "color": "green"
+      }
+     ]
+    }
+   ],
+   "pageTable": [
+    [
+     "第一先认穷别装",
+     "chars"
+    ],
+    [
+     "死要面子活受罪",
+     "fade"
+    ],
+    [
+     "是穷人最大的通病",
+     "gold"
+    ],
+    [
+     "没钱还要请客",
+     "left"
+    ],
+    [
+     "没钱还要换新手机",
+     "up"
+    ],
+    [
+     "面子撑起来了",
+     "chars"
+    ],
+    [
+     "日子却越过越紧",
+     "fade"
+    ],
+    [
+     "认穷不是认命",
+     "gold"
+    ],
+    [
+     "是先把账算清",
+     "chars"
+    ],
+    [
+     "知道自己站在哪里",
+     "fade"
+    ],
+    [
+     "才知道往哪里走",
+     "gold"
+    ]
+   ]
+  },
+  {
+   "image": "cognition/ep05/02-calm-ledger.jpg",
+   "start": 29.729,
+   "lead": "第二",
+   "key": "认穷不是认命",
+   "fx": 0,
+   "cues": [
+    {
+     "start": 29.749,
+     "text": "第二戒掉情绪化",
+     "hot": [
+      {
+       "word": "情绪化",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 31.158,
+     "text": "越穷的人脾气越大",
+     "hot": [
+      {
+       "word": "越大",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 32.446,
+     "text": "一点小事就炸",
+     "hot": [
+      {
+       "word": "炸",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 33.523,
+     "text": "机会还没来",
+     "hot": [
+      {
+       "word": "机会",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 34.388,
+     "text": "先把人得罪光了",
+     "hot": [
+      {
+       "word": "罪光了",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 35.439,
+     "text": "真正想翻身的人",
+     "hot": [
+      {
+       "word": "想翻身",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 36.641,
+     "text": "先管住情绪",
+     "hot": [
+      {
+       "word": "管住情绪",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "start": 37.67,
+     "text": "把自己变成",
+     "hot": [
+      {
+       "word": "自己",
+       "color": "cyan"
+      }
+     ]
+    },
+    {
+     "start": 38.295,
+     "text": "没有感情的搞钱机器",
+     "hot": [
+      {
+       "word": "机器",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 39.785,
+     "text": "冷静判断冷静行动",
+     "hot": [
+      {
+       "word": "断",
+       "color": "cyan"
+      },
+      {
+       "word": "动",
+       "color": "green"
+      }
+     ]
+    }
+   ],
+   "pageTable": [
+    [
+     "第二戒掉情绪化",
+     "left"
+    ],
+    [
+     "越穷的人脾气越大",
+     "up"
+    ],
+    [
+     "一点小事就炸",
+     "smash"
+    ],
+    [
+     "机会还没来",
+     "fade"
+    ],
+    [
+     "先把人得罪光了",
+     "left"
+    ],
+    [
+     "真正想翻身的人",
+     "left"
+    ],
+    [
+     "先管住情绪",
+     "fade"
+    ],
+    [
+     "把自己变成",
+     "gold"
+    ],
+    [
+     "没有感情的搞钱机器",
+     "left"
+    ],
+    [
+     "冷静判断冷静行动",
+     "up"
+    ]
+   ]
+  },
+  {
+   "image": "cognition/ep05/03-no-banquet.jpg",
+   "start": 41.382,
+   "lead": "第三",
+   "key": "先稳住情绪",
+   "fx": 0,
+   "cues": [
+    {
+     "start": 41.402,
+     "text": "第三切断无效社交",
+     "hot": [
+      {
+       "word": "断",
+       "color": "red"
+      },
+      {
+       "word": "交",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 42.98,
+     "text": "猛兽总是独行",
+     "hot": [
+      {
+       "word": "兽",
+       "color": "gold"
+      },
+      {
+       "word": "行",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "start": 44.143,
+     "text": "牛羊才成群结队",
+     "hot": [
+      {
+       "word": "羊",
+       "color": "red"
+      },
+      {
+       "word": "队",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 45.137,
+     "text": "酒局散了什么也没留下",
+     "hot": [
+      {
+       "word": "留下",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 46.743,
+     "text": "时间却没了",
+     "hot": [
+      {
+       "word": "时间",
+       "color": "gold"
+      },
+      {
+       "word": "没了",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 47.474,
+     "text": "把陪酒陪聊",
+     "hot": [
+      {
+       "word": "陪酒陪聊",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 48.186,
+     "text": "的时间收回来",
+     "hot": [
+      {
+       "word": "收回来",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "start": 49.109,
+     "text": "陪家人提升自己",
+     "hot": [
+      {
+       "word": "人",
+       "color": "green"
+      },
+      {
+       "word": "己",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 50.522,
+     "text": "这才是低谷期",
+     "hot": [
+      {
+       "word": "低谷期",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 51.494,
+     "text": "最划算的投资",
+     "hot": [
+      {
+       "word": "算",
+       "color": "gold"
+      },
+      {
+       "word": "资",
+       "color": "gold"
+      }
+     ]
+    }
+   ],
+   "pageTable": [
+    [
+     "第三切断无效社交",
+     "chars"
+    ],
+    [
+     "猛兽总是独行",
+     "fade"
+    ],
+    [
+     "牛羊才成群结队",
+     "left"
+    ],
+    [
+     "酒局散了什么也没留下",
+     "chars"
+    ],
+    [
+     "时间却没了",
+     "gold"
+    ],
+    [
+     "把陪酒陪聊",
+     "gold"
+    ],
+    [
+     "的时间收回来",
+     "left"
+    ],
+    [
+     "陪家人提升自己",
+     "up"
+    ],
+    [
+     "这才是低谷期",
+     "chars"
+    ],
+    [
+     "最划算的投资",
+     "fade"
+    ]
+   ]
+  },
+  {
+   "image": "cognition/ep05/04-books.jpg",
+   "start": 52.457,
+   "lead": "第四",
+   "key": "戒掉无效社交",
+   "fx": 0,
+   "cues": [
+    {
+     "start": 52.477,
+     "text": "第四无论多难",
+     "hot": [
+      {
+       "word": "论多难",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 53.698,
+     "text": "都要挤出钱",
+     "hot": [
+      {
+       "word": "挤出钱",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 54.544,
+     "text": "投资脖子以上",
+     "hot": [
+      {
+       "word": "子以上",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 55.566,
+     "text": "普通人翻身",
+     "hot": [
+      {
+       "word": "翻身",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 56.518,
+     "text": "靠的是信息差和认知差",
+     "hot": [
+      {
+       "word": "差",
+       "color": "cyan"
+      },
+      {
+       "word": "差",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 58.086,
+     "text": "别人看不见的机会",
+     "hot": [
+      {
+       "word": "机会",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 59.336,
+     "text": "你看见了",
+     "hot": [
+      {
+       "word": "看见了",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "start": 60.028,
+     "text": "别人想不通的账",
+     "hot": [
+      {
+       "word": "通",
+       "color": "red"
+      },
+      {
+       "word": "账",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 61.201,
+     "text": "你算清了",
+     "hot": [
+      {
+       "word": "算清了",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "start": 61.807,
+     "text": "脑子里的东西",
+     "hot": [
+      {
+       "word": "脑子里",
+       "color": "cyan"
+      }
+     ]
+    },
+    {
+     "start": 62.797,
+     "text": "谁也拿不走",
+     "hot": [
+      {
+       "word": "拿不走",
+       "color": "gold"
+      }
+     ]
+    }
+   ],
+   "pageTable": [
+    [
+     "第四无论多难",
+     "left"
+    ],
+    [
+     "都要挤出钱",
+     "chars"
+    ],
+    [
+     "投资脖子以上",
+     "smash"
+    ],
+    [
+     "普通人翻身",
+     "gold"
+    ],
+    [
+     "靠的是信息差和认知差",
+     "gold"
+    ],
+    [
+     "别人看不见的机会",
+     "up"
+    ],
+    [
+     "你看见了",
+     "chars"
+    ],
+    [
+     "别人想不通的账",
+     "fade"
+    ],
+    [
+     "你算清了",
+     "left"
+    ],
+    [
+     "脑子里的东西",
+     "chars"
+    ],
+    [
+     "谁也拿不走",
+     "smash"
+    ]
+   ]
+  },
+  {
+   "image": "cognition/ep05/05-health.jpg",
+   "start": 63.552,
+   "lead": "第五",
+   "key": "管好身体",
+   "fx": 0,
+   "cues": [
+    {
+     "start": 63.572,
+     "text": "第五把身体",
+     "hot": [
+      {
+       "word": "身体",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "start": 64.563,
+     "text": "当成唯一的本钱",
+     "hot": [
+      {
+       "word": "的本钱",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 65.714,
+     "text": "身体垮了",
+     "hot": [
+      {
+       "word": "垮了",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 66.627,
+     "text": "这辈子就真完了",
+     "hot": [
+      {
+       "word": "真完了",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 67.772,
+     "text": "早睡一点动起来",
+     "hot": [
+      {
+       "word": "睡",
+       "color": "green"
+      },
+      {
+       "word": "来",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "start": 69.099,
+     "text": "少熬夜少透支",
+     "hot": [
+      {
+       "word": "夜",
+       "color": "green"
+      },
+      {
+       "word": "支",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 70.244,
+     "text": "你要翻身",
+     "hot": [
+      {
+       "word": "你要翻身",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 71.061,
+     "text": "先得有一副",
+     "hot": [
+      {
+       "word": "一副",
+       "color": "cyan"
+      }
+     ]
+    },
+    {
+     "start": 71.648,
+     "text": "能扛事的身体",
+     "hot": [
+      {
+       "word": "事",
+       "color": "gold"
+      },
+      {
+       "word": "体",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "start": 72.744,
+     "text": "它是你最后的本钱",
+     "hot": [
+      {
+       "word": "本钱",
+       "color": "gold"
+      }
+     ]
+    }
+   ],
+   "pageTable": [
+    [
+     "第五把身体",
+     "gold"
+    ],
+    [
+     "当成唯一的本钱",
+     "gold"
+    ],
+    [
+     "身体垮了",
+     "smash"
+    ],
+    [
+     "这辈子就真完了",
+     "chars"
+    ],
+    [
+     "早睡一点动起来",
+     "fade"
+    ],
+    [
+     "少熬夜少透支",
+     "left"
+    ],
+    [
+     "你要翻身",
+     "gold"
+    ],
+    [
+     "先得有一副",
+     "fade"
+    ],
+    [
+     "能扛事的身体",
+     "gold"
+    ],
+    [
+     "它是你最后的本钱",
+     "gold"
+    ]
+   ]
+  },
+  {
+   "image": "cognition/ep05/06-execution.jpg",
+   "start": 73.971,
+   "lead": "第六",
+   "key": "提升认知",
+   "fx": 0,
+   "cues": [
+    {
+     "start": 73.991,
+     "text": "第六执行力",
+     "hot": [
+      {
+       "word": "执行力",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 74.942,
+     "text": "是穷人翻身的",
+     "hot": [
+      {
+       "word": "翻身",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 75.866,
+     "text": "唯一武器",
+     "hot": [
+      {
+       "word": "唯一武器",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 76.502,
+     "text": "想都是问题",
+     "hot": [
+      {
+       "word": "问题",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 77.425,
+     "text": "做才是答案",
+     "hot": [
+      {
+       "word": "答案",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "start": 78.211,
+     "text": "别等准备完美",
+     "hot": [
+      {
+       "word": "备完美",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 79.288,
+     "text": "先完成再完美",
+     "hot": [
+      {
+       "word": "成",
+       "color": "green"
+      },
+      {
+       "word": "美",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 80.432,
+     "text": "每天推进一小步",
+     "hot": [
+      {
+       "word": "进",
+       "color": "green"
+      },
+      {
+       "word": "步",
+       "color": "cyan"
+      }
+     ]
+    },
+    {
+     "start": 81.548,
+     "text": "一个月就是一大步",
+     "hot": [
+      {
+       "word": "大步",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 82.826,
+     "text": "行动本身就会给你答案",
+     "hot": [
+      {
+       "word": "动",
+       "color": "green"
+      },
+      {
+       "word": "案",
+       "color": "gold"
+      }
+     ]
+    }
+   ],
+   "pageTable": [
+    [
+     "第六执行力",
+     "smash"
+    ],
+    [
+     "是穷人翻身的",
+     "gold"
+    ],
+    [
+     "唯一武器",
+     "smash"
+    ],
+    [
+     "想都是问题",
+     "left"
+    ],
+    [
+     "做才是答案",
+     "smash"
+    ],
+    [
+     "别等准备完美",
+     "fade"
+    ],
+    [
+     "先完成再完美",
+     "gold"
+    ],
+    [
+     "每天推进一小步",
+     "left"
+    ],
+    [
+     "一个月就是一大步",
+     "up"
+    ],
+    [
+     "行动本身就会给你答案",
+     "gold"
+    ]
+   ]
+  },
+  {
+   "image": "cognition/ep05/07-delay.jpg",
+   "start": 84.052,
+   "lead": "第七",
+   "key": "马上行动",
+   "fx": 0,
+   "cues": [
+    {
+     "start": 84.072,
+     "text": "第七学会延迟满足",
+     "hot": [
+      {
+       "word": "满足",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 85.627,
+     "text": "把赚到的每一分钱",
+     "hot": [
+      {
+       "word": "分钱",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 86.993,
+     "text": "存下来或者再",
+     "hot": [
+      {
+       "word": "存下来",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "start": 88.06,
+     "text": "投入生产",
+     "hot": [
+      {
+       "word": "投入生产",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 88.735,
+     "text": "别一有钱就奖励自己",
+     "hot": [
+      {
+       "word": "自己",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 90.13,
+     "text": "真正的奖励",
+     "hot": [
+      {
+       "word": "正的奖励",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 91.014,
+     "text": "是账户里慢慢",
+     "hot": [
+      {
+       "word": "账户",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 91.957,
+     "text": "变厚的底气",
+     "hot": [
+      {
+       "word": "变厚",
+       "color": "green"
+      },
+      {
+       "word": "底气",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 92.841,
+     "text": "是下一次机会来时",
+     "hot": [
+      {
+       "word": "机会",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 94.12,
+     "text": "你接得住",
+     "hot": [
+      {
+       "word": "接得住",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "start": 94.662,
+     "text": "穷不可怕",
+     "hot": [
+      {
+       "word": "不可怕",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "start": 95.47,
+     "text": "可怕的是习惯了穷",
+     "hot": [
+      {
+       "word": "了穷",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 97.076,
+     "text": "认命了穷",
+     "hot": [
+      {
+       "word": "认命",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 97.734,
+     "text": "你吃过的苦",
+     "hot": [
+      {
+       "word": "吃过的苦",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 98.677,
+     "text": "终将变成身上的铠甲",
+     "hot": [
+      {
+       "word": "铠甲",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 100.12,
+     "text": "你的命掌握在自己手里",
+     "hot": [
+      {
+       "word": "握",
+       "color": "gold"
+      },
+      {
+       "word": "里",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "start": 101.639,
+     "text": "别指望任何人来救你",
+     "hot": [
+      {
+       "word": "指望",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 103.139,
+     "text": "除了你自己",
+     "hot": [
+      {
+       "word": "你自己",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 103.89,
+     "text": "心里写下",
+     "hot": [
+      {
+       "word": "心里",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 104.573,
+     "text": "我要翻身",
+     "hot": [
+      {
+       "word": "我要翻身",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 105.342,
+     "text": "从今天开始",
+     "hot": [
+      {
+       "word": "今天开始",
+       "color": "gold"
+      }
+     ]
+    },
+    {
+     "start": 106.236,
+     "text": "做一个能把自己",
+     "hot": [
+      {
+       "word": "把自己",
+       "color": "cyan"
+      }
+     ]
+    },
+    {
+     "start": 107.082,
+     "text": "拉出泥潭的人",
+     "hot": [
+      {
+       "word": "拉出泥潭",
+       "color": "gold"
+      }
+     ]
+    }
+   ],
+   "pageTable": [
+    [
+     "第七学会延迟满足",
+     "left"
+    ],
+    [
+     "把赚到的每一分钱",
+     "gold"
+    ],
+    [
+     "存下来或者再",
+     "chars"
+    ],
+    [
+     "投入生产",
+     "gold"
+    ],
+    [
+     "别一有钱就奖励自己",
+     "gold"
+    ],
+    [
+     "真正的奖励",
+     "gold"
+    ],
+    [
+     "是账户里慢慢",
+     "up"
+    ],
+    [
+     "变厚的底气",
+     "gold"
+    ],
+    [
+     "是下一次机会来时",
+     "fade"
+    ],
+    [
+     "你接得住",
+     "smash"
+    ],
+    [
+     "穷不可怕",
+     "chars"
+    ],
+    [
+     "可怕的是习惯了穷",
+     "fade"
+    ],
+    [
+     "认命了穷",
+     "gold"
+    ],
+    [
+     "你吃过的苦",
+     "left"
+    ],
+    [
+     "终将变成身上的铠甲",
+     "left"
+    ],
+    [
+     "你的命掌握在自己手里",
+     "gold"
+    ],
+    [
+     "别指望任何人来救你",
+     "fade"
+    ],
+    [
+     "除了你自己",
+     "gold"
+    ],
+    [
+     "心里写下",
+     "left"
+    ],
+    [
+     "我要翻身",
+     "smash"
+    ],
+    [
+     "从今天开始",
+     "gold"
+    ],
+    [
+     "做一个能把自己",
+     "gold"
+    ],
+    [
+     "拉出泥潭的人",
+     "left"
+    ]
+   ]
+  }
+ ],
+ "durationInSeconds": 108.072,
+ "audioSrc": "cognition/ep05/audio-v6.mp3",
+ "brand": "财富认知局",
+ "showRec": true
+}
