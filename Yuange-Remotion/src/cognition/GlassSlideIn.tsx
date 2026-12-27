@@ -1,10 +1,10 @@
-import { Img, Video, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { Img, Loop, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { COLORS, black, ease, clamp, kenBurns } from "./theme";
 import type { FxKind } from "./types";
 function Media({ src, style }: { src: string; style: React.CSSProperties }) {
   return /\.(mp4|webm|mov)$/i.test(src) ? (
     // 1.0 原速：0.88 会周期性重复帧、微动发卡；循环靠素材本身乒乓无缝
-    <Video src={src} muted loop style={style} />
+    <Loop durationInFrames={150}><OffthreadVideo src={src} muted style={style} /></Loop>
   ) : (
     <Img src={src} style={style} />
   );

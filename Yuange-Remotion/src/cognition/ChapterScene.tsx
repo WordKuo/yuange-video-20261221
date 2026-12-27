@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Img, Video, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { Img, Loop, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { GlassSlideIn } from "./GlassSlideIn";
 import { GlassSplitIn } from "./GlassSplitIn";
 import { CenterSubtitle } from "./CenterSubtitle";
@@ -35,7 +35,7 @@ function StaticFull({
     <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
       {/\.(mp4|webm|mov)$/i.test(image) ? (
         // 后面章节微动：全屏原速播放（素材已乒乓无缝循环），无滑入
-        <Video src={staticFile(image)} muted loop style={style} />
+        <Loop durationInFrames={150}><OffthreadVideo src={staticFile(image)} muted style={style} /></Loop>
       ) : (
         <Img src={staticFile(image)} style={style} />
       )}
