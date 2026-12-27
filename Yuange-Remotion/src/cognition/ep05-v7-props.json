@@ -1,7 +1,7 @@
 {
  "scenes": [
   {
-   "image": "cognition/ep05/00-opening.jpg",
+   "image": "cognition/ep05/opening-v2-motion-5s.mp4",
    "start": 0,
    "lead": "人穷的时候",
    "key": "应该干什么？",
@@ -259,7 +259,7 @@
    ]
   },
   {
-   "image": "cognition/ep05/01-no-face.jpg",
+   "image": "cognition/ep05/01-no-face.mp4",
    "start": 16.571,
    "lead": "第一",
    "key": "先认穷，别装",
@@ -436,7 +436,7 @@
    ]
   },
   {
-   "image": "cognition/ep05/02-calm-ledger.jpg",
+   "image": "cognition/ep05/02-calm-ledger.mp4",
    "start": 29.729,
    "lead": "第二",
    "key": "认穷不是认命",
@@ -587,7 +587,7 @@
    ]
   },
   {
-   "image": "cognition/ep05/03-no-banquet.jpg",
+   "image": "cognition/ep05/03-no-banquet.mp4",
    "start": 41.382,
    "lead": "第三",
    "key": "先稳住情绪",
@@ -919,7 +919,7 @@
    ]
   },
   {
-   "image": "cognition/ep05/05-health.jpg",
+   "image": "cognition/ep05/05-health-motion-5s.mp4",
    "start": 63.552,
    "lead": "第五",
    "key": "管好身体",
@@ -1078,7 +1078,7 @@
    ]
   },
   {
-   "image": "cognition/ep05/06-execution.jpg",
+   "image": "cognition/ep05/06-execution.mp4",
    "start": 73.971,
    "lead": "第六",
    "key": "提升认知",
@@ -1237,7 +1237,7 @@
    ]
   },
   {
-   "image": "cognition/ep05/07-delay.jpg",
+   "image": "cognition/ep05/07-delay.mp4",
    "start": 84.052,
    "lead": "第七",
    "key": "马上行动",
