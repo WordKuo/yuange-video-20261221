@@ -1,4 +1,4 @@
-import {Img, staticFile} from "remotion";
+import { BrushTitle } from "./BrushTitle";
 import type { CSSProperties } from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { COLORS, black, serif, clamp, ease } from "./theme";
@@ -25,6 +25,7 @@ export function CenterSubtitle({
     .find((p) => p.start <= t);
   if (!page) return null;
   const { text, marks, colors, size } = subtitleFit(page, sceneKey);
+  if (page.brush) return <BrushTitle text={text} style={page.brush} age={t-page.start} />;
   const age = t - page.start,
     anim = page.anim;
   let opacity = 1,
@@ -83,7 +84,7 @@ export function CenterSubtitle({
         transform: `translate(${x}px,${y}px) scale(${scale})`,
       }}
     >
-      {text === '我要翻身' ? (<Img src={staticFile('cognition/ep05/woyaofanshen-zhimang.png')} style={{width: 1650}} />) : Array.from(text, (c, j) => {
+      {Array.from(text, (c, j) => {
         const hot = marks.has(offset);
         const hotColor =
           colors.get(offset) === "red"
