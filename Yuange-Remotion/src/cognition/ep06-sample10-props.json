@@ -1,0 +1,111 @@
+{
+  "audioSrc": "cognition/ep06/audio-v2.mp3",
+  "durationInSeconds": 75.312,
+  "scenes": [
+    {
+      "start": 0,
+      "image": "cognition/ep06/01-motion-5s.mp4",
+      "lead": "越有钱，家里越空",
+      "key": "空·满",
+      "fx": 1,
+      "cues": [
+        {
+          "start": 0.08,
+          "text": "越有钱的人，",
+          "hot": [
+            {
+              "word": "越有钱",
+              "color": "#FFD23F"
+            }
+          ]
+        },
+        {
+          "start": 0.942,
+          "text": "家里越空。越穷的人，",
+          "hot": [
+            {
+              "word": "越空",
+              "color": "#57C7FF"
+            },
+            {
+              "word": "越穷",
+              "color": "#FF5A4E"
+            }
+          ]
+        },
+        {
+          "start": 2.865,
+          "text": "家里越满。",
+          "hot": [
+            {
+              "word": "越满",
+              "color": "#FF5A4E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 3.811,
+      "image": "cognition/ep06/02-motion-5s.mp4",
+      "lead": "紧巴巴的家庭",
+      "key": "难翻身",
+      "fx": 2,
+      "cues": [
+        {
+          "start": 3.811,
+          "text": "你去看那些日子过得紧巴巴的家庭，",
+          "hot": [
+            {
+              "word": "紧巴巴",
+              "color": "#FFD23F"
+            }
+          ]
+        },
+        {
+          "start": 6.253,
+          "text": "进门就知道，",
+          "hot": [
+            {
+              "word": "进门",
+              "color": "#57C7FF"
+            }
+          ]
+        },
+        {
+          "start": 7.205,
+          "text": "这家人难翻身。",
+          "hot": [
+            {
+              "word": "难翻身",
+              "color": "#FF5A4E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 8.482,
+      "image": "cognition/ep06/03-motion-5s.mp4",
+      "lead": "阳台旧鞋",
+      "key": "十年",
+      "fx": 3,
+      "cues": [
+        {
+          "start": 8.482,
+          "text": "阳台上堆着十年没穿过的旧鞋，",
+          "hot": [
+            {
+              "word": "十年",
+              "color": "#FFD23F"
+            },
+            {
+              "word": "旧鞋",
+              "color": "#FF5A4E"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
