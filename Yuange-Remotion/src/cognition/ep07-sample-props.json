@@ -79,13 +79,13 @@
   {
    "image": "cognition/ep07/03.jpg",
    "start": 10,
-   "lead": "街道",
-   "key": "技能",
+   "lead": "",
+   "key": "",
    "fx": 0,
    "cues": [
     {
      "start": 11.44,
-     "text": "1、时间换钱只是过渡",
+     "text": "第1步·过渡 1、时间换钱只是过渡",
      "hot": [
       {
        "word": "1、",
@@ -102,6 +102,11 @@
        "color": "#FF5A4E"
       }
      ]
+    },
+    {
+     "start": 13.24,
+     "text": "",
+     "hot": []
     },
     {
      "start": 13.93,
@@ -147,19 +152,24 @@
   {
    "image": "cognition/ep07/05.jpg",
    "start": 20,
-   "lead": "车站",
-   "key": "被动收入",
+   "lead": "",
+   "key": "",
    "fx": 0,
    "cues": [
     {
      "start": 20.0,
-     "text": "2、先攒种子钱少一次面子消费",
+     "text": "第2步·种子钱 2、先攒种子钱少一次面子消费",
      "hot": [
       {
        "word": "2、",
        "color": "#FFD23F"
       }
      ]
+    },
+    {
+     "start": 21.8,
+     "text": "",
+     "hot": []
     },
     {
      "start": 21.85,
@@ -186,19 +196,24 @@
   {
    "image": "cognition/ep07/06.jpg",
    "start": 25,
-   "lead": "银行",
-   "key": "现金流",
+   "lead": "",
+   "key": "",
    "fx": 0,
    "cues": [
     {
      "start": 26.23,
-     "text": "3、学一门能复利的技能",
+     "text": "第3步·技能 3、学一门能复利的技能",
      "hot": [
       {
        "word": "3、",
        "color": "#FFD23F"
       }
      ]
+    },
+    {
+     "start": 28.03,
+     "text": "",
+     "hot": []
     },
     {
      "start": 28.95,
@@ -244,13 +259,13 @@
   {
    "image": "cognition/ep07/08.jpg",
    "start": 35,
-   "lead": "工资外",
-   "key": "第一笔",
+   "lead": "",
+   "key": "",
    "fx": 0,
    "cues": [
     {
      "start": 35,
-     "text": "4、做小生意验证",
+     "text": "第4步·验证 4、做小生意验证",
      "hot": [
       {
        "word": "4、",
@@ -269,6 +284,11 @@
      ]
     },
     {
+     "start": 36.8,
+     "text": "",
+     "hot": []
+    },
+    {
      "start": 37.39,
      "text": "先用小钱试出第1笔工资外收入",
      "hot": [
@@ -283,13 +303,13 @@
   {
    "image": "cognition/ep07/09.jpg",
    "start": 40,
-   "lead": "账单",
-   "key": "按月来",
+   "lead": "",
+   "key": "",
    "fx": 0,
    "cues": [
     {
      "start": 41.78,
-     "text": "5、搭被动收入",
+     "text": "第5步·被动收入 5、搭被动收入",
      "hot": [
       {
        "word": "5、",
@@ -306,14 +326,19 @@
        "color": "#FFD23F"
       }
      ]
+    },
+    {
+     "start": 43.58,
+     "text": "",
+     "hot": []
     }
    ]
   },
   {
    "image": "cognition/ep07/10.jpg",
    "start": 45,
-   "lead": "现金流",
-   "key": "守住",
+   "lead": "",
+   "key": "",
    "fx": 0,
    "cues": [
     {
@@ -338,13 +363,18 @@
     },
     {
      "start": 48.26,
-     "text": "6、挣够更要守住",
+     "text": "第6步·守住 6、挣够更要守住",
      "hot": [
       {
        "word": "6、",
        "color": "#FFD23F"
       }
      ]
+    },
+    {
+     "start": 50.06,
+     "text": "",
+     "hot": []
     }
    ]
   },
@@ -390,19 +420,24 @@
   {
    "image": "cognition/ep07/12.jpg",
    "start": 55,
-   "lead": "陪家人",
-   "key": "陪家人",
+   "lead": "",
+   "key": "",
    "fx": 0,
    "cues": [
     {
      "start": 55.38,
-     "text": "7、挣够不是躺平",
+     "text": "第7步·选择 7、挣够不是躺平",
      "hot": [
       {
        "word": "7、",
        "color": "#FFD23F"
       }
      ]
+    },
+    {
+     "start": 57.18,
+     "text": "",
+     "hot": []
     },
     {
      "start": 57.27,
