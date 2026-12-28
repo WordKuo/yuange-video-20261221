@@ -1,0 +1,118 @@
+diff --git a/Yuange-Remotion/src/cognition/ep07-sample-props.json b/Yuange-Remotion/src/cognition/ep07-sample-props.json
+index 21812c1..00fd5a7 100644
+--- a/Yuange-Remotion/src/cognition/ep07-sample-props.json
++++ b/Yuange-Remotion/src/cognition/ep07-sample-props.json
+@@ -123,11 +123,6 @@
+       }
+      ]
+     },
+-    {
+-     "start": 12.233,
+-     "text": "",
+-     "hot": []
+-    },
+     {
+      "start": 12.933,
+      "text": "工资按月来",
+@@ -196,21 +191,6 @@
+    "key": "",
+    "fx": 0,
+    "cues": [
+-    {
+-     "start": 20.0,
+-     "text": "2、先攒种子钱少一次面子消费",
+-     "hot": [
+-      {
+-       "word": "2、",
+-       "color": "#FFD23F"
+-      }
+-     ]
+-    },
+-    {
+-     "start": 21.233,
+-     "text": "",
+-     "hot": []
+-    },
+     {
+      "start": 21.867,
+      "text": "多存一笔本金",
+@@ -250,11 +230,6 @@
+       }
+      ]
+     },
+-    {
+-     "start": 28.033,
+-     "text": "",
+-     "hot": []
+-    },
+     {
+      "start": 28.933,
+      "text": "挤零钱买书听课",
+@@ -313,21 +288,6 @@
+    "key": "",
+    "fx": 0,
+    "cues": [
+-    {
+-     "start": 35.0,
+-     "text": "4、做小生意验证",
+-     "hot": [
+-      {
+-       "word": "4、",
+-       "color": "#FFD23F"
+-      }
+-     ]
+-    },
+-    {
+-     "start": 35.9,
+-     "text": "",
+-     "hot": []
+-    },
+     {
+      "start": 36.367,
+      "text": "别辞职梭哈",
+@@ -367,11 +327,6 @@
+       }
+      ]
+     },
+-    {
+-     "start": 42.567,
+-     "text": "",
+-     "hot": []
+-    },
+     {
+      "start": 42.833,
+      "text": "租金股息复购",
+@@ -430,21 +385,6 @@
+    "key": "",
+    "fx": 0,
+    "cues": [
+-    {
+-     "start": 50.0,
+-     "text": "6、挣够更要守住",
+-     "hot": [
+-      {
+-       "word": "6、",
+-       "color": "#FFD23F"
+-      }
+-     ]
+-    },
+-    {
+-     "start": 50.067,
+-     "text": "",
+-     "hot": []
+-    },
+     {
+      "start": 50.5,
+      "text": "不乱投资不替人担保",
+@@ -494,11 +434,6 @@
+       }
+      ]
+     },
+-    {
+-     "start": 57.167,
+-     "text": "",
+-     "hot": []
+-    },
+     {
+      "start": 57.267,
+      "text": "是有选择",
