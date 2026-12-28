@@ -1,0 +1,650 @@
+{
+  "audioSrc": "cognition/ep06/audio-v6.mp3",
+  "durationInSeconds": 75.552,
+  "scenes": [
+    {
+      "start": 0,
+      "image": "cognition/ep06/01-motion-5s.mp4",
+      "lead": "越有钱，家里越空",
+      "key": "空·满",
+      "fx": 1,
+      "cues": [
+        {
+          "start": 0.08,
+          "text": "越有钱的人，",
+          "hot": [
+            {
+              "word": "越有钱",
+              "color": "#FFD23F"
+            }
+          ]
+        },
+        {
+          "start": 0.905,
+          "text": "家里越空。越穷的人，",
+          "hot": [
+            {
+              "word": "越空",
+              "color": "#57C7FF"
+            },
+            {
+              "word": "越穷",
+              "color": "#FF5A4E"
+            }
+          ]
+        },
+        {
+          "start": 2.732,
+          "text": "家里越满。",
+          "hot": [
+            {
+              "word": "越满",
+              "color": "#FF5A4E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 3.606,
+      "image": "cognition/ep06/02-motion-5s.mp4",
+      "lead": "紧巴巴的家庭",
+      "key": "难翻身",
+      "fx": 2,
+      "cues": [
+        {
+          "start": 3.606,
+          "text": "你去看看那些日子过得紧巴巴的家庭，",
+          "hot": [
+            {
+              "word": "紧巴巴",
+              "color": "#FFD23F"
+            }
+          ]
+        },
+        {
+          "start": 6.153,
+          "text": "进门就知道，",
+          "hot": []
+        },
+        {
+          "start": 7.145,
+          "text": "这家人难翻身。",
+          "hot": [
+            {
+              "word": "难翻身",
+              "color": "#FF5A4E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 8.469,
+      "image": "cognition/ep06/03-motion-5s.mp4",
+      "lead": "阳台旧鞋",
+      "key": "十年",
+      "fx": 3,
+      "cues": [
+        {
+          "start": 8.469,
+          "text": "阳台上堆着十年没穿过的旧鞋，",
+          "hot": [
+            {
+              "word": "十年",
+              "color": "#FFD23F"
+            },
+            {
+              "word": "旧鞋",
+              "color": "#FF5A4E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 11.124,
+      "image": "cognition/ep06/04-motion-5s.mp4",
+      "lead": "厨房吊柜",
+      "key": "塑料饭盒",
+      "fx": 1,
+      "cues": [
+        {
+          "start": 11.124,
+          "text": "厨房吊柜塞满超时送的塑料饭盒，",
+          "hot": [
+            {
+              "word": "塑料饭盒",
+              "color": "#FFD23F"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 13.97,
+      "image": "cognition/ep06/05-motion-5s.mp4",
+      "lead": "冰箱冷冻层",
+      "key": "半只鸡",
+      "fx": 2,
+      "cues": [
+        {
+          "start": 13.97,
+          "text": "冰箱冷冻层，",
+          "hot": []
+        },
+        {
+          "start": 15.078,
+          "text": "甚至还有去年过年剩的半只鸡。",
+          "hot": [
+            {
+              "word": "半只鸡",
+              "color": "#FF5A4E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 17.582,
+      "image": "cognition/ep06/06-motion-5s.mp4",
+      "lead": "什么都舍不得扔",
+      "key": "用得上",
+      "fx": 3,
+      "cues": [
+        {
+          "start": 17.582,
+          "text": "什么都舍不得扔，",
+          "hot": [
+            {
+              "word": "舍不得扔",
+              "color": "#FFD23F"
+            }
+          ]
+        },
+        {
+          "start": 18.696,
+          "text": "总觉得以后用得上。",
+          "hot": []
+        }
+      ]
+    },
+    {
+      "start": 20.195,
+      "image": "cognition/ep06/07-motion-5s.mp4",
+      "lead": "住在仓库里",
+      "key": "被东西埋了",
+      "fx": 1,
+      "cues": [
+        {
+          "start": 20.195,
+          "text": "结果人呢，住在仓库里，",
+          "hot": [
+            {
+              "word": "仓库",
+              "color": "#FF5A4E"
+            }
+          ]
+        },
+        {
+          "start": 22.135,
+          "text": "被东西埋了。",
+          "hot": [
+            {
+              "word": "被东西埋了",
+              "color": "#FF5A4E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 23.161,
+      "image": "cognition/ep06/08-motion-5s.mp4",
+      "lead": "囤积不是节俭",
+      "key": "匮乏感",
+      "fx": 2,
+      "cues": [
+        {
+          "start": 23.161,
+          "text": "囤积不是节俭，",
+          "hot": [
+            {
+              "word": "囤积",
+              "color": "#FF5A4E"
+            },
+            {
+              "word": "不是节俭",
+              "color": "#FFD23F"
+            }
+          ]
+        },
+        {
+          "start": 24.262,
+          "text": "是病，是穷怕了的人骨子里刻着的那股匮乏感。",
+          "hot": [
+            {
+              "word": "匮乏感",
+              "color": "#FF5A4E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 27.893,
+      "image": "cognition/ep06/09-motion-5s.mp4",
+      "lead": "总怕不够",
+      "key": "穷人的通病",
+      "fx": 3,
+      "cues": [
+        {
+          "start": 27.893,
+          "text": "总怕不够，总怕没有，",
+          "hot": [
+            {
+              "word": "总怕不够",
+              "color": "#FFD23F"
+            },
+            {
+              "word": "总怕没有",
+              "color": "#FFD23F"
+            }
+          ]
+        },
+        {
+          "start": 29.564,
+          "text": "总想把每寸空间都填满。",
+          "hot": [
+            {
+              "word": "填满",
+              "color": "#FF5A4E"
+            }
+          ]
+        },
+        {
+          "start": 31.394,
+          "text": "这恰恰是穷人的通病，为什么？",
+          "hot": [
+            {
+              "word": "穷人的通病",
+              "color": "#FF5A4E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 33.923,
+      "image": "cognition/ep06/10-motion-5s.mp4",
+      "lead": "断舍离",
+      "key": "真正有用的",
+      "fx": 1,
+      "cues": [
+        {
+          "start": 33.923,
+          "text": "因为富人会断舍离，",
+          "hot": [
+            {
+              "word": "断舍离",
+              "color": "#4EE08A"
+            }
+          ]
+        },
+        {
+          "start": 35.168,
+          "text": "他们会舍弃掉那些负资产，",
+          "hot": [
+            {
+              "word": "负资产",
+              "color": "#FF5A4E"
+            }
+          ]
+        },
+        {
+          "start": 36.749,
+          "text": "而留下真正有用的东西。",
+          "hot": [
+            {
+              "word": "真正有用的",
+              "color": "#4EE08A"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 38.413,
+      "image": "cognition/ep06/11-motion-5s.mp4",
+      "lead": "家里越满",
+      "key": "留白",
+      "fx": 2,
+      "cues": [
+        {
+          "start": 38.413,
+          "text": "因为家里越满，",
+          "hot": [
+            {
+              "word": "越满",
+              "color": "#FF5A4E"
+            }
+          ]
+        },
+        {
+          "start": 39.341,
+          "text": "人越挤，财越进不来。",
+          "hot": [
+            {
+              "word": "人越挤",
+              "color": "#FF5A4E"
+            },
+            {
+              "word": "财越进不来",
+              "color": "#FF5A4E"
+            }
+          ]
+        },
+        {
+          "start": 41.166,
+          "text": "学会留白，才是富的开始。",
+          "hot": [
+            {
+              "word": "留白",
+              "color": "#4EE08A"
+            },
+            {
+              "word": "富的开始",
+              "color": "#FFD23F"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 43.095,
+      "image": "cognition/ep06/12-motion-5s.mp4",
+      "lead": "真正的智慧",
+      "key": "留白",
+      "fx": 3,
+      "cues": [
+        {
+          "start": 43.095,
+          "text": "真正的智慧，",
+          "hot": [
+            {
+              "word": "真正的智慧",
+              "color": "#FFD23F"
+            }
+          ]
+        },
+        {
+          "start": 44.005,
+          "text": "不在填满，在留出位置。",
+          "hot": [
+            {
+              "word": "填满",
+              "color": "#FF5A4E"
+            },
+            {
+              "word": "留出位置",
+              "color": "#4EE08A"
+            }
+          ]
+        },
+        {
+          "start": 45.922,
+          "text": "就像中国山水画，",
+          "hot": [
+            {
+              "word": "山水画",
+              "color": "#57C7FF"
+            }
+          ]
+        },
+        {
+          "start": 47.259,
+          "text": "妙处不在画了什么，",
+          "hot": []
+        },
+        {
+          "start": 48.608,
+          "text": "在没画什么，",
+          "hot": []
+        },
+        {
+          "start": 49.566,
+          "text": "留白才是大师手笔。",
+          "hot": [
+            {
+              "word": "留白",
+              "color": "#4EE08A"
+            },
+            {
+              "word": "大师手笔",
+              "color": "#FFD23F"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 50.96,
+      "image": "cognition/ep06/13-motion-5s.mp4",
+      "lead": "字与字的空隙",
+      "key": "呼吸",
+      "fx": 1,
+      "cues": [
+        {
+          "start": 50.96,
+          "text": "字与字的空隙，",
+          "hot": []
+        },
+        {
+          "start": 52.101,
+          "text": "让书法有了气韵；",
+          "hot": [
+            {
+              "word": "气韵",
+              "color": "#57C7FF"
+            }
+          ]
+        },
+        {
+          "start": 53.213,
+          "text": "人与物的距离，",
+          "hot": []
+        },
+        {
+          "start": 54.245,
+          "text": "让生活有了呼吸。",
+          "hot": [
+            {
+              "word": "呼吸",
+              "color": "#4EE08A"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 55.604,
+      "image": "cognition/ep06/14-motion-5s.mp4",
+      "lead": "水流钱转",
+      "key": "好东西",
+      "fx": 2,
+      "cues": [
+        {
+          "start": 55.604,
+          "text": "水流起来才不臭，",
+          "hot": [
+            {
+              "word": "水流起来",
+              "color": "#57C7FF"
+            }
+          ]
+        },
+        {
+          "start": 56.602,
+          "text": "钱转起来才生钱，",
+          "hot": [
+            {
+              "word": "钱转起来",
+              "color": "#FFD23F"
+            },
+            {
+              "word": "生钱",
+              "color": "#4EE08A"
+            }
+          ]
+        },
+        {
+          "start": 57.841,
+          "text": "人空出来才装得下好东西。",
+          "hot": [
+            {
+              "word": "好东西",
+              "color": "#FFD23F"
+            },
+            {
+              "word": "空出来",
+              "color": "#4EE08A"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 59.682,
+      "image": "cognition/ep06/15-motion-5s.mp4",
+      "lead": "把房间腾出来",
+      "key": "空出来",
+      "fx": 3,
+      "cues": [
+        {
+          "start": 59.682,
+          "text": "把房间腾出来，",
+          "hot": [
+            {
+              "word": "腾出来",
+              "color": "#4EE08A"
+            }
+          ]
+        },
+        {
+          "start": 60.634,
+          "text": "把精力空出来，",
+          "hot": [
+            {
+              "word": "空出来",
+              "color": "#4EE08A"
+            }
+          ]
+        },
+        {
+          "start": 61.581,
+          "text": "把时间空出来。",
+          "hot": [
+            {
+              "word": "空出来",
+              "color": "#4EE08A"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 62.626,
+      "image": "cognition/ep06/16-motion-5s.mp4",
+      "lead": "清掉杂物",
+      "key": "好运",
+      "fx": 1,
+      "cues": [
+        {
+          "start": 62.626,
+          "text": "那些被杂物或是烂人占着的地方，",
+          "hot": []
+        },
+        {
+          "start": 64.722,
+          "text": "清掉之后，好运才有位置坐。",
+          "hot": [
+            {
+              "word": "清掉",
+              "color": "#FF5A4E"
+            },
+            {
+              "word": "好运",
+              "color": "#FFD23F"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 66.794,
+      "image": "cognition/ep06/17-motion-5s.mp4",
+      "lead": "不是家，是仓库",
+      "key": "仓库管理员",
+      "fx": 2,
+      "cues": [
+        {
+          "start": 66.794,
+          "text": "那些堆满杂物的房子，",
+          "hot": []
+        },
+        {
+          "start": 68.299,
+          "text": "不是家，是仓库。",
+          "hot": [
+            {
+              "word": "仓库",
+              "color": "#FF5A4E"
+            },
+            {
+              "word": "不是家",
+              "color": "#FF5A4E"
+            }
+          ]
+        },
+        {
+          "start": 69.748,
+          "text": "仓库里住不出富人，",
+          "hot": [
+            {
+              "word": "仓库",
+              "color": "#FF5A4E"
+            }
+          ]
+        },
+        {
+          "start": 71.166,
+          "text": "只能住出仓库管理员。",
+          "hot": [
+            {
+              "word": "仓库",
+              "color": "#FF5A4E"
+            },
+            {
+              "word": "仓库管理员",
+              "color": "#FF5A4E"
+            }
+          ]
+        },
+        {
+          "start": 72.725,
+          "text": "而你，不是来这世上当仓库管理员的。",
+          "hot": [
+            {
+              "word": "仓库",
+              "color": "#FF5A4E"
+            },
+            {
+              "word": "仓库管理员",
+              "color": "#FF5A4E"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
