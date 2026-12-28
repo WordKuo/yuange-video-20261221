@@ -25,3 +25,13 @@ SFX:未烘焙进人声轨;组装时加:首帧点击声(0.00s)+人声0.08s跟进,
 |14|山水留白|尾问收束/留白|淡出|末尾留白1s|
 
 待定:1)原视频逐字稿到位后重出定版;2)语速350字/分 vs 贴画面67s二选一;3)BGM选曲与授权截图;4)12/13镜16fps转24fps。
+
+## 20261228 真曲分段版
+成品:audio/ep07-audio-realbgm-sample-20261228.mp3(67.104s,1.61MB)。开头转折(钩子->第一章,10.05s)加咔嚓快门声;硬点 ding 保留。
+分段真曲(Kevin MacLeod, incompetech.com, CC BY 4.0,发布需署名):
+- 0.00-10.27 钩子:Inspired
+- 10.27-26.07 第一二章:Wallpaper
+- 26.07-40.62 第三四章:Carefree
+- 40.62-48.10 第五章:Bright Wish
+- 48.10-67.10 第六七章+尾:Clean Soul
+段间0.8s交叉淡化,BGM侧链压低避让人声。署名文案:Music by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0.
