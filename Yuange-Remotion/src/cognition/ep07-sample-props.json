@@ -137,13 +137,7 @@
        "word": "过渡",
        "color": "#FFD23F"
       }
-     ],
-     "brush": {
-      "size": 160,
-      "y": 540,
-      "angle": 0,
-      "red": true
-     }
+     ]
     },
     {
      "start": 12.933,
@@ -202,13 +196,7 @@
        "word": "种子钱",
        "color": "#FFD23F"
       }
-     ],
-     "brush": {
-      "size": 160,
-      "y": 540,
-      "angle": 0,
-      "red": true
-     }
+     ]
     }
    ]
   },
@@ -276,13 +264,7 @@
        "word": "技能",
        "color": "#FFD23F"
       }
-     ],
-     "brush": {
-      "size": 160,
-      "y": 540,
-      "angle": 0,
-      "red": true
-     }
+     ]
     },
     {
      "start": 28.933,
@@ -341,13 +323,7 @@
        "word": "验证",
        "color": "#FFD23F"
       }
-     ],
-     "brush": {
-      "size": 160,
-      "y": 540,
-      "angle": 0,
-      "red": true
-     }
+     ]
     }
    ]
   },
@@ -405,13 +381,7 @@
        "word": "被动收入",
        "color": "#FFD23F"
       }
-     ],
-     "brush": {
-      "size": 160,
-      "y": 540,
-      "angle": 0,
-      "red": true
-     }
+     ]
     },
     {
      "start": 42.833,
@@ -460,13 +430,7 @@
        "word": "守住",
        "color": "#FFD23F"
       }
-     ],
-     "brush": {
-      "size": 160,
-      "y": 540,
-      "angle": 0,
-      "red": true
-     }
+     ]
     }
    ]
   },
@@ -534,13 +498,7 @@
        "word": "选择",
        "color": "#FFD23F"
       }
-     ],
-     "brush": {
-      "size": 160,
-      "y": 540,
-      "angle": 0,
-      "red": true
-     }
+     ]
     },
     {
      "start": 57.267,
