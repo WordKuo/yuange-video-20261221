@@ -1,0 +1,285 @@
+{
+ "durationInSeconds": 35,
+ "audioSrc": "cognition/ep07-audio-seg2.mp3",
+ "scenes": [
+  {
+   "image": "cognition/ep07/08.jpg",
+   "start": 0,
+   "lead": "",
+   "key": "",
+   "fx": 0,
+   "cues": [
+    {
+     "start": 0.0,
+     "text": "4、验证 做小生意验证",
+     "hot": [
+      {
+       "word": "4、验证 做小生意验证",
+       "color": "#57C7FF"
+      }
+     ]
+    },
+    {
+     "start": 1.367,
+     "text": "别辞职梭哈",
+     "hot": [
+      {
+       "word": "别辞职梭哈",
+       "color": "#4EE08A"
+      }
+     ]
+    },
+    {
+     "start": 2.4,
+     "text": "先用小钱试出第1笔工资外收入",
+     "hot": [
+      {
+       "word": "先用小钱试出第1笔工资外收入",
+       "color": "#FF5A4E"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "image": "cognition/ep07/09.jpg",
+   "start": 5,
+   "lead": "",
+   "key": "",
+   "fx": 0,
+   "cues": [
+    {
+     "start": 5.0,
+     "text": "先用小钱试出第1笔工资外收入",
+     "hot": [
+      {
+       "word": "先用小钱试出第1笔工资外收入",
+       "color": "#C792FF"
+      }
+     ]
+    },
+    {
+     "start": 5.767,
+     "text": "5、被动收入 搭被动收入",
+     "hot": [
+      {
+       "word": "5、被动收入 搭被动收入",
+       "color": "#FF9F45"
+      }
+     ]
+    },
+    {
+     "start": 7.833,
+     "text": "租金股息复购",
+     "hot": [
+      {
+       "word": "租金股息复购",
+       "color": "#4ED8D8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "image": "cognition/ep07/10.jpg",
+   "start": 10,
+   "lead": "",
+   "key": "",
+   "fx": 0,
+   "cues": [
+    {
+     "start": 10.0,
+     "text": "钱开始自己回来",
+     "hot": [
+      {
+       "word": "钱开始自己回来",
+       "color": "#FF6FA5"
+      }
+     ]
+    },
+    {
+     "start": 11.0,
+     "text": "你才敢停下来喘气",
+     "hot": [
+      {
+       "word": "你才敢停下来喘气",
+       "color": "#FFD23F"
+      }
+     ]
+    },
+    {
+     "start": 13.267,
+     "text": "6、守住 挣够更要守住",
+     "hot": [
+      {
+       "word": "6、守住 挣够更要守住",
+       "color": "#57C7FF"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "image": "cognition/ep07/11.jpg",
+   "start": 15,
+   "lead": "",
+   "key": "",
+   "fx": 0,
+   "cues": [
+    {
+     "start": 15.0,
+     "text": "6、守住 挣够更要守住",
+     "hot": [
+      {
+       "word": "6、守住 挣够更要守住",
+       "color": "#4EE08A"
+      }
+     ]
+    },
+    {
+     "start": 15.5,
+     "text": "不乱投资不替人担保",
+     "hot": [
+      {
+       "word": "不乱投资不替人担保",
+       "color": "#FF5A4E"
+      }
+     ]
+    },
+    {
+     "start": 17.433,
+     "text": "现金流在",
+     "hot": [
+      {
+       "word": "现金流在",
+       "color": "#C792FF"
+      }
+     ]
+    },
+    {
+     "start": 18.433,
+     "text": "日子就稳",
+     "hot": [
+      {
+       "word": "日子就稳",
+       "color": "#FF9F45"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "image": "cognition/ep07/12.jpg",
+   "start": 20,
+   "lead": "",
+   "key": "",
+   "fx": 0,
+   "cues": [
+    {
+     "start": 20.0,
+     "text": "日子就稳",
+     "hot": [
+      {
+       "word": "日子就稳",
+       "color": "#4ED8D8"
+      }
+     ]
+    },
+    {
+     "start": 20.367,
+     "text": "7、选择 挣够不是躺平",
+     "hot": [
+      {
+       "word": "7、选择 挣够不是躺平",
+       "color": "#FF6FA5"
+      }
+     ]
+    },
+    {
+     "start": 22.267,
+     "text": "是有选择",
+     "hot": [
+      {
+       "word": "是有选择",
+       "color": "#FFD23F"
+      }
+     ]
+    },
+    {
+     "start": 23.533,
+     "text": "陪家人睡整觉",
+     "hot": [
+      {
+       "word": "陪家人睡整觉",
+       "color": "#57C7FF"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "image": "cognition/ep07/13.jpg",
+   "start": 25,
+   "lead": "",
+   "key": "",
+   "fx": 0,
+   "cues": [
+    {
+     "start": 25.0,
+     "text": "这才是钱该买的东西",
+     "hot": [
+      {
+       "word": "这才是钱该买的东西",
+       "color": "#4EE08A"
+      }
+     ]
+    },
+    {
+     "start": 28.067,
+     "text": "你现在卡在第几步",
+     "hot": [
+      {
+       "word": "你现在卡在第几步",
+       "color": "#FF5A4E"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "image": "cognition/ep07/14.jpg",
+   "start": 30,
+   "lead": "",
+   "key": "",
+   "fx": 0,
+   "cues": [
+    {
+     "start": 30.0,
+     "text": "你现在卡在第几步",
+     "hot": [
+      {
+       "word": "你现在卡在第几步",
+       "color": "#C792FF"
+      }
+     ]
+    },
+    {
+     "start": 30.133,
+     "text": "评论区说说",
+     "hot": [
+      {
+       "word": "评论区说说",
+       "color": "#FF9F45"
+      }
+     ],
+     "brush": {
+      "size": 220,
+      "y": 540,
+      "angle": 0,
+      "red": true
+     }
+    }
+   ]
+  }
+ ]
+}
