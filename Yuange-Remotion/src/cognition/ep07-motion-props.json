@@ -1,5 +1,5 @@
 {
- "durationInSeconds": 70,
+ "durationInSeconds": 65,
  "audioSrc": "cognition/ep07-audio-water-tail.mp3",
  "scenes": [
   {
@@ -510,14 +510,6 @@
      }
     }
    ]
-  },
-  {
-   "image": "cognition/ep06/14-motion-5s.mp4",
-   "start": 65,
-   "lead": "",
-   "key": "",
-   "fx": 0,
-   "cues": []
   }
- ]
+  ]
 }
