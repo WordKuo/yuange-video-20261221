@@ -11,7 +11,7 @@
    "cues": [
     {
      "start": 0.17,
-     "text": "打工十年存款个位数",
+     "text": "打工十年存款还是个位数",
      "hot": [
       {
        "word": "个位数",
@@ -20,8 +20,8 @@
      ]
     },
     {
-     "start": 2.01,
-     "text": "停下来就没钱",
+     "start": 2.9,
+     "text": "停下来就没钱的人听好",
      "hot": [
       {
        "word": "没钱",
@@ -30,22 +30,12 @@
      ]
     },
     {
-     "start": 3.55,
-     "text": "三个台阶",
-     "hot": [
-      {
-       "word": "台阶",
-       "color": "green"
-      }
-     ]
-    },
-    {
-     "start": 4.08,
-     "text": "工资变被动收入",
+     "start": 4.75,
+     "text": "3个台阶把工资变被动收入",
      "hot": [
       {
        "word": "被动收入",
-       "color": "red"
+       "color": "green"
       }
      ]
     }
@@ -59,26 +49,28 @@
    "fx": 0,
    "cues": [
     {
-     "start": 5.46,
-     "text": "写下四个字",
+     "start": 6.91,
+     "text": "为自己写下四个字",
      "hot": [
       {
        "word": "四个字",
-       "color": "#FFD23F"
+       "color": "red"
       }
      ]
     },
     {
-     "start": 6.37,
+     "start": 8.37,
      "text": "挣够为止",
      "hot": [
       {
        "word": "挣够为止",
-       "color": "#57C7FF"
+       "color": "#FFD23F"
       }
      ],
      "brush": {
-      "size": 170,
+      "size": 340,
+      "y": 540,
+      "angle": 0,
       "red": true
      }
     }
@@ -93,6 +85,16 @@
    "cues": [
     {
      "start": 10.44,
+     "text": "一",
+     "hot": [
+      {
+       "word": "一",
+       "color": "#57C7FF"
+      }
+     ]
+    },
+    {
+     "start": 11.01,
      "text": "时间换钱只是过渡",
      "hot": [
       {
@@ -102,7 +104,7 @@
      ]
     },
     {
-     "start": 12.24,
+     "start": 12.93,
      "text": "工资按月来",
      "hot": [
       {
@@ -112,7 +114,7 @@
      ]
     },
     {
-     "start": 13.55,
+     "start": 13.91,
      "text": "账单按天来",
      "hot": [
       {
@@ -122,8 +124,8 @@
      ]
     },
     {
-     "start": 14.64,
-     "text": "卖时间追不上生活",
+     "start": 15.0,
+     "text": "靠卖时间",
      "hot": [
       {
        "word": "时间",
@@ -141,22 +143,32 @@
    "fx": 0,
    "cues": [
     {
-     "start": 18.44,
-     "text": "先攒种子钱",
+     "start": 15.93,
+     "text": "永远追不上生活",
      "hot": [
       {
-       "word": "种子钱",
+       "word": "追不上",
        "color": "green"
       }
      ]
     },
     {
-     "start": 19.78,
-     "text": "少一次面子消费",
+     "start": 18.44,
+     "text": "二",
      "hot": [
       {
-       "word": "子消费",
+       "word": "二",
        "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 18.97,
+     "text": "先攒种子钱",
+     "hot": [
+      {
+       "word": "种子钱",
+       "color": "#FFD23F"
       }
      ]
     }
@@ -170,22 +182,42 @@
    "fx": 0,
    "cues": [
     {
-     "start": 21.5,
-     "text": "多存一笔本金",
+     "start": 20.52,
+     "text": "少一次面子消费",
      "hot": [
       {
-       "word": "笔本金",
-       "color": "#FFD23F"
+       "word": "子消费",
+       "color": "#57C7FF"
       }
      ]
     },
     {
-     "start": 22.65,
-     "text": "钱才能替你上班",
+     "start": 21.85,
+     "text": "多存一笔本金",
+     "hot": [
+      {
+       "word": "笔本金",
+       "color": "#4EE08A"
+      }
+     ]
+    },
+    {
+     "start": 23.06,
+     "text": "没有本金",
+     "hot": [
+      {
+       "word": "没有本金",
+       "color": "#FF5A4E"
+      }
+     ]
+    },
+    {
+     "start": 23.78,
+     "text": "钱没法替你上班",
      "hot": [
       {
        "word": "你上班",
-       "color": "#57C7FF"
+       "color": "gold"
       }
      ]
     }
@@ -200,31 +232,31 @@
    "cues": [
     {
      "start": 26.23,
-     "text": "学复利技能",
+     "text": "三",
      "hot": [
       {
-       "word": "技能",
-       "color": "#4EE08A"
+       "word": "三",
+       "color": "cyan"
       }
      ]
     },
     {
-     "start": 27.69,
+     "start": 26.95,
+     "text": "学一门能复利的技能",
+     "hot": [
+      {
+       "word": "技能",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "start": 29.05,
      "text": "挤零钱买书听课",
      "hot": [
       {
        "word": "书听课",
-       "color": "#FF5A4E"
-      }
-     ]
-    },
-    {
-     "start": 29.36,
-     "text": "脑子先涨价",
-     "hot": [
-      {
-       "word": "先涨价",
-       "color": "gold"
+       "color": "red"
       }
      ]
     }
@@ -239,21 +271,41 @@
    "cues": [
     {
      "start": 30.5,
-     "text": "收入第二条腿",
+     "text": "脑子先涨价",
+     "hot": [
+      {
+       "word": "先涨价",
+       "color": "#FFD23F"
+      }
+     ]
+    },
+    {
+     "start": 31.58,
+     "text": "收入才有第二条腿",
      "hot": [
       {
        "word": "二条腿",
-       "color": "cyan"
+       "color": "#57C7FF"
       }
      ]
     },
     {
      "start": 34.09,
-     "text": "小生意验证",
+     "text": "四",
+     "hot": [
+      {
+       "word": "四",
+       "color": "#4EE08A"
+      }
+     ]
+    },
+    {
+     "start": 34.65,
+     "text": "做小生意验证",
      "hot": [
       {
        "word": "生意",
-       "color": "green"
+       "color": "#FF5A4E"
       }
      ]
     }
@@ -267,32 +319,22 @@
    "fx": 0,
    "cues": [
     {
-     "start": 35.45,
+     "start": 36.37,
      "text": "别辞职梭哈",
      "hot": [
       {
        "word": "职梭哈",
-       "color": "red"
+       "color": "gold"
       }
      ]
     },
     {
-     "start": 36.85,
-     "text": "小钱先试",
-     "hot": [
-      {
-       "word": "小钱先试",
-       "color": "#FFD23F"
-      }
-     ]
-    },
-    {
-     "start": 37.67,
-     "text": "工资外第一笔",
+     "start": 37.39,
+     "text": "先用小钱试出第一笔工资外收入",
      "hot": [
       {
        "word": "工资",
-       "color": "#57C7FF"
+       "color": "cyan"
       }
      ]
     }
@@ -307,31 +349,61 @@
    "cues": [
     {
      "start": 40.78,
+     "text": "五",
+     "hot": [
+      {
+       "word": "五",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "start": 41.39,
      "text": "搭被动收入",
      "hot": [
       {
        "word": "被动收入",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 42.84,
+     "text": "租金",
+     "hot": [
+      {
+       "word": "租金",
+       "color": "#FFD23F"
+      }
+     ]
+    },
+    {
+     "start": 43.39,
+     "text": "股息",
+     "hot": [
+      {
+       "word": "股息",
+       "color": "#57C7FF"
+      }
+     ]
+    },
+    {
+     "start": 43.93,
+     "text": "复购",
+     "hot": [
+      {
+       "word": "复购",
        "color": "#4EE08A"
       }
      ]
     },
     {
-     "start": 42.16,
-     "text": "租金股息复购",
-     "hot": [
-      {
-       "word": "租金",
-       "color": "#FF5A4E"
-      }
-     ]
-    },
-    {
-     "start": 44.1,
-     "text": "钱自己回来",
+     "start": 44.42,
+     "text": "钱开始自己回来",
      "hot": [
       {
        "word": "己回来",
-       "color": "gold"
+       "color": "#FF5A4E"
       }
      ]
     }
@@ -345,32 +417,32 @@
    "fx": 0,
    "cues": [
     {
-     "start": 45.07,
-     "text": "敢停下来喘气",
+     "start": 45.72,
+     "text": "你才敢停下来喘气",
      "hot": [
       {
-       "word": "来喘气",
-       "color": "cyan"
+       "word": "停下来",
+       "color": "gold"
       }
      ]
     },
     {
      "start": 48.26,
-     "text": "挣够守住",
+     "text": "六",
      "hot": [
       {
-       "word": "挣够",
-       "color": "green"
+       "word": "六",
+       "color": "cyan"
       }
      ]
     },
     {
-     "start": 49.46,
-     "text": "不乱投资",
+     "start": 48.79,
+     "text": "挣够更要守住",
      "hot": [
       {
-       "word": "不乱投资",
-       "color": "red"
+       "word": "挣够",
+       "color": "green"
       }
      ]
     }
@@ -384,7 +456,17 @@
    "fx": 0,
    "cues": [
     {
-     "start": 50.65,
+     "start": 50.51,
+     "text": "不乱投资",
+     "hot": [
+      {
+       "word": "不乱投资",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "start": 51.4,
      "text": "不替人担保",
      "hot": [
       {
@@ -394,12 +476,22 @@
      ]
     },
     {
-     "start": 51.72,
-     "text": "现金流稳日子稳",
+     "start": 52.42,
+     "text": "现金流在",
      "hot": [
       {
        "word": "现金流",
        "color": "#57C7FF"
+      }
+     ]
+    },
+    {
+     "start": 53.4,
+     "text": "日子就稳",
+     "hot": [
+      {
+       "word": "日子就稳",
+       "color": "#4EE08A"
       }
      ]
     }
@@ -414,41 +506,51 @@
    "cues": [
     {
      "start": 55.38,
-     "text": "挣够不是躺平",
+     "text": "七",
      "hot": [
       {
-       "word": "挣够",
-       "color": "#4EE08A"
-      }
-     ]
-    },
-    {
-     "start": 56.83,
-     "text": "是有选择",
-     "hot": [
-      {
-       "word": "是有选择",
+       "word": "七",
        "color": "#FF5A4E"
       }
      ]
     },
     {
-     "start": 57.79,
-     "text": "陪家人睡整觉",
+     "start": 55.86,
+     "text": "挣够不是躺平",
      "hot": [
       {
-       "word": "家人",
+       "word": "挣够",
        "color": "gold"
       }
      ]
     },
     {
-     "start": 59.68,
-     "text": "钱该买的东西",
+     "start": 57.27,
+     "text": "是有选择",
      "hot": [
       {
-       "word": "的东西",
+       "word": "是有选择",
        "color": "cyan"
+      }
+     ]
+    },
+    {
+     "start": 58.52,
+     "text": "陪家人",
+     "hot": [
+      {
+       "word": "家人",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "start": 59.3,
+     "text": "睡整觉",
+     "hot": [
+      {
+       "word": "睡整觉",
+       "color": "red"
       }
      ]
     }
@@ -462,22 +564,22 @@
    "fx": 0,
    "cues": [
     {
-     "start": 63.07,
-     "text": "你卡在第几步",
+     "start": 60.01,
+     "text": "这才是钱该买的东西",
      "hot": [
       {
-       "word": "第几步",
-       "color": "green"
+       "word": "的东西",
+       "color": "#FFD23F"
       }
      ]
     },
     {
-     "start": 64.16,
-     "text": "评论区说说",
+     "start": 63.07,
+     "text": "你现在卡在第几步",
      "hot": [
       {
-       "word": "区说说",
-       "color": "red"
+       "word": "第几步",
+       "color": "#57C7FF"
       }
      ]
     }
@@ -489,7 +591,18 @@
    "lead": "山水",
    "key": "挣够了",
    "fx": 0,
-   "cues": []
+   "cues": [
+    {
+     "start": 65.14,
+     "text": "评论区说说",
+     "hot": [
+      {
+       "word": "区说说",
+       "color": "#4EE08A"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
