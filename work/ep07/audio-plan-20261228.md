@@ -35,3 +35,8 @@ SFX:未烘焙进人声轨;组装时加:首帧点击声(0.00s)+人声0.08s跟进,
 - 40.62-48.10 第五章:Bright Wish
 - 48.10-67.10 第六七章+尾:Clean Soul
 段间0.8s交叉淡化,BGM侧链压低避让人声。署名文案:Music by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0.
+
+## 20261228 亢奋弦乐+ref-turn咔嚓版
+成品:audio/ep07-audio-strings-kacha-20261228.mp3(67.104s,1.61MB,mean -18.1dB/max -1.6dB)。
+咔嚓:第一帧0.00s全幅(ref-turn),配音0.08s紧跟;钩子转折10.05s再一记咔嚓。硬点轻叮保留。
+BGM亢奋弦乐真曲(Kevin MacLeod,incompetech.com,CC BY 4.0):0-26.07 Prelude and Action;26.07-48.10 Heroic Age;48.10-67.10 Undaunted。段间1.2s交叉淡化,侧链压低避让人声。
