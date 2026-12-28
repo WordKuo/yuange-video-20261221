@@ -87,7 +87,9 @@ export function CenterSubtitle({
       {Array.from(text, (c, j) => {
         const hot = marks.has(offset);
         const hotColor =
-          colors.get(offset) === "red"
+          colors.get(offset)?.startsWith("#")
+          ? colors.get(offset)
+          : colors.get(offset) === "red"
             ? COLORS.hotRed
             : colors.get(offset) === "cyan"
               ? COLORS.hotCyan
