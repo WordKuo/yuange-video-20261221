@@ -40,3 +40,8 @@ SFX:未烘焙进人声轨;组装时加:首帧点击声(0.00s)+人声0.08s跟进,
 成品:audio/ep07-audio-strings-kacha-20261228.mp3(67.104s,1.61MB,mean -18.1dB/max -1.6dB)。
 咔嚓:第一帧0.00s全幅(ref-turn),配音0.08s紧跟;钩子转折10.05s再一记咔嚓。硬点轻叮保留。
 BGM亢奋弦乐真曲(Kevin MacLeod,incompetech.com,CC BY 4.0):0-26.07 Prelude and Action;26.07-48.10 Heroic Age;48.10-67.10 Undaunted。段间1.2s交叉淡化,侧链压低避让人声。
+
+## 20261228 小提琴亢奋+ref-turn原声版
+成品:audio/ep07-audio-violin-refturn-20261228.mp3(67.104s,1.61MB,mean -18.1dB/max -1.7dB)。
+咔嚓:用户提供的 audio/ref-turn.mp3 原声(1.306s),第一帧0.00s全幅,配音0.08s紧跟;钩子转折10.05s再用一次(0.7音量)。
+BGM亢奋小提琴/弦乐真曲(Kevin MacLeod,incompetech.com,CC BY 4.0):0-26.07 Run Amok;26.07-48.10 Clash Defiant;48.10-67.10 Volatile Reaction。段间1.2s交叉淡化,侧链压低。
