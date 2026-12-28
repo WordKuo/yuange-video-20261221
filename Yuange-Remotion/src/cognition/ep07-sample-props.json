@@ -1,0 +1,280 @@
+{
+ "durationInSeconds": 70,
+ "audioSrc": "cognition/ep07-audio.mp3",
+ "scenes": [
+  {
+   "image": "cognition/ep07/01.jpg",
+   "start": 0,
+   "lead": "工厂",
+   "key": "过渡",
+   "fx": 1,
+   "cues": [
+    {
+     "start": 0.08,
+     "text": "打工十年存款个位数"
+    },
+    {
+     "start": 2.61,
+     "text": "停下来就没钱"
+    },
+    {
+     "start": 4.3,
+     "text": "三个台阶"
+    }
+   ]
+  },
+  {
+   "image": "cognition/ep07/02.jpg",
+   "start": 5,
+   "lead": "厨房",
+   "key": "种子钱",
+   "fx": 0,
+   "cues": [
+    {
+     "start": 0.42,
+     "text": "工资变被动收入",
+     "hot": "被动收入"
+    },
+    {
+     "start": 2.39,
+     "text": "写下四个字"
+    },
+    {
+     "start": 3.8,
+     "text": "挣够为止",
+     "hot": "挣够为止"
+    }
+   ]
+  },
+  {
+   "image": "cognition/ep07/03.jpg",
+   "start": 10,
+   "lead": "街道",
+   "key": "技能",
+   "fx": 2,
+   "cues": [
+    {
+     "start": 0.27,
+     "text": "时间换钱只是过渡"
+    },
+    {
+     "start": 2.63,
+     "text": "工资按月来"
+    },
+    {
+     "start": 4.1,
+     "text": "账单按天来"
+    }
+   ]
+  },
+  {
+   "image": "cognition/ep07/04.jpg",
+   "start": 15,
+   "lead": "农场",
+   "key": "首收",
+   "fx": 1,
+   "cues": [
+    {
+     "start": 0.57,
+     "text": "卖时间追不上生活"
+    },
+    {
+     "start": 3.28,
+     "text": "先攒种子钱",
+     "hot": "种子钱"
+    },
+    {
+     "start": 4.77,
+     "text": "少一次面子消费"
+    }
+   ]
+  },
+  {
+   "image": "cognition/ep07/05.jpg",
+   "start": 20,
+   "lead": "车站",
+   "key": "被动收入",
+   "fx": 0,
+   "cues": [
+    {
+     "start": 1.85,
+     "text": "多存一笔本金"
+    },
+    {
+     "start": 3.64,
+     "text": "钱才能替你上班"
+    }
+   ]
+  },
+  {
+   "image": "cognition/ep07/06.jpg",
+   "start": 25,
+   "lead": "银行",
+   "key": "现金流",
+   "fx": 2,
+   "cues": [
+    {
+     "start": 1.07,
+     "text": "学复利技能"
+    },
+    {
+     "start": 2.7,
+     "text": "挤零钱买书听课"
+    },
+    {
+     "start": 4.99,
+     "text": "脑子先涨价"
+    }
+   ]
+  },
+  {
+   "image": "cognition/ep07/07.jpg",
+   "start": 30,
+   "lead": "门廊",
+   "key": "挣够",
+   "fx": 1,
+   "cues": [
+    {
+     "start": 1.62,
+     "text": "收入第二条腿"
+    },
+    {
+     "start": 3.93,
+     "text": "小生意验证"
+    }
+   ]
+  },
+  {
+   "image": "cognition/ep07/08.jpg",
+   "start": 35,
+   "lead": "工资外",
+   "key": "第一笔",
+   "fx": 0,
+   "cues": [
+    {
+     "start": 0.51,
+     "text": "别辞职梭哈"
+    },
+    {
+     "start": 2.1,
+     "text": "小钱先试"
+    },
+    {
+     "start": 3.37,
+     "text": "工资外第一笔"
+    }
+   ]
+  },
+  {
+   "image": "cognition/ep07/09.jpg",
+   "start": 40,
+   "lead": "账单",
+   "key": "按月来",
+   "fx": 2,
+   "cues": [
+    {
+     "start": 0.62,
+     "text": "搭被动收入",
+     "hot": "被动收入"
+    },
+    {
+     "start": 2.24,
+     "text": "租金股息复购"
+    },
+    {
+     "start": 4.18,
+     "text": "钱自己回来"
+    }
+   ]
+  },
+  {
+   "image": "cognition/ep07/10.jpg",
+   "start": 45,
+   "lead": "现金流",
+   "key": "守住",
+   "fx": 1,
+   "cues": [
+    {
+     "start": 0.8,
+     "text": "敢停下来喘气"
+    },
+    {
+     "start": 3.1,
+     "text": "挣够守住"
+    },
+    {
+     "start": 4.45,
+     "text": "不乱投资"
+    }
+   ]
+  },
+  {
+   "image": "cognition/ep07/11.jpg",
+   "start": 50,
+   "lead": "不担保",
+   "key": "不担保",
+   "fx": 0,
+   "cues": [
+    {
+     "start": 0.81,
+     "text": "不替人担保"
+    },
+    {
+     "start": 2.5,
+     "text": "现金流稳日子稳",
+     "hot": "现金流"
+    }
+   ]
+  },
+  {
+   "image": "cognition/ep07/12.jpg",
+   "start": 55,
+   "lead": "陪家人",
+   "key": "陪家人",
+   "fx": 2,
+   "cues": [
+    {
+     "start": 0.22,
+     "text": "挣够不是躺平"
+    },
+    {
+     "start": 2.22,
+     "text": "是有选择"
+    },
+    {
+     "start": 3.56,
+     "text": "陪家人睡整觉"
+    }
+   ]
+  },
+  {
+   "image": "cognition/ep07/13.jpg",
+   "start": 60,
+   "lead": "流水",
+   "key": "像水",
+   "fx": 1,
+   "cues": [
+    {
+     "start": 0.56,
+     "text": "钱该买的东西"
+    },
+    {
+     "start": 2.91,
+     "text": "你卡在第几步"
+    },
+    {
+     "start": 4.99,
+     "text": "评论区说说"
+    }
+   ]
+  },
+  {
+   "image": "cognition/ep07/14.jpg",
+   "start": 65,
+   "lead": "山水",
+   "key": "挣够了",
+   "fx": 0,
+   "cues": []
+  }
+ ]
+}
