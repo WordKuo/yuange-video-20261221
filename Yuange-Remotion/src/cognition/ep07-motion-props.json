@@ -1,5 +1,5 @@
 {
- "durationInSeconds": 66,
+ "durationInSeconds": 70,
  "audioSrc": "cognition/ep07-audio.mp3",
  "scenes": [
   {
@@ -53,7 +53,7 @@
   },
   {
    "image": "cognition/ep07-motion-ramp/02.mp4",
-   "start": 5.0,
+   "start": 5,
    "lead": "",
    "key": "",
    "fx": 0,
@@ -108,7 +108,7 @@
   },
   {
    "image": "cognition/ep07-motion-ramp/03.mp4",
-   "start": 10.433,
+   "start": 10,
    "lead": "",
    "key": "",
    "fx": 0,
@@ -157,7 +157,7 @@
   },
   {
    "image": "cognition/ep07-motion-ramp/04.mp4",
-   "start": 15.6,
+   "start": 15,
    "lead": "",
    "key": "",
    "fx": 0,
@@ -196,7 +196,7 @@
   },
   {
    "image": "cognition/ep07-motion-ramp/05.mp4",
-   "start": 21.067,
+   "start": 20,
    "lead": "",
    "key": "",
    "fx": 0,
@@ -225,7 +225,7 @@
   },
   {
    "image": "cognition/ep07-motion-ramp/06.mp4",
-   "start": 25.433,
+   "start": 25,
    "lead": "",
    "key": "",
    "fx": 0,
@@ -264,7 +264,7 @@
   },
   {
    "image": "cognition/ep07-motion-ramp/07.mp4",
-   "start": 30.367,
+   "start": 30,
    "lead": "",
    "key": "",
    "fx": 0,
@@ -303,7 +303,7 @@
   },
   {
    "image": "cognition/ep07-motion-ramp/08.mp4",
-   "start": 35.867,
+   "start": 35,
    "lead": "",
    "key": "",
    "fx": 0,
@@ -332,7 +332,7 @@
   },
   {
    "image": "cognition/ep07-motion-ramp/09.mp4",
-   "start": 40.833,
+   "start": 40,
    "lead": "",
    "key": "",
    "fx": 0,
@@ -371,7 +371,7 @@
   },
   {
    "image": "cognition/ep07-motion-ramp/10.mp4",
-   "start": 46.267,
+   "start": 45,
    "lead": "",
    "key": "",
    "fx": 0,
@@ -400,7 +400,7 @@
   },
   {
    "image": "cognition/ep07-motion-ramp/11.mp4",
-   "start": 50.067,
+   "start": 50,
    "lead": "",
    "key": "",
    "fx": 0,
@@ -449,7 +449,7 @@
   },
   {
    "image": "cognition/ep07-motion-ramp/12.mp4",
-   "start": 55.8,
+   "start": 55,
    "lead": "",
    "key": "",
    "fx": 0,
@@ -478,7 +478,7 @@
   },
   {
    "image": "cognition/ep07-motion-ramp/13.mp4",
-   "start": 60.3,
+   "start": 60,
    "lead": "",
    "key": "",
    "fx": 0,
@@ -513,7 +513,7 @@
   },
   {
    "image": "cognition/ep07-motion-ramp/14.mp4",
-   "start": 63.5,
+   "start": 65,
    "lead": "",
    "key": "",
    "fx": 0,
