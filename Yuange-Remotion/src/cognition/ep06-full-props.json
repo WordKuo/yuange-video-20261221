@@ -50,7 +50,7 @@
       "image": "cognition/ep06/02-motion-5s.mp4",
       "lead": "紧巴巴的家庭",
       "key": "难翻身",
-      "fx": 2,
+      "fx": 0,
       "cues": [
         {
           "start": 3.606,
@@ -84,7 +84,7 @@
       "image": "cognition/ep06/03-motion-5s.mp4",
       "lead": "阳台旧鞋",
       "key": "十年",
-      "fx": 3,
+      "fx": 0,
       "cues": [
         {
           "start": 8.469,
@@ -107,7 +107,7 @@
       "image": "cognition/ep06/04-motion-5s.mp4",
       "lead": "厨房吊柜",
       "key": "塑料饭盒",
-      "fx": 1,
+      "fx": 0,
       "cues": [
         {
           "start": 11.124,
@@ -126,7 +126,7 @@
       "image": "cognition/ep06/05-motion-5s.mp4",
       "lead": "冰箱冷冻层",
       "key": "半只鸡",
-      "fx": 2,
+      "fx": 0,
       "cues": [
         {
           "start": 13.97,
@@ -150,7 +150,7 @@
       "image": "cognition/ep06/06-motion-5s.mp4",
       "lead": "什么都舍不得扔",
       "key": "用得上",
-      "fx": 3,
+      "fx": 0,
       "cues": [
         {
           "start": 17.582,
@@ -174,7 +174,7 @@
       "image": "cognition/ep06/07-motion-5s.mp4",
       "lead": "住在仓库里",
       "key": "被东西埋了",
-      "fx": 1,
+      "fx": 0,
       "cues": [
         {
           "start": 20.195,
@@ -203,7 +203,7 @@
       "image": "cognition/ep06/08-motion-5s.mp4",
       "lead": "囤积不是节俭",
       "key": "匮乏感",
-      "fx": 2,
+      "fx": 0,
       "cues": [
         {
           "start": 23.161,
@@ -236,7 +236,7 @@
       "image": "cognition/ep06/09-motion-5s.mp4",
       "lead": "总怕不够",
       "key": "穷人的通病",
-      "fx": 3,
+      "fx": 0,
       "cues": [
         {
           "start": 27.893,
@@ -279,7 +279,7 @@
       "image": "cognition/ep06/10-motion-5s.mp4",
       "lead": "断舍离",
       "key": "真正有用的",
-      "fx": 1,
+      "fx": 0,
       "cues": [
         {
           "start": 33.923,
@@ -318,7 +318,7 @@
       "image": "cognition/ep06/11-motion-5s.mp4",
       "lead": "家里越满",
       "key": "留白",
-      "fx": 2,
+      "fx": 0,
       "cues": [
         {
           "start": 38.413,
@@ -365,7 +365,7 @@
       "image": "cognition/ep06/12-motion-5s.mp4",
       "lead": "真正的智慧",
       "key": "留白",
-      "fx": 3,
+      "fx": 0,
       "cues": [
         {
           "start": 43.095,
@@ -432,7 +432,7 @@
       "image": "cognition/ep06/13-motion-5s.mp4",
       "lead": "字与字的空隙",
       "key": "呼吸",
-      "fx": 1,
+      "fx": 0,
       "cues": [
         {
           "start": 50.96,
@@ -471,7 +471,7 @@
       "image": "cognition/ep06/14-motion-5s.mp4",
       "lead": "水流钱转",
       "key": "好东西",
-      "fx": 2,
+      "fx": 0,
       "cues": [
         {
           "start": 55.604,
@@ -518,7 +518,7 @@
       "image": "cognition/ep06/15-motion-5s.mp4",
       "lead": "把房间腾出来",
       "key": "空出来",
-      "fx": 3,
+      "fx": 0,
       "cues": [
         {
           "start": 59.682,
@@ -557,7 +557,7 @@
       "image": "cognition/ep06/16-motion-5s.mp4",
       "lead": "清掉杂物",
       "key": "好运",
-      "fx": 1,
+      "fx": 0,
       "cues": [
         {
           "start": 62.626,
@@ -585,7 +585,7 @@
       "image": "cognition/ep06/17-motion-5s.mp4",
       "lead": "不是家，是仓库",
       "key": "仓库管理员",
-      "fx": 2,
+      "fx": 0,
       "cues": [
         {
           "start": 66.794,
