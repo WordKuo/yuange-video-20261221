@@ -427,10 +427,10 @@
     },
     {
      "start": 53.033,
-     "text": "7、挣够不是躺平是选择",
+     "text": "7、挣够不是躺平",
      "hot": [
       {
-       "word": "选择",
+       "word": "躺平",
        "color": "#FFD23F"
       }
      ]
@@ -512,7 +512,7 @@
    ]
   },
   {
-   "image": "cognition/ep07-motion-ramp/14.mp4",
+   "image": "cognition/ep06/12-motion-5s.mp4",
    "start": 65,
    "lead": "",
    "key": "",
