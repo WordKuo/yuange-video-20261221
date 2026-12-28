@@ -1,0 +1,110 @@
+{
+ "durationInSeconds": 10,
+ "audioSrc": "cognition/ep07-audio.mp3",
+ "scenes": [
+  {
+   "image": "cognition/ep07/01.jpg",
+   "start": 0,
+   "lead": "工厂",
+   "key": "过渡",
+   "fx": 1,
+   "cues": [
+    {
+     "start": 0.167,
+     "text": "打工10年",
+     "hot": [
+      {
+       "word": "10年",
+       "color": "#FFD23F"
+      }
+     ]
+    },
+    {
+     "start": 1.5,
+     "text": "存款还是个位数",
+     "hot": [
+      {
+       "word": "个位数",
+       "color": "#57C7FF"
+      }
+     ]
+    },
+    {
+     "start": 2.9,
+     "text": "停下来就没钱",
+     "hot": [
+      {
+       "word": "没钱",
+       "color": "#FF5A4E"
+      }
+     ]
+    },
+    {
+     "start": 3.933,
+     "text": "的人听好",
+     "hot": [
+      {
+       "word": "听好",
+       "color": "#4EE08A"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "image": "cognition/ep07/02.jpg",
+   "start": 5,
+   "lead": "厨房",
+   "key": "种子钱",
+   "fx": 0,
+   "cues": [
+    {
+     "start": 5.0,
+     "text": "3个台阶",
+     "hot": [
+      {
+       "word": "3个台阶",
+       "color": "#4EE08A"
+      }
+     ]
+    },
+    {
+     "start": 5.867,
+     "text": "把工资变被动收入",
+     "hot": [
+      {
+       "word": "被动收入",
+       "color": "#FF5A4E"
+      }
+     ]
+    },
+    {
+     "start": 6.9,
+     "text": "为自己写下4个字",
+     "hot": [
+      {
+       "word": "4个字",
+       "color": "#FFD23F"
+      }
+     ]
+    },
+    {
+     "start": 8.367,
+     "text": "挣够为止",
+     "hot": [
+      {
+       "word": "挣够为止",
+       "color": "#FFD23F"
+      }
+     ],
+     "brush": {
+      "size": 340,
+      "y": 540,
+      "angle": 0,
+      "red": true
+     }
+    }
+   ]
+  }
+ ]
+}
