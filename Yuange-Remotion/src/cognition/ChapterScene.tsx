@@ -75,12 +75,7 @@ export function ChapterScene({
         );
       })()}
       <div style={{ position: "absolute", inset: 0, background: filmShade }} />
-      <CenterSubtitle
-        pages={pages}
-        sceneKey={scene.key}
-        sceneStart={sceneStart}
-        isOpening={sceneIndex === 0}
-      />
+      
     </>
   );
 }

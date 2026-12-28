@@ -8,6 +8,8 @@ import {
   continueRender,
   cancelRender,
 } from "remotion";
+import { CenterSubtitle } from "./CenterSubtitle";
+import { paginate } from "./pagination";
 import { ChapterScene, allFx } from "./ChapterScene";
 import { Notice } from "./Notice";
 import { RecDot } from "./RecDot";
@@ -84,6 +86,7 @@ export function CognitionVideo({
           </Sequence>
         );
       })}
+      <CenterSubtitle pages={paginate({cues: scenes.flatMap((sc) => sc.cues ?? []).slice().sort((a,b) => a.start - b.start)} as never, undefined, durationInSeconds)} sceneStart={0} sceneKey="global" isOpening={false} />
       <Notice text={notice} />
       {showRec !== false && <RecDot />}
       <BrandMark brand={brand} />
