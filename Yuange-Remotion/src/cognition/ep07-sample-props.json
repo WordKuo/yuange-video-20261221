@@ -35,7 +35,7 @@
      "hot": [
       {
        "word": "没钱",
-       "color": "#FF5A4E"
+       "color": "#4EE08A"
       }
      ]
     },
@@ -45,7 +45,7 @@
      "hot": [
       {
        "word": "听好",
-       "color": "#4EE08A"
+       "color": "#FF5A4E"
       }
      ]
     }
@@ -64,7 +64,7 @@
      "hot": [
       {
        "word": "3个台阶",
-       "color": "#4EE08A"
+       "color": "#C792FF"
       }
      ]
     },
@@ -74,7 +74,7 @@
      "hot": [
       {
        "word": "被动收入",
-       "color": "#FF5A4E"
+       "color": "#FF9F45"
       }
      ]
     },
@@ -84,7 +84,7 @@
      "hot": [
       {
        "word": "4个字",
-       "color": "#FFD23F"
+       "color": "#4ED8D8"
       }
      ]
     },
@@ -94,7 +94,7 @@
      "hot": [
       {
        "word": "挣够为止",
-       "color": "#FFD23F"
+       "color": "#FF6FA5"
       }
      ],
      "brush": {
@@ -135,7 +135,7 @@
      "hot": [
       {
        "word": "按月",
-       "color": "#FF5A4E"
+       "color": "#57C7FF"
       }
      ]
     },
@@ -145,7 +145,7 @@
      "hot": [
       {
        "word": "按天",
-       "color": "gold"
+       "color": "#4EE08A"
       }
      ]
     }
@@ -164,7 +164,7 @@
      "hot": [
       {
        "word": "时间",
-       "color": "cyan"
+       "color": "#FF5A4E"
       }
      ]
     },
@@ -174,13 +174,13 @@
      "hot": [
       {
        "word": "追不上",
-       "color": "green"
+       "color": "#C792FF"
       }
      ]
     },
     {
-     "start": 19.433,
-     "text": "2、种子钱 先攒种子钱少一次面子消费",
+     "start": 19.133,
+     "text": "2、种子钱 先攒种子钱",
      "hot": [
       {
        "word": "种子钱",
@@ -204,12 +204,22 @@
    "fx": 0,
    "cues": [
     {
+     "start": 20.0,
+     "text": "少一次面子消费",
+     "hot": [
+      {
+       "word": "面子消费",
+       "color": "#4ED8D8"
+      }
+     ]
+    },
+    {
      "start": 21.867,
      "text": "多存一笔本金",
      "hot": [
       {
        "word": "笔本金",
-       "color": "#4EE08A"
+       "color": "#FF6FA5"
       }
      ]
     },
@@ -219,7 +229,7 @@
      "hot": [
       {
        "word": "没有本金",
-       "color": "#FF5A4E"
+       "color": "#57C7FF"
       }
      ]
     }
@@ -254,7 +264,7 @@
      "hot": [
       {
        "word": "书听课",
-       "color": "red"
+       "color": "#4EE08A"
       }
      ]
     }
@@ -273,7 +283,7 @@
      "hot": [
       {
        "word": "先涨价",
-       "color": "#FFD23F"
+       "color": "#FF5A4E"
       }
      ]
     },
@@ -283,7 +293,7 @@
      "hot": [
       {
        "word": "第2条腿",
-       "color": "#FFD23F"
+       "color": "#C792FF"
       }
      ]
     },
@@ -318,7 +328,7 @@
      "hot": [
       {
        "word": "职梭哈",
-       "color": "gold"
+       "color": "#4ED8D8"
       }
      ]
     },
@@ -328,7 +338,7 @@
      "hot": [
       {
        "word": "第1笔",
-       "color": "#FFD23F"
+       "color": "#FF6FA5"
       }
      ]
     }
@@ -363,7 +373,7 @@
      "hot": [
       {
        "word": "租金",
-       "color": "#FFD23F"
+       "color": "#57C7FF"
       }
      ]
     }
@@ -382,7 +392,7 @@
      "hot": [
       {
        "word": "己回来",
-       "color": "#FF5A4E"
+       "color": "#4EE08A"
       }
      ]
     },
@@ -392,7 +402,7 @@
      "hot": [
       {
        "word": "停下来",
-       "color": "gold"
+       "color": "#FF5A4E"
       }
      ]
     },
@@ -427,7 +437,7 @@
      "hot": [
       {
        "word": "不乱投资",
-       "color": "red"
+       "color": "#FF9F45"
       }
      ]
     },
@@ -437,7 +447,7 @@
      "hot": [
       {
        "word": "现金流",
-       "color": "#57C7FF"
+       "color": "#4ED8D8"
       }
      ]
     },
@@ -447,7 +457,7 @@
      "hot": [
       {
        "word": "日子就稳",
-       "color": "#4EE08A"
+       "color": "#FF6FA5"
       }
      ]
     }
@@ -482,7 +492,7 @@
      "hot": [
       {
        "word": "是有选择",
-       "color": "cyan"
+       "color": "#57C7FF"
       }
      ]
     },
@@ -492,7 +502,7 @@
      "hot": [
       {
        "word": "家人",
-       "color": "green"
+       "color": "#4EE08A"
       }
      ]
     }
@@ -511,7 +521,7 @@
      "hot": [
       {
        "word": "的东西",
-       "color": "#FFD23F"
+       "color": "#FF5A4E"
       }
      ]
     },
@@ -521,7 +531,7 @@
      "hot": [
       {
        "word": "第几步",
-       "color": "#FFD23F"
+       "color": "#C792FF"
       }
      ]
     }
@@ -540,7 +550,7 @@
      "hot": [
       {
        "word": "评论区说说",
-       "color": "#FF5A4E"
+       "color": "#FF9F45"
       }
      ],
      "brush": {
