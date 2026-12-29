@@ -59,6 +59,7 @@ export function ChapterScene({
 }) {
   const frame = useCurrentFrame();
   const frozen = !!scene.freezeImage && frame >= durationInFrames - (scene.freezeLastSeconds ?? 1) * fps;
+  const fu = Math.max(0, durationInFrames / fps - (scene.freezeLastSeconds ?? 1)); const ftravel = (fu * 0.08) / 15; const fcycle = ftravel % 0.16; const foffset = fcycle <= 0.08 ? fcycle : 0.16 - fcycle; const freezeKb = sceneIndex % 2 === 0 ? 1 + foffset : 1.08 - foffset;
   const pages = useMemo(
     () => paginate(scene, nextStart, duration),
     [scene, nextStart, duration],
@@ -76,7 +77,7 @@ export function ChapterScene({
           <GlassSlideIn image={scene.image} fx={fx} {...kb} />
         );
       })()}
-      {frozen && scene.freezeImage ? (<Img src={staticFile(scene.freezeImage)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />) : null}
+      {frozen && scene.freezeImage ? (<Img src={staticFile(scene.freezeImage)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transform: `scale(${freezeKb})` }} />) : null}
       <div style={{ position: "absolute", inset: 0, background: filmShade }} />
       
     </>
