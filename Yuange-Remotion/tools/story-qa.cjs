@@ -1,6 +1,8 @@
 const fs = require("node:fs"),
   path = require("node:path"),
   crypto = require("node:crypto");
+const { execFileSync } = require("node:child_process");
+const { visibility } = require("./story-core.cjs").visibility;
 const { sync } = require("./story-sync.cjs");
 const { parseArgs } = require("node:util");
 const { validate, frame } = require("./validate.cjs");
@@ -151,7 +153,63 @@ function media(d, tmp, previous) {
   });
   return { audio, plan, issues };
 }
-function inspect(d, reference, cuts, tmp, previous, alignment) {
+function decodePreview(file, from) {
+  if (!file && from === undefined) return;
+  if (
+    !file ||
+    !file.endsWith(".mp4") ||
+    !from?.trim() ||
+    !Number.isFinite(Number(from)) ||
+    Number(from) < 0
+  )
+    throw Error("样片需 --preview 本地.mp4 和 --from 全片起点秒");
+  const input = fs.realpathSync(file);
+  if (!fs.statSync(input).isFile()) throw Error("样片需为本地文件");
+  const args = ["-v", "error", "-protocol_whitelist", "file"];
+  const info = JSON.parse(
+    execFileSync("ffprobe", [
+      ...args,
+      "-select_streams",
+      "v:0",
+      "-show_streams",
+      "-of",
+      "json",
+      input,
+    ]),
+  ).streams[0];
+  if (
+    !info ||
+    info.avg_frame_rate !== "30/1" ||
+    info.r_frame_rate !== "30/1" ||
+    info.width * 9 !== info.height * 16 ||
+    !(Number(info.duration) <= 30)
+  )
+    throw Error("请传入 story preview 的 16:9、30 fps、最多 30 秒的完整样片");
+  const pixels = execFileSync(
+    "ffmpeg",
+    [
+      ...args,
+      "-i",
+      input,
+      "-an",
+      "-vf",
+      "scale=480:270,crop=440:96:20:87,format=gray",
+      "-frames:v",
+      "900",
+      "-f",
+      "rawvideo",
+      "-",
+    ],
+    { maxBuffer: 40 * 1024 * 1024 },
+  );
+  if (
+    !pixels.length ||
+    pixels.length !== frame(Number(info.duration)) * 440 * 96
+  )
+    throw Error("样片解码帧数不符");
+  return { from: frame(Number(from)), pixels };
+}
+function inspect(d, reference, cuts, tmp, previous, alignment, sample) {
   const result = {
     issues: [],
     plan: [],
@@ -230,6 +288,18 @@ function inspect(d, reference, cuts, tmp, previous, alignment) {
       : sync(d, alignment, measured.audio);
   result.issues.push(...result.sync.issues);
   result.audio.wordSync = result.sync.status;
+  result.visual = visibility(d, result.sync, sample);
+  result.issues.push(...result.visual.issues);
+  if (sample && !result.visual.rows.some((r) => r.measurement === "contrast"))
+    result.issues.push(
+      issue(
+        "NO_VISUAL_SAMPLE",
+        "preview",
+        "没有可测的完整正文字幕",
+        "检查样片起点和字幕覆盖",
+        "warning",
+      ),
+    );
   return result;
 }
 function decide(r, repair, round, previousCount = Infinity, retime = false) {
@@ -275,6 +345,21 @@ function report(r, dir) {
           `起点偏移中位数 ${r.sync.median}s，末句与首句差 ${r.sync.drift ?? "—"}s`,
         ]
       : []),
+    ...(r.visual?.rows ?? [])
+      .filter((x) => x.measurement === "contrast")
+      .map(
+        (x) =>
+          "subtitles[" +
+          x.cue +
+          "] 显字参考 " +
+          x.contrastTime +
+          "s，入场延迟 " +
+          x.cueDelay +
+          "s，距 " +
+          r.visual.source +
+          " 起点 " +
+          (x.voiceDelta === null ? "未知" : x.voiceDelta + "s"),
+      ),
     ...r.plan.map(
       (p, i) =>
         "scenes[" +
@@ -310,6 +395,8 @@ function main() {
     allowPositionals: true,
     options: {
       alignment: { type: "string" },
+      preview: { type: "string" },
+      from: { type: "string" },
       retime: { type: "boolean" },
       reference: { type: "string" },
       cut: { type: "string", multiple: true },
@@ -319,17 +406,20 @@ function main() {
   });
   if (positionals.length !== 1)
     throw Error(
-      "npm run story:qa -- story.json [--reference original.json] [--cut 261.55] [--repair] [--alignment words.json] [--retime] [--resume round-1.json]",
+      "npm run story:qa -- story.json [--reference original.json] [--cut 261.55] [--repair] [--alignment words.json] [--retime] [--preview clip.mp4 --from 0] [--resume round-1.json]",
     );
   const [file] = positionals;
   fs.mkdirSync("out", { recursive: true });
   const dir = fs.mkdtempSync("out/qa-"),
     tmp = fs.mkdtempSync(path.join(publicDir, "story-"));
   try {
-    let d, reference, previous, alignment;
+    let d, reference, previous, alignment, sample;
     const cuts = (o.cut ?? []).map(Number);
     try {
       d = read(file);
+      if (o.preview && (o.repair || o.retime))
+        throw Error("样片只用于检查，请在修复后重新渲染再测");
+      sample = decodePreview(o.preview, o.from);
       if (o.reference) {
         reference = read(o.reference);
         if (reference?.outro !== undefined) {
@@ -382,7 +472,7 @@ function main() {
         requested: { repair: !!o.repair, retime: !!o.retime },
         cuts,
         alignment: o.alignment,
-        ...inspect(d, reference, cuts, tmp, previous, alignment),
+        ...inspect(d, reference, cuts, tmp, previous, alignment, sample),
       };
       if (round > 1)
         save(path.join(dir, "round-" + round + "-attempt.json"), d);

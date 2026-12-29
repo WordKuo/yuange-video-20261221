@@ -1,3 +1,4 @@
+import { bodyEffect } from "./body-effects";
 import { BrushTitle } from "./BrushTitle";
 import type { CSSProperties } from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
@@ -54,6 +55,9 @@ export function CenterSubtitle({
     y = 18 * (1 - opacity);
     scale = 0.96 + 0.04 * opacity;
   }
+  const motion = isOpening
+    ? undefined
+    : bodyEffect(page, text, marks, size, age, fps);
   let offset = 0;
   return (
     <div
@@ -82,6 +86,7 @@ export function CenterSubtitle({
         whiteSpace: "pre",
         opacity,
         transform: `translate(${x}px,${y}px) scale(${scale})`,
+        ...motion?.line,
       }}
     >
       {Array.from(text, (c, j) => {
@@ -113,12 +118,15 @@ export function CenterSubtitle({
           style.transform = `translateY(${-8 * b}px) scale(${1 + 0.07 * b})`;
           style.textShadow = `0 0 ${16 * b}px ${hotColor}, ${shadow}`;
         }
+        if (motion?.glyph)
+          Object.assign(style, motion.glyph(j, hot, hotColor ?? COLORS.subtitleHot));
         return (
           <span key={j} style={style}>
             {c}
           </span>
         );
       })}
+      {motion?.rule && <span aria-hidden style={motion.rule} />}
     </div>
   );
 }

@@ -181,6 +181,43 @@ speech.json 示例。以下时间只说明格式，不能直接用于其他配�
 |gold|数据、收益、关键词，0.34 秒入场，重点字闪动 0.5 秒，颜色仍由 hot 决定|
 |chars|递进、悬念，每字错开 0.06 秒，单字 0.26 秒，至少预留 0.26 + 0.06 × (字数 − 1) 秒再加阅读时间|
 
+#### 可选正文动效和演示时间表
+
+只在 `type: "body"` 的单条字幕中设置 `anim`。不写仍用 fade，原六种时长固定。下表 12 种支持 `animFrames`，单位为 30 fps 下的整数帧，范围 6–24。给原六种、毛笔字或章节加此字段会报错。示例 [story.effects.example.json](story.effects.example.json) 每段 1.8 秒，用顶部章节标识效果名，静音演示不用于验收口播。
+
+|演示起点（秒）|anim|默认帧 / 示例帧|适用语义与建议时长|
+|---:|---|---:|---|
+|0|focus|13 / 14|从虚到实，轻推近。平叙开题，1.2 秒以上|
+|1.8|land|15 / 15|从上方落下后轻回弹。落定一个判断，1.3 秒以上|
+|3.6|wipe|14 / 16|从左到右依次擦出。展开清单，1.4 秒以上，句末数字急读时避开|
+|5.4|words|16 / 19|按词组分批上浮。递进列举，1.6 秒以上，快语速慎用|
+|7.2|open|12 / 15|从中间向两侧揭开。短问句、悬念，1.3 秒以上|
+|9|gather|14 / 16|拉开的字距逐渐收拢。多项汇总，1.3 秒以上|
+|10.8|flip|13 / 15|整行轻翻回正。观点反转，1.3 秒以上|
+|12.6|alternate|12 / 14|相邻字上下交错归位。对比短句，1.2 秒以上，避免长串数字|
+|14.4|lead|14 / 17|先显热词再补全句。先给结论，1.5 秒以上，不提前泄露悬念|
+|16.2|underline|20 / 21|热词下方同色短线展开再收回。金额、门槛，1.7 秒以上|
+|18|glint|22 / 21|热字依次泛光、轻抬。单个重点，1.9 秒左右，避免整行高亮|
+|19.8|rule|20 / 21|整句下方金线展开后消隐。段末金句，1.7 秒以上|
+
+```json
+{"type":"body","start":1.2,"end":3.2,"text":"先留足10万元","anim":"underline","animFrames":18,"hot":[{"word":"10万元","color":"#ffda63"}]}
+```
+
+- 实际帧数 N = round(end × 30) − round(start × 30)。新动效入场最多 floor(0.4 × N) 帧，截短时 QA 提示 ANIM_LIMIT。N 小于 18 时仅淡入 min(3, floor(N / 4)) 帧，零帧直接显示。时间短时先核实语音边界，勿拉长或平移字幕来容纳动效。
+- words 使用运行环境的中文 Intl.Segmenter 按词分组，合并连续热字和常用阿拉伯数字算式、单位。分词与浏览器词典有关，交付时固定浏览器版本。分组仅控制入场顺序，不代表逐词发音时间。单组 words 或未命中热词的 lead、underline、glint 改为最多 4 帧淡入。以上简化会提示 ANIM_FALLBACK。字体、排版、hot 放大与颜色沿用原规则。
+- 建议连续解释用 fade，换角度时选一次 flip，关键金额用 underline，段末选 rule。每组只强调一个重点，隔几句再用强动作，避免连用擦入和逐词。快速对白可选 focus 配 6 帧，先看样片。所有选择由 JSON 明写，项目不会轮换、随机挑选或改写原字幕。
+- 当前演示样片中 wipe、words、lead 分别在约 0.33、0.37、0.27 秒达到下文的显字参考阈值。这里刻意放慢以展示过程。对白紧密时可以把 animFrames 设为 6–8，重新测量。如有疑义优先使用不遮字的强调。
+
+```sh
+npm run story -- check story.effects.example.json
+npm run story -- preview story.effects.example.json out/effects.mp4 0 21.6
+npm run story:qa -- story.effects.example.json --preview out/effects.mp4 --from 0
+npm run cognition:test
+```
+
+#### 热词高亮
+
 hot 是可选数组。省略时按旧全局规则匹配 global 和下列词，传 [] 完全关闭，传非空数组完全替换。匹配去标点后的连续字符串，大小写敏感，所有出现都放大到 1.42 倍，有重叠时后项覆盖重叠处颜色。显式词未命中会报错。字符串等同于只写 word 的对象。对象 word 必填，color 可省，默认 gold。gold 收益 #ffda63、red 警告 #ff7a66、cyan 时间机会 #7fd8d4、green 行动 #9ad98f，也可直接给 #RGB 或 #RRGGBB。
 
 > 翻身 现金 十件事 投资 底气 干净 一小时 认知差 眼界 资产 负债 睡眠 复盘 复利 注意力 坚持 努力 维护 清晨 财商 心态 形象 环境 身体
@@ -293,6 +330,20 @@ npm run story:qa:test
 - 同一 cue 用首项起点和末项终点，拼接转写后逐句核字。SPEECH_EXTRA、SPEECH_MISSING、SPEECH_TEXT 标出漏词、多词或错字。sync.rows 保存每句的实际语音区间和字幕区间。偏移 = 字幕时间 − 语音时间，正值表示字幕晚。起止任一偏移绝对值超过 0.20 秒报 CUE_DRIFT。起点偏移中位数及末句与首句偏移差超过同样阈值，分别报 GLOBAL_OFFSET 和 CUMULATIVE_DRIFT。首末差仅为漂移指标，不证明变速。
 - sync.narrationEnd 取最后一个语音单元的结束时间。postNarrationSeconds 是片长减该值。若语音到 306 秒、全片 311 秒，剩余 5 秒是无旁白区间，不要求转写水声。未提供有效对齐时显示 unverified，不能根据最后一句字幕推定旁白结束。verified 仅对应提交的转写与时间戳粒度。
 
+### 分开检查口播偏差和入场延迟
+
+```sh
+npm run story -- preview episode.json out/end.mp4 299 6
+npm run story:qa -- episode.json --alignment speech.json --preview out/end.mp4 --from 299
+```
+
+1. 先核对 `audioSrc` 的最终混音、独立转写和 SHA-256。每次更换片头音效、剪辑或混音后重新核对。缺时间戳报 SYNC_UNVERIFIED，指纹不符报 AUDIO_MISMATCH。旧 SRT、估算字速、ASR 峰值和总时长都不能验证准确发音边界。无 audioSrc 的静音演示不评口播。
+2. 看 `sync.rows` 中口播与字幕的起止差。再看 `visual.rows` 的入场预算 entryBudgetFrames。没有样片也会按动效公式估算，旧动画入场超过半句时提示 SLOW_ENTRANCE，gold 只计主体入场。预算仅描述动画，不能用来推算语音时长。
+3. 传入同一版配置刚渲染的本地 MP4 和对应全片起点秒。要求恒定 30 fps、16:9、最多 30 秒。每个片段单独执行，不与 --repair 或 --retime 同用。工具无法判断传入的视频是否对应这份配置。只检查完整落在样片内的正文，截断或未采样标为 not-sampled，毛笔字为 unsupported。
+4. `measurement: "contrast"` 表示在实际画面中测到显字参考点 contrastTime。视频缩放至 480×270，取中央 440×96 灰度区。以倒数第二帧亮度至少 165 且比首帧增加至少 65 的像素为参照，保留 100 个至区域 38% 的样本。连续两帧至少 65% 的参考像素达到亮度增量的 60% 时取第一帧。少于 5 帧、样本不足或没有连续命中记为 unknown，提示 VISUAL_UNKNOWN。整段无可测结果提示 NO_VISUAL_SAMPLE。
+5. cueDelay 为显字参考点减按帧取整的字幕起点，voiceDelta 为显字参考点减该句语音参考起点，单位秒，缺依据为 null。前者超过 0.20 秒或后者绝对值超过 0.20 秒提示 VISUAL_LAG。source 为 asr 时差值也只能用于排查。背景运动、切镜、高亮、逐词和低对比度会干扰检测，画面指标无法证明每个字已可读。警告不更改字幕或同步状态。
+6. 交付时保存配置、混音指纹、独立时间轴和对应样片的报告。口播必须核字并通过真实时间轴检查。若时间正确但显字偏迟，只复核该句入场，可在确认后缩短新动画。画面结果未知、偏差过大或断词时逐帧复听，复检修改点及相邻两句。仅凭 QA 无阻断项不能宣布全片同步。
+
 ### 有界纠错与接续
 
 ```sh
@@ -327,4 +378,4 @@ npm run story:qa -- "$run/newer.json" --reference src/cognition/ep08-motion-prop
 
 ## 交给另一个 AI
 
-> 阅读 Yuange-Remotion/STORY.md 和 story.example.json。根据我提供的真实时间戳、授权素材清单及旁白生成一份 version 1 JSON，只输出 JSON。缺时长、文件名或时间戳先向我索取，不编造。按绝对秒给 scenes 写 start、type、src，迁移时保留原有 fx，尤其是首幕 fx 1。静态图保持默认轻推拉，需静止才写 off。微动 micro、实拍 video 原速，禁止循环变速。subtitles 逐句写 type、start、end、text，平叙 body，金句用 brush 替换当句，热词只标正文，保留给定 hex。章节另放 chapters 用 chapter，允许跨幕。按意群拆短句，同轨不重叠。财富认知局新集有“好了，这里是财富认知局”时，顶层写 `"outro":"water"`，让“好了”从正文字幕开头起，确保最后一条 end 覆盖完整尾音。只填正文分镜，不重复添加流水或独立尾巴。旧集已展开的收尾镜头原样保留。遵守字段白名单。若能运行项目，执行 npm run story -- check 文件名，修正所有报错再交付。
+> 阅读 Yuange-Remotion/STORY.md 和 story.example.json。根据我提供的真实时间戳、授权素材清单及旁白生成一份 version 1 JSON，只输出 JSON。缺时长、文件名或时间戳先向我索取，不编造。按绝对秒给 scenes 写 start、type、src，迁移时保留原有 fx，尤其是首幕 fx 1。静态图保持默认轻推拉，需静止才写 off。微动 micro、实拍 video 原速，禁止循环变速。subtitles 逐句写 type、start、end、text，平叙 body，金句用 brush 替换当句，热词只标正文，保留给定 hex。章节另放 chapters 用 chapter，允许跨幕。按意群拆短句，同轨不重叠。财富认知局新集有“好了，这里是财富认知局”时，顶层写 `"outro":"water"`，让“好了”从正文字幕开头起，确保最后一条 end 覆盖完整尾音。只填正文分镜，不重复添加流水或独立尾巴。旧集已展开的收尾镜头原样保留。已有 anim 原样保留。只在指定时选新动效，快句先保可读性。交付时按最终混音与独立时间戳核字，抽样测显字延迟，缺可靠对齐必须标未验证，不能拿 SRT 或字数估时充当口播时间。遵守字段白名单。若能运行项目，执行 npm run story -- check 文件名，修正所有报错再交付。

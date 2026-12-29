@@ -106,6 +106,9 @@ export function JsonStory({ story: d }: { story: Story }) {
     start: at(sub.start) / fps,
     end: sub.end,
     anim: sub.type === "body" ? (sub.anim ?? "fade") : "fade",
+    ...(sub.type === "body" && sub.animFrames !== undefined
+      ? { animFrames: sub.animFrames }
+      : {}),
     ...(sub.type === "brush" ? { brush: sub.brush ?? {} } : { hot: sub.hot }),
   };
   return (

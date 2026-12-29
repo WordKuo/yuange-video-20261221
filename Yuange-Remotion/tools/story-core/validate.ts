@@ -1,3 +1,4 @@
+import { isAnim, isEffect } from "../../src/cognition/subtitle-motion";
 import { waterAnchor, waterShot } from "./water-outro";
 import type { Story, StoryInput } from "../../src/cognition/story-types";
 type JsonObject = Record<string, unknown>;
@@ -88,7 +89,7 @@ function checkInput(d: unknown): asserts d is StoryInput {
             ? "start end type text"
             : x && typeof x === "object" && "type" in x && x.type === "brush"
               ? "start end type text brush"
-              : "start end type text anim hot",
+              : "start end type text anim animFrames hot",
       );
       range(x.start, p + ".start", 0, duration);
       const f = frame(x.start);
@@ -176,12 +177,12 @@ function checkInput(d: unknown): asserts d is StoryInput {
         }
         return;
       }
-      if ("anim" in x)
-        check(
-          includes(["smash", "left", "right", "fade", "gold", "chars"], x.anim),
-          p + ".anim",
-          "未知动画",
-        );
+      if ("anim" in x) check(isAnim(x.anim), p + ".anim", "未知动画");
+      if ("animFrames" in x) {
+        check(isEffect(x.anim), p + ".animFrames", "仅适用于可调帧数的新动画");
+        range(x.animFrames, p + ".animFrames", 6, 24);
+        check(Number.isInteger(x.animFrames), p + ".animFrames", "需整数帧");
+      }
       if ("hot" in x) {
         check(list(x.hot), p + ".hot", "需数组");
         x.hot.forEach((h, j) => {

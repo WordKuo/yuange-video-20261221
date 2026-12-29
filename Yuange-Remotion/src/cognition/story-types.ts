@@ -1,4 +1,5 @@
-import type { BrushStyle, HotMark, FxKind, SubtitleAnim } from "./types";
+import type { BrushStyle, HotMark, FxKind } from "./types";
+import type { classic, Effect } from "./subtitle-motion";
 
 export type Timed = { start: number; end: number; text: string };
 type Motion = "auto" | "in" | "out" | "off" | "pan";
@@ -22,7 +23,10 @@ export type Story = {
   chapters?: (Timed & { type: "chapter" })[];
   subtitles: (Timed &
     (
-      | { type: "body"; anim?: SubtitleAnim; hot?: HotMark[] }
+      | ({ type: "body"; hot?: HotMark[] } & (
+          | { anim?: (typeof classic)[number]; animFrames?: never }
+          | { anim: Effect; animFrames?: number }
+        ))
       | { type: "brush"; brush?: BrushStyle }
     ))[];
 };

@@ -11,6 +11,8 @@ for (const file of [
   "tsconfig.json",
   "tsconfig.story.json",
   "src/cognition/types.ts",
+  "src/cognition/subtitle-motion.ts",
+  "src/cognition/subtitleFit.ts",
   "src/cognition/story-types.ts",
   ...fs
     .readdirSync(path.join(__dirname, "story-core"))
@@ -52,5 +54,6 @@ module.exports = {
   version,
   validate: require(path.join(core, "validate.js")),
   water: require(path.join(core, "water-outro.js")),
+  visibility: require(path.join(core, "visibility.js")),
   planning: require(path.join(core, "planning.js")),
 };

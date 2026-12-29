@@ -26,12 +26,13 @@ export interface SubtitlePage {
   end: number;
   text: string; // 已去标点，4~10 字，一行
   anim: SubtitleAnim;
+  animFrames?: number;
   brush?: BrushStyle;
   hot?: HotMark[];
 }
 
-export type SubtitleAnim =
-  "smash" | "left" | "right" | "fade" | "gold" | "chars";
+import type { SubtitleAnim } from "./subtitle-motion";
+export type { SubtitleAnim } from "./subtitle-motion";
 
 export interface Scene {
   image: string;

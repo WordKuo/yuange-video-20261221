@@ -62,3 +62,124 @@ assert.throws(
   /时间越界/,
 );
 console.log("QA checks passed");
+
+// Render logic and Story QA must agree on the entry budget without changing hot styles.
+{
+  const { bodyEffect } = require("../out/tests/body-effects");
+  const {
+    classic,
+    effectFrames,
+    budget,
+    wordGroups,
+  } = require("../out/tests/subtitle-motion");
+  const { subtitleFit } = require("../out/tests/subtitleFit");
+  const { visibility } = require("./story-core.cjs").visibility;
+  const { validate } = require("./validate.cjs");
+  const demo = validate(require("../story.effects.example.json"));
+  const pages = demo.subtitles;
+  assert.deepEqual(
+    pages.map((p) => p.anim),
+    Object.keys(effectFrames),
+  );
+  assert.deepEqual(visibility(demo, {}).issues, []);
+  const first = pages[0];
+  const variant = (overrides) => ({
+    ...demo,
+    subtitles: [{ ...first, ...overrides }],
+  });
+  for (const patch of [
+    { anim: "unknown" },
+    { anim: "toString" },
+    { anim: "fade" },
+    { type: "brush" },
+    ...[0, 5, 6.1, 25, "12", null].map((animFrames) => ({ animFrames })),
+  ])
+    assert.throws(() => validate(variant(patch)), /subtitles/);
+  const styles = new Set();
+  function draw(page, f) {
+    const { text, marks, size } = subtitleFit(page, "global");
+    const effect = bodyEffect(page, text, marks, size, f / 30, 30);
+    if (!effect) return;
+    const glyphs = Array.from(text, (_, i) =>
+      effect.glyph?.(i, marks.has(i), "#ffda63"),
+    );
+    for (const css of glyphs) {
+      assert.equal(css?.color, undefined);
+      assert.equal(css?.fontSize, undefined);
+    }
+    return JSON.stringify([effect.line, effect.rule, glyphs]);
+  }
+  for (const anim of classic)
+    assert.equal(draw({ ...first, anim }, 2), undefined);
+  for (const page of pages) {
+    assert.equal(budget(page.anim, 18, 24), 7);
+    assert.equal(budget(page.anim, 17, 24), 3);
+    const state = draw(page, 5);
+    assert.equal(draw(page, 5), state);
+    styles.add(state);
+    const done = draw(page, page.animFrames);
+    assert.equal(draw(page, 53), done);
+    assert.equal(draw({ ...page, start: 0, end: 1 / 30 }, 0), done);
+    assert.equal(draw({ ...page, start: 0, end: 0.5 }, 3), done);
+    assert.equal(
+      visibility(variant({ anim: page.anim, end: 0.5 }), {}).issues[0].code,
+      "ANIM_FALLBACK",
+    );
+  }
+  assert.equal(styles.size, pages.length);
+  for (const anim of ["lead", "underline", "glint", "words"]) {
+    const patch = { anim, hot: [], text: "10万" };
+    assert.equal(
+      visibility(variant(patch), {}).issues[0].code,
+      "ANIM_FALLBACK",
+    );
+    assert.equal(
+      draw({ ...first, ...patch }, 4),
+      draw({ ...first, ...patch }, 40),
+    );
+  }
+  assert.deepEqual(wordGroups("8000×12=96000元", new Set()), Array(14).fill(0));
+  assert.deepEqual(
+    wordGroups("财富认知局", new Set([0, 1, 2, 3, 4])),
+    Array(5).fill(0),
+  );
+  assert.equal(
+    visibility(variant({ end: 0.8, animFrames: 24 }), {}).issues[0].code,
+    "ANIM_LIMIT",
+  );
+  // A simulated 30 fps contrast onset is independent of both speech and cue time.
+  const stride = 440 * 96,
+    pixels = Buffer.alloc(stride * 30);
+  for (let f = 8; f < 30; f++) pixels.fill(200, f * stride, f * stride + 800);
+  const d = variant({
+    anim: "chars",
+    animFrames: undefined,
+    end: 1,
+    text: "一二三四五六七八九十",
+  });
+  const unknown = visibility(d, {}, { from: 0, pixels });
+  assert.equal(unknown.rows[0].voiceDelta, null);
+  assert.deepEqual(
+    unknown.issues.map((i) => i.code),
+    ["SLOW_ENTRANCE", "VISUAL_LAG"],
+  );
+  const measured = visibility(
+    d,
+    { source: "asr", rows: [{ cue: 0, speech: [0.4, 1] }] },
+    { from: 0, pixels },
+  );
+  assert.equal(measured.source, "asr");
+  assert.equal(measured.rows[0].cueDelay, 0.267);
+  assert.equal(measured.rows[0].voiceDelta, -0.133);
+  assert.equal(
+    visibility(d, {}, { from: 1, pixels }).rows[0].measurement,
+    "not-sampled",
+  );
+  assert.equal(
+    visibility(d, {}, { from: 0, pixels: pixels.fill(0) }).rows[0].measurement,
+    "unknown",
+  );
+  console.log(
+    "12 effects, classic passthrough, short/fast cues and contrast timing passed",
+  );
+}

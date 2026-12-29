@@ -79,6 +79,20 @@ try {
   };
   const r = run(base);
   assert.equal(r.status, "ready");
+  // Known 8-frame visual lag on a synthetic 30 fps clip. It has no speech.
+  const clip = temp + "/contrast.mp4";
+  execFileSync("ffmpeg", [
+    "-v", "error", "-f", "lavfi", "-i",
+    "color=black:s=480x270:r=30:d=1",
+    "-vf", "drawbox=x=200:y=110:w=80:h=24:color=white:t=fill:enable='gte(n,8)'",
+    "-c:v", "libx264", "-preset", "ultrafast", clip,
+  ]);
+  const visual = run(base, ["--preview", clip, "--from", "2"]);
+  has(visual, "VISUAL_LAG");
+  assert.equal(visual.visual.rows[0].measurement, "not-sampled");
+  assert.equal(visual.visual.rows[1].cueDelay, 0.267);
+  assert.equal(visual.visual.rows[1].voiceDelta, null);
+  has(run(base, ["--preview", clip], 1), "INPUT");
   const missing = run(
     { ...base, scenes: [{ ...base.scenes[0], src: dir + "/none.jpg" }] },
     [],
