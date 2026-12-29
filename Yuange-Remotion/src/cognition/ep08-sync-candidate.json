@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "durationInSeconds": 311,
+  "durationInSeconds": 304.4,
   "audioSrc": "cognition/ep08-audio-water-tail.mp3",
   "brand": "财富认知局",
   "notice": "本内容为个人观点，仅供参考 | 独立思考，理性判断",
@@ -73,9 +73,10 @@
       "src": "cognition/ep08-motion/13.mp4"
     },
     {
-      "start": 306,
+      "start": 298.8,
       "type": "micro",
-      "src": "cognition/ep06/14-motion-5s.mp4"
+      "src": "cognition/ep08-motion/closing-water.mp4",
+      "volume": 0.25
     }
   ],
   "chapters": [],

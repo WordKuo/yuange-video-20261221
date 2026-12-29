@@ -102,23 +102,45 @@ assert.equal(
   Math.ceil(lastCue.quietWindowStart * fps),
 );
 expected.subtitles.at(-1).end = lastCue.endFrameExclusive / fps;
+// The "好" onset coincides with the first non-transparent title frame.
+const signoff = expected.subtitles.at(-4);
+assert.equal(signoff.text, "好了 这里是财富认知局");
+assert.equal((frame(signoff.start) + 1) / fps, rows.at(-4).onset);
+assert.equal(expected.subtitles.at(-1).text, "我们下期见");
+expected.durationInSeconds = expected.subtitles.at(-1).end;
+expected.scenes[expected.scenes.length - 1] = {
+  start: rows.at(-4).onset,
+  type: "micro",
+  src: "cognition/ep08-motion/closing-water.mp4",
+  volume: 0.25,
+};
 assert.deepEqual(
   candidate,
   expected,
-  "only the reviewed boundaries may change",
+  "only reviewed timings and the sign-off may change",
 );
 assert.deepEqual(
   [2, 10, 11].map((i) => candidate.subtitles[i].text),
   ["10万块", "也就96000", "连10万元的"],
 );
 assert.equal(candidate.scenes[0].fx, 1);
-assert.equal(candidate.scenes.at(-1).start, 306);
-assert.equal(candidate.durationInSeconds, 311);
+const water = candidate.scenes.at(-1);
+const waterFrames = frame(candidate.durationInSeconds) - frame(water.start);
+assert.equal(waterFrames, 168);
+const { measure, probe } = require("./story.cjs");
+const liveFrames = measure(water, candidate.scenes.length - 1).frames;
+assert.equal(frame(probe(water.src).audioDuration), liveFrames);
+assert.equal(waterFrames - liveFrames, 18);
+assert.ok(
+  frame(candidate.durationInSeconds) < frame(305),
+  "old standalone water must not play",
+);
 // Check the recorded excerpt measurements against this exact candidate.
 const sampleDiffs = [];
 for (const clip of evidence.samples) {
   const [from, to] = clip.range;
   assert.equal(clip.frames, frame(to) - frame(from));
+  if (clip.sample === "closing") assert.equal(to, candidate.durationInSeconds);
   for (const [i, localFrame, visible, peak, delta] of clip.checks) {
     const first = frame(candidate.subtitles[i].start);
     assert.equal(first - frame(from), localFrame);
@@ -132,9 +154,10 @@ for (const clip of evidence.samples) {
     sampleDiffs.push(Math.abs(delta));
   }
 }
-assert.equal(sampleDiffs.length, 15);
+assert.equal(sampleDiffs.length, 16);
 assert.equal(Math.max(...sampleDiffs), 87);
-assert.equal(sampleDiffs.sort((a, b) => a - b)[7], 20);
+sampleDiffs.sort((a, b) => a - b);
+assert.equal((sampleDiffs[7] + sampleDiffs[8]) / 2, 27);
 for (const k of ["a", "b"])
   assert.equal(
     round(rows.at(-1)[k][1] - evidence.ctcStepSeconds),
@@ -202,5 +225,5 @@ console.log(
   rows.length,
   "cues,",
   rows.filter((r) => r.review.length).length,
-  "flagged, only timing changed",
+  "flagged, water covers the last four cues",
 );
