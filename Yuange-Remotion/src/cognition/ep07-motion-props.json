@@ -3,7 +3,7 @@
  "audioSrc": "cognition/ep07-audio-water-tail.mp3",
  "scenes": [
   {
-   "image": "cognition/ep07-motion-ramp/01.mp4",
+   "image": "cognition/ep07-motion-original/01.mp4",
    "start": 0,
    "lead": "",
    "key": "",
@@ -52,8 +52,8 @@
    ]
   },
   {
-   "image": "cognition/ep07-motion-ramp/02.mp4",
-   "start": 5,
+   "image": "cognition/ep07-motion-original/02.mp4",
+   "start": 5.0,
    "lead": "",
    "key": "",
    "fx": 0,
@@ -107,8 +107,8 @@
    ]
   },
   {
-   "image": "cognition/ep07-motion-ramp/03.mp4",
-   "start": 10,
+   "image": "cognition/ep07-motion-original/03.mp4",
+   "start": 10.433,
    "lead": "",
    "key": "",
    "fx": 0,
@@ -156,8 +156,8 @@
    ]
   },
   {
-   "image": "cognition/ep07-motion-ramp/04.mp4",
-   "start": 15,
+   "image": "cognition/ep07-motion-original/04.mp4",
+   "start": 15.6,
    "lead": "",
    "key": "",
    "fx": 0,
@@ -195,8 +195,8 @@
    ]
   },
   {
-   "image": "cognition/ep07-motion-ramp/05.mp4",
-   "start": 20,
+   "image": "cognition/ep07-motion-original/05.mp4",
+   "start": 21.067,
    "lead": "",
    "key": "",
    "fx": 0,
@@ -224,8 +224,8 @@
    ]
   },
   {
-   "image": "cognition/ep07-motion-ramp/06.mp4",
-   "start": 25,
+   "image": "cognition/ep07-motion-original/06.mp4",
+   "start": 25.433,
    "lead": "",
    "key": "",
    "fx": 0,
@@ -263,8 +263,8 @@
    ]
   },
   {
-   "image": "cognition/ep07-motion-ramp/07.mp4",
-   "start": 30,
+   "image": "cognition/ep07-motion-original/07.mp4",
+   "start": 30.367,
    "lead": "",
    "key": "",
    "fx": 0,
@@ -302,8 +302,8 @@
    ]
   },
   {
-   "image": "cognition/ep07-motion-ramp/08.mp4",
-   "start": 35,
+   "image": "cognition/ep07-motion-original/08.mp4",
+   "start": 35.867,
    "lead": "",
    "key": "",
    "fx": 0,
@@ -331,8 +331,8 @@
    ]
   },
   {
-   "image": "cognition/ep07-motion-ramp/09.mp4",
-   "start": 40,
+   "image": "cognition/ep07-motion-original/09.mp4",
+   "start": 40.833,
    "lead": "",
    "key": "",
    "fx": 0,
@@ -370,8 +370,8 @@
    ]
   },
   {
-   "image": "cognition/ep07-motion-ramp/10.mp4",
-   "start": 45,
+   "image": "cognition/ep07-motion-original/10.mp4",
+   "start": 46.267,
    "lead": "",
    "key": "",
    "fx": 0,
@@ -399,8 +399,8 @@
    ]
   },
   {
-   "image": "cognition/ep07-motion-ramp/11.mp4",
-   "start": 50,
+   "image": "cognition/ep07-motion-original/11.mp4",
+   "start": 50.067,
    "lead": "",
    "key": "",
    "fx": 0,
@@ -448,8 +448,8 @@
    ]
   },
   {
-   "image": "cognition/ep07-motion-ramp/12.mp4",
-   "start": 55,
+   "image": "cognition/ep07-motion-original/12.mp4",
+   "start": 55.8,
    "lead": "",
    "key": "",
    "fx": 0,
@@ -478,7 +478,7 @@
   },
   {
    "image": "cognition/ep06/14-motion-5s.mp4",
-   "start": 60,
+   "start": 60.3,
    "lead": "",
    "key": "",
    "fx": 0,
