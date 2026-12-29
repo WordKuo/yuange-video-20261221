@@ -96,6 +96,7 @@ function media(d, tmp, previous) {
       type: s.type,
       frames: length,
       plannedSeconds: length / 30,
+      playbackRate: s.type === "image" ? null : (s.playbackRate ?? 1),
       playSeconds: null,
       freezeSeconds: null,
       status: "unknown",
@@ -103,7 +104,7 @@ function media(d, tmp, previous) {
     plan.push(p);
     const loc = "scenes[" + i + "]";
     try {
-      p.key = assetKey(s.src, length, s.type, s.volume ?? 0);
+      p.key = assetKey(s.src, length, s.type, s.volume ?? 0, s.playbackRate ?? 1);
       let result = cached.get(p.key);
       p.reused = !!result;
       if (!result) {
@@ -289,7 +290,7 @@ function report(r, dir) {
           ? "unknown"
           : p.type === "image"
             ? "静态图"
-            : "原速 " +
+            : (p.playbackRate === 1 ? "原速 " : p.playbackRate.toFixed(3) + " 倍速 ") +
               p.playSeconds.toFixed(2) +
               "s 定格 " +
               p.freezeSeconds.toFixed(2) +

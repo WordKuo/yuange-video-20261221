@@ -107,6 +107,9 @@ try {
   };
   const shot = prepare(d, temp).scenes[0];
   assert.equal(shot.hold, 30);
+  const slow = { ...d, scenes: [{ ...d.scenes[0], playbackRate: 0.5 }] };
+  assert.equal(prepare(slow, temp).scenes[0].hold, undefined);
+  assert.equal(prepare(resolved, temp).scenes.at(-1).hold, undefined);
   const hash = (file, args) =>
     run("ffmpeg", [
       "-v",

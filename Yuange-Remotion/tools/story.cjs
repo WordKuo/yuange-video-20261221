@@ -78,7 +78,7 @@ function measure(s, i) {
     Number.isFinite(duration) && duration > last
       ? duration
       : last + (pts.length > 1 ? pts.at(-1) - pts.at(-2) : 1 / 30);
-  const hold = Math.ceil(until * 30 - 1e-5);
+  const hold = Math.ceil((until * 30) / (s.playbackRate ?? 1) - 1e-5);
   return { full, frames: hold, lastIndex: pts.length - 1 };
 }
 function prepare(d, tmp, range) {

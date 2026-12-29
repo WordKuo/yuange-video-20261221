@@ -39,8 +39,14 @@ try {
   assert.equal(preset.textCompared, true);
   assert.equal(preset.plan.length, 2);
   assert.equal(preset.plan[1].start, 2);
-  assert.equal(preset.plan[1].playSeconds, 5);
-  assert.equal(preset.plan[1].freezeSeconds, 0.6);
+  assert.equal(preset.plan[1].playSeconds, 5.6);
+  assert.equal(preset.plan[1].freezeSeconds, 0);
+  const explicit = validate(water);
+  delete explicit.scenes[1].playbackRate;
+  const original = run(explicit, ["--resume", preset.report]);
+  assert.equal(original.plan[1].reused, false);
+  assert.equal(original.plan[1].playSeconds, 5);
+  assert.equal(original.plan[1].freezeSeconds, 0.6);
   const image = "cognition/ep07-freeze/01.jpg";
   const colors = [
     "#42D6CE",

@@ -107,7 +107,7 @@ function compile(plan, speech) {
       "outro 前需保留正文，正文镜头不能进入收尾区间",
     );
     // Pin the shot before pagination so “好” always starts its own subtitle.
-    shots.push({ ...waterShot(units[unit].start), unit });
+    shots.push({ ...waterShot(units[unit].start, duration), unit });
   }
   const anchors = new Set(
     shots.map((s) => s.unit).filter((i) => i !== undefined),

@@ -269,6 +269,7 @@ try {
   assert.equal(water.scenes.length, 3);
   assert.equal(water.scenes.at(-1).start, 6);
   assert.equal(water.scenes.at(-1).volume, 0.25);
+  assert.equal(water.scenes.at(-1).playbackRate, 1);
   assert.match(water.scenes.at(-1).src, /closing-water.mp4$/);
   assert.deepEqual(water.scenes, get("reference").scenes);
   assert.equal(get("timeline").at(-1).frames, 57);
