@@ -6,6 +6,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { frame, validate } = require("./validate.cjs");
 const { sync } = require("./story-sync.cjs");
+if (process.argv[2] === "--refturn")
+  console.log("先复查历史混音。下列历史统计不代表新版音频对齐。");
 const liveFile = require.resolve("../src/cognition/ep08-story.json");
 const candidate = require("../src/cognition/ep08-sync-candidate.json");
 const evidence = require("../../work/ep08/sync-evidence.json");
@@ -239,3 +241,33 @@ console.log(
   rows.filter((r) => r.review.length).length,
   "flagged, water covers the last four cues",
 );
+
+// Keep the historical audit above tied to its own mix. Never re-label its
+// recognition results with the new SHA. Export only the reviewed timings.
+if (process.argv[2] === "--refturn") {
+  const input = path.join(__dirname, "../public", liveStory.audioSrc);
+  const sha256 = digest(input);
+  assert.equal(
+    sha256,
+    "8071dc4efdde893d1fc60800708abbbb917b7c9d7c0e5b6aba2c47b4e30fe237",
+    "EP08 mix changed. Review the actual audio before reusing this candidate.",
+  );
+  const story = validate({ ...candidate, audioSrc: liveStory.audioSrc });
+  const bytes = JSON.stringify(story, null, 2) + "\n";
+  assert.equal(
+    createHash("sha256").update(bytes).digest("hex"),
+    "ecd6dff9469dd4f9743b4ca7d5ca446262c64de2769b04caa0c9753c143b6d81",
+    "EP08 candidate no longer matches the reviewed configuration",
+  );
+  const audio = { sha256, seconds: probe(liveStory.audioSrc).audioDuration };
+  assert.equal(sync(story, null, audio).status, "unverified");
+  assert.equal(
+    sync(story, { audioSha256: evidence.audioSha256 }, audio).issues[0].code,
+    "AUDIO_MISMATCH",
+  );
+  fs.mkdirSync("out", { recursive: true });
+  const dir = fs.mkdtempSync(path.join("out", "ep08-refturn-"));
+  const file = path.join(dir, "refturn-candidate.json");
+  fs.writeFileSync(file, bytes, { flag: "wx" });
+  console.log("新版混音候选，仍需独立时间戳验收", file);
+}
