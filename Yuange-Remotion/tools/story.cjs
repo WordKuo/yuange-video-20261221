@@ -20,6 +20,7 @@ function probe(src) {
     full,
     v: streams.find((s) => s.codec_type === "video"),
     audio: streams.some((s) => s.codec_type === "audio"),
+    audioDuration: Number(streams.find((s) => s.codec_type === "audio")?.duration),
   };
 }
 function prepare(d, tmp) {
@@ -160,4 +161,4 @@ if (require.main === module)
     console.error(e.message);
     process.exitCode = 1;
   }
-module.exports = { prepare };
+module.exports = { prepare, probe };

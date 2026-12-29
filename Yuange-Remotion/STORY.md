@@ -126,6 +126,100 @@ hot 是可选数组。省略时按旧全局规则匹配 global 和下列词，�
 - 字不亮时检查 hot 是否为空、词是否跨句或被标点分开。小标题不跟镜头消失是因为独立计时，修改自身 end。首帧淡入可能透明，检查入场完成后的画面。素材缺失先检查相对路径及大小写。分辨率不足或竖图请换合格横图。长视频预检需解码统计，需预留时间与临时磁盘。
 - 回归运行 `npm run check`、`npm run cognition:test`、`npm run ep07:test`、`npm run story:test`。加 `npm run story:test -- --render` 会用合成图案和测试音生成 out/story-test.mp4，第一秒运动，第二秒背景保留尾帧继续推近、出现青字，源测试音停止，全片测试音继续。
 
+## 渲染前 QA（按需运行）
+
+在 Yuange-Remotion 目录内执行。QA 只读原稿、配置和素材，输出本地报告。原 check 和 render 独立保留，不会自动运行 QA。不会上传视频、调用模型、变速或修改模板。
+
+```sh
+npm run story:qa -- story.example.json
+npm run story:qa -- src/cognition/ep08-story.json --reference src/cognition/ep08-motion-props.json
+npm run story:qa -- episode.json --reference original.json --alignment speech.json
+npm run story:qa:test
+```
+
+### 先看结果，再决定是否渲染
+
+每次新建 out/qa-随机串/。控制台和 round-N.txt 供人阅读，round-N.json 供程序读取。issues 数组的 code、location、severity、message、action 分别是问题编号、位置、等级、证据和下一步。数组下标从 0 开始，scenes[13] 是第 14 段。状态 ready（退出 0）表示所提供材料的必检项通过，仍要复核 warning。blocked（退出 1）需补资料或人工处理。exhausted（退出 2）表示三轮用尽。retry 只在中间轮出现。错误阻断，告警和 info 不阻断。
+
+|检查步骤|如何验收|失败时只处理这一项|
+|---|---|---|
+|结构与文件|原 validate 和 prepare 校验，chapters 可为 []，合法 hex 包括 EP08 八色全部保留|INVALID 先修配置。MEDIA_UNKNOWN、AUDIO_UNKNOWN 或 FONT 按路径补真实文件，不能拿测试片代替|
+|分镜和正文|提供 --reference 后核顺序、路径、起点、净文本。未提供时 textCompared 为 false，无原稿一致性结论|检查 MISSING_SCENE、PATH、START、ORDER、EXTRA_SCENE、TEXT_DRIFT、NUMBER_DRIFT。FORMAT 仅提示格式差异|
+|镜头时长|plan 每段列计划帧数、plannedSeconds、playSeconds、freezeSeconds。空值代表未知。静态图原速和定格均为 0|LONG_HOLD 超过 3 秒，先复核剪辑意图。短镜头自动裁切，勿循环|
+|字幕可读性|SHORT 少于 12 帧，SPLIT_NUMBER 提示相邻数字或数字接万千百亿，SPLIT_WORD 提示跑外/卖、燃/气、实实在/在|这些仅为启发式告警。按录音人工复核，不猜语义或均分时长|
+|音轨与语音|audio.seconds 检查音轨覆盖。配置 audioSrc 时还必须通过下方真实时间轴校验。无 audioSrc 时按无全局旁白处理，absent 不代表同步通过|AUDIO_SHORT 提示检查静音尾部。SYNC_UNVERIFIED 时补对齐文件。SPEECH_TEXT 或数字错配先核实实际说法|
+
+视频复用渲染入口的 ffprobe 和末帧解码。计划帧数为 round(下一入点 × 30) − round(本幕入点 × 30)，末幕用片长。prepare 返回的 hold 是原速播放帧数，缺省表示播满本幕。定格秒数为 (计划帧数 − 原速帧数) / 30。画面和音轨总时长不能证明逐字同步。
+
+### 原始快照和有意剪辑
+
+--reference 接受旧版 scenes[].image、start、cues[].text，也接受如下独立快照。start 使用原始绝对秒数精确比较。text 是可选完整原稿，优先于 cues。若仅提供路径和时间则不核文案。durationInSeconds 可省，提供时它标记原片结束，之后新增的片尾只做媒体预检。需保护片尾自身的路径与入点时将它也列入快照并使用全片时长。
+
+```json
+{
+  "durationInSeconds": 8,
+  "scenes": [
+    {"start": 0, "type": "image", "src": "episodes/ep08/01.jpg"},
+    {"start": 3, "type": "micro", "src": "episodes/ep08/02.mp4"}
+  ],
+  "text": "月薪8000元，一年96000元，仍不到10万。"
+}
+```
+
+按顺序拼接正文与毛笔字，忽略标点和空白，保留小数点、负号、百分号等。不换算中文数字。8000 × 12 = 96000 和 10 万门槛是两个不同概念。数字词检出不等于自动理解数值。只有剪辑已确认删掉某一镜头时才追加 `--cut 3`，可重复传入原始入点，每项写入报告。此标记不跳过文案检查。缩短一段应明确后续入点并更新审核过的快照，不能用删掉整段代替。
+
+### 真实旁白时间轴
+
+先从最终混音的 TTS 时间戳或实际语音强制对齐结果导出 speech.json。必须映射到最终混音的秒数，包含前置静音、剪辑和拼接偏移。只使用核实过的转写，不能把待检字幕照抄成识别结果。先跑一次 QA，确认 audio.src 是这份实际音轨，从报告取 audio.sha256 绑定文件。指纹只能证明文件对应关系，工具无法鉴别来源真伪。下面是格式示意，不能当 EP08 实测数据。
+
+```json
+{
+  "source": "tts",
+  "audioSha256": "替换为最终音频的64位SHA256",
+  "units": [
+    {"cue": 0, "start": 0.2, "end": 0.6, "text": "月薪"},
+    {"cue": 0, "start": 0.6, "end": 1.3, "text": "8000元"},
+    {"cue": 1, "start": 1.5, "end": 2.7, "text": "一年96000元"}
+  ]
+}
+```
+
+- source 取 tts 或 forced。units 可按字、词、短语提供。每项必填 cue、start、end、text，时间递增、不可重叠，cue 为字幕数组下标，按非降序排列。实际有语音但无字幕填 null。跨两条字幕的短语必须回到原始对齐结果取得真实边界，不能按字数拆时间。
+- 同一 cue 用首项起点和末项终点，拼接转写后逐句核字。SPEECH_EXTRA、SPEECH_MISSING、SPEECH_TEXT 标出漏词、多词或错字。sync.rows 保存每句的实际语音区间和字幕区间。偏移 = 字幕时间 − 语音时间，正值表示字幕晚。起止任一偏移绝对值超过 0.20 秒报 CUE_DRIFT。起点偏移中位数及末句与首句偏移差超过同样阈值，分别报 GLOBAL_OFFSET 和 CUMULATIVE_DRIFT。首末差仅为漂移指标，不证明变速。
+- sync.narrationEnd 取最后一个语音单元的结束时间。postNarrationSeconds 是片长减该值。若语音到 306 秒、全片 311 秒，剩余 5 秒是无旁白区间，不要求转写水声。未提供有效对齐时显示 unverified，不能根据最后一句字幕推定旁白结束。verified 仅对应提交的转写与时间戳粒度。
+
+### 有界纠错与接续
+
+```sh
+npm run story:qa -- episode.json --reference original.json --alignment speech.json --repair
+npm run story:qa -- episode.json --reference original.json --alignment speech.json --retime
+npm run story:qa -- episode.json --reference original.json --alignment speech.json --resume out/qa-XXXXXX/round-1.json
+```
+
+- 默认只报告。--repair 仅从可信快照恢复明确缺失的 type、src、start。旧快照无 type 时需人工补齐。--retime 要求原稿比对通过、实际音轨指纹相符、每句转写一一匹配且存在超阈值时间误差，按对应语音起止重设字幕时间。两项可并用。均不改正文、高亮、动画、章节、音轨、已有镜头和片尾。新增镜头可能影响后续按幕序交替的默认运镜方向，需预览。
+- 每轮保存报告，后续轮另存 round-N-attempt.json，仅复检 ready 才另写 candidate.json。最多三轮，缺素材、存在未授权差异、语义不明或阻断项未减少就停。失败的 attempt 不能当成验收通过。核对候选后显式执行 `npm run story -- render out/qa-XXXXXX/candidate.json out/episode.mp4`。
+- --resume 指向本人上轮未经修改的 JSON 报告，仍要传入本次原稿、时间轴及删镜参数。结构和可访问性每次复核，按文件路径、inode、大小、变更时间、计划帧数和工具版本复用成功预检。只改字幕不会重解码未变视频。原稿、断句和同步按各自输入变化复算，未知素材重试。显式修复首次检查忽略外部缓存，后续轮复用本次结果。更换 ffmpeg 或怀疑缓存时省略 --resume。
+
+### EP08 实例复核
+
+以下命令在有完整 Git 历史时可复核两个版本，生成全新临时目录，不覆盖当前配置。预期两次都是 blocked。仓库中缺少匹配该混音的真实语音时间轴。
+
+```sh
+mkdir -p out
+run=$(mktemp -d out/review-XXXXXX)
+git show 6919c1c:Yuange-Remotion/src/cognition/ep08-story.json > "$run/older.json"
+git show a9697bf:Yuange-Remotion/src/cognition/ep08-story.json > "$run/newer.json"
+npm run story:qa -- "$run/older.json" --reference src/cognition/ep08-motion-props.json
+npm run story:qa -- "$run/newer.json" --reference src/cognition/ep08-motion-props.json
+```
+
+|快照|原 17 段中未见的入点（秒）|实测原速和尾帧|
+|---|---|---|
+|6919c1c，14 段正文加片尾|261.55、280.62、299.57|第 14 段 243.27 至 306，计划 62.73 秒，原速 5 秒，定格 57.73 秒|
+|a9697bf，13 段正文加片尾|243.27、261.55、280.62、299.57|第 13 段 231.67 至 306，计划 74.33 秒，原速 5 秒，定格 69.33 秒|
+
+两版的水流片尾均为 306 至 311 秒。与原稿相比，开头和门槛处的 10 万分别被写成九万六或 96000。两个位置都应人工对照旁白。分镜是否有意省略需制作人确认，以上记录不授权改动任何一集。
+
 ## 交给另一个 AI
 
 > 阅读 Yuange-Remotion/STORY.md 和 story.example.json。根据我提供的真实时间戳、授权素材清单及旁白生成一份 version 1 JSON，只输出 JSON。缺时长、文件名或时间戳先向我索取，不编造。按绝对秒给 scenes 写 start、type、src，静态图保持默认轻推拉，需静止才写 off。微动 micro、实拍 video 原速，禁止循环变速。subtitles 逐句写 type、start、end、text，平叙 body，金句用 brush 替换当句，热词只标正文，保留给定 hex。章节另放 chapters 用 chapter，允许跨幕。按意群拆短句，同轨不重叠。遵守字段白名单。若能运行项目，执行 npm run story -- check 文件名，修正所有报错再交付。

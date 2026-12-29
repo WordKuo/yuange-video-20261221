@@ -5,6 +5,8 @@
   "scripts": {
     "story": "node tools/story.cjs",
     "story:test": "node tools/story-test.cjs",
+    "story:qa": "node tools/story-qa.cjs",
+    "story:qa:test": "node tools/story-qa-test.cjs",
     "studio": "remotion studio",
     "check": "tsc --noEmit",
     "dark": "remotion render DemoDark out/demo.mp4",
