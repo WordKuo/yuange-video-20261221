@@ -60,7 +60,7 @@ function checkInput(d: unknown): asserts d is StoryInput {
   fields(
     d,
     "root",
-    "version durationInSeconds scenes subtitles chapters audioSrc brand notice showRec outro",
+    "version durationInSeconds scenes subtitles chapters audioSrc brand notice showRec outro speechEnd",
   );
   check(d.version === 1, "version", "仅支持 1");
   range(d.durationInSeconds, "durationInSeconds", 1 / 30, 86400);
@@ -222,10 +222,25 @@ export function validate(d: unknown): Story {
       "outro",
       "收尾区间内已有镜头，请只保留正文镜头",
     );
+    const subtitleEnd = d.subtitles[d.subtitles.length - 1].end;
+    // speechEnd is the measured end of the last spoken line; the outro
+    // stops there instead of trailing water to the subtitle end. The
+    // slowdown rate still uses the planned subtitle span so the water
+    // motion speed does not change when speech ends early.
+    const end = d.speechEnd ?? subtitleEnd;
+    check(
+      end > d.subtitles[d.subtitles.length - 1].start && end <= subtitleEnd,
+      "speechEnd",
+      "speechEnd must fall inside the last subtitle",
+    );
     return validate({
       ...story,
-      durationInSeconds: d.subtitles[d.subtitles.length - 1].end,
-      scenes: [...d.scenes, waterShot(startFrame / 30, d.subtitles.at(-1)!.end)],
+      durationInSeconds: end,
+      subtitles: [
+        ...d.subtitles.slice(0, -1),
+        { ...d.subtitles[d.subtitles.length - 1], end },
+      ],
+      scenes: [...d.scenes, waterShot(startFrame / 30, subtitleEnd)],
     });
   }
   return d;

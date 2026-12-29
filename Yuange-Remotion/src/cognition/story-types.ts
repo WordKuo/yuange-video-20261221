@@ -10,7 +10,7 @@ export type ShotSpec = { src: string } & (
 );
 export type Shot = ShotSpec & { start: number };
 // The CLI resolves input presets before the composition receives the Story.
-export type StoryInput = Story & { outro?: "water" };
+export type StoryInput = Story & { outro?: "water"; speechEnd?: number };
 export type Story = {
   version: 1;
   durationInSeconds: number;

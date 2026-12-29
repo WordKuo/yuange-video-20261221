@@ -151,3 +151,8 @@ function exampleWithSmallImage() {
   return d;
 }
 console.log("story tests passed");
+
+const speechCut = validate({ ...signed, scenes: signed.scenes.slice(0, -1), outro: 'water', speechEnd: 304 });
+assert.equal(speechCut.durationInSeconds, 304);
+assert.equal(speechCut.subtitles.at(-1).end, 304);
+assert.equal(speechCut.scenes.at(-1).playbackRate, 5 / (304.4 - 298.8));
