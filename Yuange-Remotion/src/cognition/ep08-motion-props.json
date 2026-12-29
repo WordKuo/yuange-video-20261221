@@ -1,0 +1,1046 @@
+{
+  "durationInSeconds": 306,
+  "audioSrc": "cognition/ep08-audio-mix.mp3",
+  "title": "普通人一年赚不到10万",
+  "episode": "EP08",
+  "scenes": [
+    {
+      "start": 0.0,
+      "image": "cognition/ep08-motion/01.mp4",
+      "freezeImage": "cognition/ep08-freeze/01.jpg",
+      "freezeLastSeconds": 1,
+      "fx": 1,
+      "cues": [
+        {
+          "at": 0.0,
+          "text": "其实绝大多数普通人一年到头根本赚不到10万块",
+          "highlights": []
+        },
+        {
+          "at": 3.66,
+          "text": "这话真不是瞎说",
+          "highlights": []
+        },
+        {
+          "at": 4.97,
+          "text": "静下心来算笔账就明白了",
+          "highlights": []
+        },
+        {
+          "at": 6.76,
+          "text": "月薪8000元",
+          "highlights": []
+        },
+        {
+          "at": 7.7,
+          "text": "放在当下已经算得上中等偏上的收入",
+          "highlights": []
+        },
+        {
+          "at": 10.31,
+          "text": "可就算月月拿满",
+          "highlights": []
+        },
+        {
+          "at": 11.46,
+          "text": "一年满打满算也就96000",
+          "highlights": []
+        },
+        {
+          "at": 13.79,
+          "text": "连10万元的门槛都够不着",
+          "highlights": []
+        }
+      ]
+    },
+    {
+      "start": 15.65,
+      "image": "cognition/ep08-motion/02.mp4",
+      "freezeImage": "cognition/ep08-freeze/02.jpg",
+      "freezeLastSeconds": 1,
+      "fx": 0,
+      "cues": [
+        {
+          "at": 0.0,
+          "text": "反观现实",
+          "highlights": []
+        },
+        {
+          "at": 0.77,
+          "text": "大部分人的薪资水平在3000-5000元之间",
+          "highlights": []
+        },
+        {
+          "at": 3.97,
+          "text": "这才是最普遍的现状",
+          "highlights": []
+        }
+      ]
+    },
+    {
+      "start": 21.19,
+      "image": "cognition/ep08-motion/03.mp4",
+      "freezeImage": "cognition/ep08-freeze/03.jpg",
+      "freezeLastSeconds": 1,
+      "fx": 0,
+      "cues": [
+        {
+          "at": 0.0,
+          "text": "之前我收到过一位网友的私信",
+          "highlights": []
+        },
+        {
+          "at": 2.05,
+          "text": "他今年整整30岁",
+          "highlights": []
+        },
+        {
+          "at": 3.47,
+          "text": "手里存款只有2万元",
+          "highlights": []
+        },
+        {
+          "at": 5.11,
+          "text": "满心自卑地问我是不是活得特别失败",
+          "highlights": []
+        },
+        {
+          "at": 7.71,
+          "text": "我当时很认真地回复他",
+          "highlights": []
+        },
+        {
+          "at": 9.33,
+          "text": "能在30岁存下2万元存款",
+          "highlights": []
+        },
+        {
+          "at": 11.82,
+          "text": "其实已经胜过半数同龄人了",
+          "highlights": []
+        },
+        {
+          "at": 13.74,
+          "text": "这不是刻意安慰",
+          "highlights": []
+        },
+        {
+          "at": 14.89,
+          "text": "而是最真实的生活现状",
+          "highlights": []
+        }
+      ]
+    },
+    {
+      "start": 37.86,
+      "image": "cognition/ep08-motion/04.mp4",
+      "freezeImage": "cognition/ep08-freeze/04.jpg",
+      "freezeLastSeconds": 1,
+      "fx": 0,
+      "cues": [
+        {
+          "at": 0.0,
+          "text": "我们早就被网络环境蒙蔽了双眼",
+          "highlights": []
+        },
+        {
+          "at": 2.4,
+          "text": "刷短视频刷多了",
+          "highlights": []
+        },
+        {
+          "at": 3.72,
+          "text": "总觉得身边的人都家境优渥",
+          "highlights": []
+        },
+        {
+          "at": 5.84,
+          "text": "年收入百万轻轻松松",
+          "highlights": []
+        },
+        {
+          "at": 7.76,
+          "text": "网红们四处游玩打卡",
+          "highlights": []
+        },
+        {
+          "at": 9.36,
+          "text": "出入高档场所",
+          "highlights": []
+        },
+        {
+          "at": 10.52,
+          "text": "日子过得光鲜亮丽",
+          "highlights": []
+        },
+        {
+          "at": 11.79,
+          "text": "仿佛放眼全国",
+          "highlights": []
+        },
+        {
+          "at": 12.94,
+          "text": "只有自己还在为日常开销",
+          "highlights": []
+        },
+        {
+          "at": 14.86,
+          "text": "房租生活费苦苦奔波",
+          "highlights": []
+        },
+        {
+          "at": 16.7,
+          "text": "可光鲜亮丽的表象背后",
+          "highlights": []
+        }
+      ]
+    },
+    {
+      "start": 56.21,
+      "image": "cognition/ep08-motion/05.mp4",
+      "freezeImage": "cognition/ep08-freeze/05.jpg",
+      "freezeLastSeconds": 1,
+      "fx": 0,
+      "cues": [
+        {
+          "at": 0.0,
+          "text": "藏着太多不为人知的窘迫",
+          "highlights": []
+        },
+        {
+          "at": 2.19,
+          "text": "而且热衷于晒精致生活的人",
+          "highlights": []
+        },
+        {
+          "at": 4.25,
+          "text": "很多连下个月的信用卡账单",
+          "highlights": []
+        },
+        {
+          "at": 6.17,
+          "text": "都无力偿还",
+          "highlights": []
+        },
+        {
+          "at": 7.08,
+          "text": "我有个在MCN行业工作的朋友",
+          "highlights": []
+        },
+        {
+          "at": 9.26,
+          "text": "他坦言旗下不少网红",
+          "highlights": []
+        },
+        {
+          "at": 10.99,
+          "text": "虽说月收入不菲",
+          "highlights": []
+        },
+        {
+          "at": 12.13,
+          "text": "却始终存不下一分钱",
+          "highlights": []
+        },
+        {
+          "at": 13.7,
+          "text": "盲目买奢侈品",
+          "highlights": []
+        },
+        {
+          "at": 14.77,
+          "text": "频繁做医美",
+          "highlights": []
+        },
+        {
+          "at": 15.81,
+          "text": "出门常住高端酒店",
+          "highlights": []
+        },
+        {
+          "at": 17.33,
+          "text": "外表看着风光无限",
+          "highlights": []
+        },
+        {
+          "at": 18.82,
+          "text": "真遇到急事",
+          "highlights": []
+        },
+        {
+          "at": 19.7,
+          "text": "连2万元应急钱都拿不出来",
+          "highlights": []
+        },
+        {
+          "at": 21.7,
+          "text": "妥妥被消费主义牢牢困住",
+          "highlights": []
+        }
+      ]
+    },
+    {
+      "start": 80.0,
+      "image": "cognition/ep08-motion/06.mp4",
+      "freezeImage": "cognition/ep08-freeze/06.jpg",
+      "freezeLastSeconds": 1,
+      "fx": 0,
+      "cues": [
+        {
+          "at": 0.0,
+          "text": "反观我们普通老百姓",
+          "highlights": []
+        },
+        {
+          "at": 1.48,
+          "text": "每天一睁眼全是躲不开的固定开支",
+          "highlights": []
+        },
+        {
+          "at": 4.06,
+          "text": "日常吃饭 通勤出行",
+          "highlights": []
+        },
+        {
+          "at": 5.87,
+          "text": "人情往来 谈恋爱等开销",
+          "highlights": []
+        },
+        {
+          "at": 7.9,
+          "text": "逢年过节还要孝顺长辈",
+          "highlights": []
+        },
+        {
+          "at": 9.73,
+          "text": "处处都要花钱",
+          "highlights": []
+        },
+        {
+          "at": 10.86,
+          "text": "工资刚发到手里",
+          "highlights": []
+        },
+        {
+          "at": 11.97,
+          "text": "还没来得及好好规划",
+          "highlights": []
+        },
+        {
+          "at": 13.33,
+          "text": "房贷 车贷 水电燃气等各类费用",
+          "highlights": []
+        },
+        {
+          "at": 16.26,
+          "text": "就接连扣除",
+          "highlights": []
+        },
+        {
+          "at": 17.13,
+          "text": "到头来手里剩不下多少余钱",
+          "highlights": []
+        }
+      ]
+    },
+    {
+      "start": 99.27,
+      "image": "cognition/ep08-motion/07.mp4",
+      "freezeImage": "cognition/ep08-freeze/07.jpg",
+      "freezeLastSeconds": 1,
+      "fx": 0,
+      "cues": [
+        {
+          "at": 0.0,
+          "text": "说一句实在又扎心的话",
+          "highlights": []
+        },
+        {
+          "at": 1.74,
+          "text": "普通人一年能稳稳存下5万元",
+          "highlights": []
+        },
+        {
+          "at": 4.24,
+          "text": "就已经十分出色",
+          "highlights": []
+        },
+        {
+          "at": 5.39,
+          "text": "别觉得5万元微不足道",
+          "highlights": []
+        },
+        {
+          "at": 7.13,
+          "text": "折算下来",
+          "highlights": []
+        },
+        {
+          "at": 7.84,
+          "text": "每个月至少要存4千出头",
+          "highlights": []
+        },
+        {
+          "at": 9.75,
+          "text": "月薪5000的人想做到这点",
+          "highlights": []
+        },
+        {
+          "at": 11.74,
+          "text": "几乎要舍弃所有日常开销",
+          "highlights": []
+        },
+        {
+          "at": 13.66,
+          "text": "就算月薪8000",
+          "highlights": []
+        },
+        {
+          "at": 14.8,
+          "text": "想要每月稳定存下这笔钱",
+          "highlights": []
+        },
+        {
+          "at": 16.61,
+          "text": "也必须精打细算 克制消费",
+          "highlights": []
+        },
+        {
+          "at": 18.77,
+          "text": "说到底存钱从来不是靠赚得多",
+          "highlights": []
+        },
+        {
+          "at": 21.18,
+          "text": "而是靠懂得节制花销",
+          "highlights": []
+        },
+        {
+          "at": 22.79,
+          "text": "我认识一对年轻夫妻",
+          "highlights": []
+        }
+      ]
+    },
+    {
+      "start": 123.59,
+      "image": "cognition/ep08-motion/08.mp4",
+      "freezeImage": "cognition/ep08-freeze/08.jpg",
+      "freezeLastSeconds": 1,
+      "fx": 0,
+      "cues": [
+        {
+          "at": 0.0,
+          "text": "两人每月总收入15000元",
+          "highlights": []
+        },
+        {
+          "at": 2.23,
+          "text": "在二线城市已然不算低",
+          "highlights": []
+        },
+        {
+          "at": 4.11,
+          "text": "可打拼三年",
+          "highlights": []
+        },
+        {
+          "at": 5.07,
+          "text": "手里存款还不到3万元",
+          "highlights": []
+        },
+        {
+          "at": 6.91,
+          "text": "平日里大手大脚花钱",
+          "highlights": []
+        },
+        {
+          "at": 8.66,
+          "text": "钱不知不觉就花光了",
+          "highlights": []
+        },
+        {
+          "at": 10.29,
+          "text": "压根说不清具体花在了哪里",
+          "highlights": []
+        },
+        {
+          "at": 12.15,
+          "text": "后来我劝他们坚持记账",
+          "highlights": []
+        },
+        {
+          "at": 13.88,
+          "text": "短短三个月就摸清了花销漏洞",
+          "highlights": []
+        },
+        {
+          "at": 16.12,
+          "text": "每天两杯饮品",
+          "highlights": []
+        },
+        {
+          "at": 17.21,
+          "text": "每月轻轻松松花掉1000多元",
+          "highlights": []
+        },
+        {
+          "at": 19.31,
+          "text": "频繁点外卖 外出聚餐",
+          "highlights": []
+        },
+        {
+          "at": 21.32,
+          "text": "每月又是一两千元",
+          "highlights": []
+        },
+        {
+          "at": 22.67,
+          "text": "换季添置新衣 日常逛超市",
+          "highlights": []
+        },
+        {
+          "at": 25.13,
+          "text": "随手消费",
+          "highlights": []
+        },
+        {
+          "at": 25.93,
+          "text": "零零散散全是不起眼的小钱",
+          "highlights": []
+        },
+        {
+          "at": 28.06,
+          "text": "日积月累却是一笔不小的数目",
+          "highlights": []
+        }
+      ]
+    },
+    {
+      "start": 153.97,
+      "image": "cognition/ep08-motion/09.mp4",
+      "freezeImage": "cognition/ep08-freeze/09.jpg",
+      "freezeLastSeconds": 1,
+      "fx": 0,
+      "cues": [
+        {
+          "at": 0.0,
+          "text": "还有一个靠跑外卖谋生的小伙子",
+          "highlights": []
+        },
+        {
+          "at": 2.39,
+          "text": "每月收入最高也就7000元",
+          "highlights": []
+        },
+        {
+          "at": 4.14,
+          "text": "他一直保持着一个习惯",
+          "highlights": []
+        },
+        {
+          "at": 5.7,
+          "text": "每天固定存下50元",
+          "highlights": []
+        },
+        {
+          "at": 7.33,
+          "text": "从来不曾间断",
+          "highlights": []
+        },
+        {
+          "at": 8.42,
+          "text": "单单这笔固定储蓄",
+          "highlights": []
+        },
+        {
+          "at": 9.71,
+          "text": "一年就能攒下不少",
+          "highlights": []
+        },
+        {
+          "at": 11.24,
+          "text": "再加上年终结余",
+          "highlights": []
+        },
+        {
+          "at": 12.47,
+          "text": "一年稳稳存下3万多元",
+          "highlights": []
+        },
+        {
+          "at": 14.35,
+          "text": "他说得很实在",
+          "highlights": []
+        },
+        {
+          "at": 15.37,
+          "text": "自己能力有限",
+          "highlights": []
+        },
+        {
+          "at": 16.35,
+          "text": "只能踏踏实实多拼一点",
+          "highlights": []
+        },
+        {
+          "at": 17.96,
+          "text": "唯有存进兜里的钱",
+          "highlights": []
+        },
+        {
+          "at": 19.37,
+          "text": "才是真正属于自己的底气",
+          "highlights": []
+        }
+      ]
+    },
+    {
+      "start": 175.24,
+      "image": "cognition/ep08-motion/10.mp4",
+      "freezeImage": "cognition/ep08-freeze/10.jpg",
+      "freezeLastSeconds": 1,
+      "fx": 0,
+      "cues": [
+        {
+          "at": 0.0,
+          "text": "我们并非倡导一味省钱",
+          "highlights": []
+        },
+        {
+          "at": 1.67,
+          "text": "委屈自己",
+          "highlights": []
+        },
+        {
+          "at": 2.42,
+          "text": "而是要学会把钱花在实处",
+          "highlights": []
+        },
+        {
+          "at": 4.59,
+          "text": "网红餐厅的一时新鲜感",
+          "highlights": []
+        },
+        {
+          "at": 6.27,
+          "text": "跟风入手的潮牌服饰和轻奢包包",
+          "highlights": []
+        },
+        {
+          "at": 8.83,
+          "text": "新鲜感退去之后便失去价值",
+          "highlights": []
+        },
+        {
+          "at": 11.02,
+          "text": "根本算不上真正的生活品质",
+          "highlights": []
+        },
+        {
+          "at": 13.14,
+          "text": "真正的体面从不是外在的穿搭排场",
+          "highlights": []
+        },
+        {
+          "at": 15.73,
+          "text": "而是银行卡里有积蓄",
+          "highlights": []
+        },
+        {
+          "at": 17.21,
+          "text": "遇事内心不慌乱",
+          "highlights": []
+        },
+        {
+          "at": 18.34,
+          "text": "如今网上很流行一个词",
+          "highlights": []
+        }
+      ]
+    },
+    {
+      "start": 195.12,
+      "image": "cognition/ep08-motion/11.mp4",
+      "freezeImage": "cognition/ep08-freeze/11.jpg",
+      "freezeLastSeconds": 1,
+      "fx": 0,
+      "cues": [
+        {
+          "at": 0.0,
+          "text": "叫精穷人",
+          "highlights": []
+        },
+        {
+          "at": 0.86,
+          "text": "特指那些每月工资到手",
+          "highlights": []
+        },
+        {
+          "at": 2.6,
+          "text": "还清各类欠款后依旧身无分文的人",
+          "highlights": []
+        },
+        {
+          "at": 5.38,
+          "text": "这类人最没有安全感",
+          "highlights": []
+        },
+        {
+          "at": 6.93,
+          "text": "害怕生病就医",
+          "highlights": []
+        },
+        {
+          "at": 7.98,
+          "text": "害怕突然失业",
+          "highlights": []
+        },
+        {
+          "at": 9.03,
+          "text": "更惧怕生活里任何一场意外变故",
+          "highlights": []
+        },
+        {
+          "at": 11.55,
+          "text": "人的一生从来不可能一帆风顺",
+          "highlights": []
+        },
+        {
+          "at": 13.74,
+          "text": "父母日渐年迈",
+          "highlights": []
+        },
+        {
+          "at": 14.84,
+          "text": "家人随时可能需要用钱",
+          "highlights": []
+        },
+        {
+          "at": 16.53,
+          "text": "自己也难免遇上难处",
+          "highlights": []
+        },
+        {
+          "at": 18.1,
+          "text": "手里有存款",
+          "highlights": []
+        },
+        {
+          "at": 19.05,
+          "text": "才有抵御风险的底气",
+          "highlights": []
+        }
+      ]
+    },
+    {
+      "start": 215.55,
+      "image": "cognition/ep08-motion/12.mp4",
+      "freezeImage": "cognition/ep08-freeze/12.jpg",
+      "freezeLastSeconds": 1,
+      "fx": 0,
+      "cues": [
+        {
+          "at": 0.0,
+          "text": "到那时才会明白",
+          "highlights": []
+        },
+        {
+          "at": 1.27,
+          "text": "所有虚无的精致排场",
+          "highlights": []
+        },
+        {
+          "at": 2.79,
+          "text": "都比不上实实在在的存款靠谱",
+          "highlights": []
+        },
+        {
+          "at": 5.07,
+          "text": "永远不要提前透支未来的生活",
+          "highlights": []
+        },
+        {
+          "at": 7.35,
+          "text": "真心劝诫每一个努力生活的普通人",
+          "highlights": []
+        },
+        {
+          "at": 9.89,
+          "text": "认真踏实赚钱",
+          "highlights": []
+        },
+        {
+          "at": 10.97,
+          "text": "理性克制消费",
+          "highlights": []
+        },
+        {
+          "at": 12.07,
+          "text": "这不是刻意降低生活水准",
+          "highlights": []
+        },
+        {
+          "at": 13.96,
+          "text": "而是牢牢掌控自己的生活节奏",
+          "highlights": []
+        }
+      ]
+    },
+    {
+      "start": 231.67,
+      "image": "cognition/ep08-motion/13.mp4",
+      "freezeImage": "cognition/ep08-freeze/13.jpg",
+      "freezeLastSeconds": 1,
+      "fx": 0,
+      "cues": [
+        {
+          "at": 0.0,
+          "text": "偶尔犒劳自己吃一顿心仪的美食",
+          "highlights": []
+        },
+        {
+          "at": 2.47,
+          "text": "买下惦记许久的好物都无可厚非",
+          "highlights": []
+        },
+        {
+          "at": 4.9,
+          "text": "但千万别养成盲目消费",
+          "highlights": []
+        },
+        {
+          "at": 6.64,
+          "text": "跟风攀比的坏习惯",
+          "highlights": []
+        },
+        {
+          "at": 8.14,
+          "text": "光鲜生活的背后",
+          "highlights": []
+        },
+        {
+          "at": 9.36,
+          "text": "往往是普通人承担不起的压力",
+          "highlights": []
+        }
+      ]
+    },
+    {
+      "start": 243.27,
+      "image": "cognition/ep08-motion/14.mp4",
+      "freezeImage": "cognition/ep08-freeze/14.jpg",
+      "freezeLastSeconds": 1,
+      "fx": 0,
+      "cues": [
+        {
+          "at": 0.0,
+          "text": "我年轻的时候也曾误入消费误区",
+          "highlights": []
+        },
+        {
+          "at": 2.32,
+          "text": "刚步入职场赚到工资",
+          "highlights": []
+        },
+        {
+          "at": 4.16,
+          "text": "就肆意挥霍",
+          "highlights": []
+        },
+        {
+          "at": 5.14,
+          "text": "追求名牌服饰",
+          "highlights": []
+        },
+        {
+          "at": 6.27,
+          "text": "出门旅游 享受生活",
+          "highlights": []
+        },
+        {
+          "at": 7.94,
+          "text": "误以为这就是最好的生活状态",
+          "highlights": []
+        },
+        {
+          "at": 10.22,
+          "text": "直到家里突发急事 急需用钱",
+          "highlights": []
+        },
+        {
+          "at": 12.46,
+          "text": "我翻遍所有账户都凑不起钱款",
+          "highlights": []
+        },
+        {
+          "at": 14.8,
+          "text": "那一刻的窘迫与无助至今记忆犹新",
+          "highlights": []
+        },
+        {
+          "at": 17.54,
+          "text": "从那之后",
+          "highlights": []
+        }
+      ]
+    },
+    {
+      "start": 261.55,
+      "image": "cognition/ep08-motion/15.mp4",
+      "freezeImage": "cognition/ep08-freeze/15.jpg",
+      "freezeLastSeconds": 1,
+      "fx": 0,
+      "cues": [
+        {
+          "at": 0.0,
+          "text": "我彻底醒悟",
+          "highlights": []
+        },
+        {
+          "at": 0.93,
+          "text": "不是变得吝啬小气",
+          "highlights": []
+        },
+        {
+          "at": 2.29,
+          "text": "而是活得清醒通透",
+          "highlights": []
+        },
+        {
+          "at": 3.69,
+          "text": "比起朋友圈的虚假夸赞",
+          "highlights": []
+        },
+        {
+          "at": 5.34,
+          "text": "旁人眼中的羡慕眼光",
+          "highlights": []
+        },
+        {
+          "at": 6.95,
+          "text": "内心安稳",
+          "highlights": []
+        },
+        {
+          "at": 7.66,
+          "text": "遇事从容的底气",
+          "highlights": []
+        },
+        {
+          "at": 8.85,
+          "text": "才是人生最珍贵的东西",
+          "highlights": []
+        },
+        {
+          "at": 10.62,
+          "text": "不必为当下的收入陷入内耗 焦虑",
+          "highlights": []
+        },
+        {
+          "at": 13.27,
+          "text": "眼前的境遇从不是人生的定局",
+          "highlights": []
+        },
+        {
+          "at": 15.66,
+          "text": "稳步前行就一直在变好",
+          "highlights": []
+        },
+        {
+          "at": 17.63,
+          "text": "也别盲目和他人攀比",
+          "highlights": []
+        }
+      ]
+    },
+    {
+      "start": 280.62,
+      "image": "cognition/ep08-motion/16.mp4",
+      "freezeImage": "cognition/ep08-freeze/16.jpg",
+      "freezeLastSeconds": 1,
+      "fx": 0,
+      "cues": [
+        {
+          "at": 0.0,
+          "text": "众人展示出来的永远都是光鲜的一面",
+          "highlights": []
+        },
+        {
+          "at": 2.67,
+          "text": "背后的心酸难处从不轻易示人",
+          "highlights": []
+        },
+        {
+          "at": 5.06,
+          "text": "在好好存钱之余",
+          "highlights": []
+        },
+        {
+          "at": 6.42,
+          "text": "也别忘了提升自身能力",
+          "highlights": []
+        },
+        {
+          "at": 8.11,
+          "text": "每天坚持学习一点点",
+          "highlights": []
+        },
+        {
+          "at": 9.51,
+          "text": "日积月累就能实现自我蜕变",
+          "highlights": []
+        },
+        {
+          "at": 11.75,
+          "text": "今年余下的时间还很充足",
+          "highlights": []
+        },
+        {
+          "at": 13.83,
+          "text": "从现在开始改掉乱花钱的习惯",
+          "highlights": []
+        },
+        {
+          "at": 16.18,
+          "text": "合理存钱",
+          "highlights": []
+        },
+        {
+          "at": 16.95,
+          "text": "沉淀自己 一切都来得及",
+          "highlights": []
+        }
+      ]
+    },
+    {
+      "start": 299.57,
+      "image": "cognition/ep08-motion/17.mp4",
+      "freezeImage": "cognition/ep08-freeze/17.jpg",
+      "freezeLastSeconds": 1,
+      "fx": 0,
+      "cues": [
+        {
+          "at": 0.0,
+          "text": "好了 这里是财富认知局",
+          "highlights": []
+        },
+        {
+          "at": 1.89,
+          "text": "如果这条视频对你有帮助",
+          "highlights": []
+        },
+        {
+          "at": 3.76,
+          "text": "请点赞关注",
+          "highlights": []
+        },
+        {
+          "at": 4.71,
+          "text": "我们下期见",
+          "highlights": []
+        }
+      ]
+    }
+  ]
+}
