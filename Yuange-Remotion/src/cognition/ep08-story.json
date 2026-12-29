@@ -72,11 +72,6 @@
       "src": "cognition/ep08-motion/13.mp4"
     },
     {
-      "start": 243.27,
-      "type": "micro",
-      "src": "cognition/ep08-motion/14.mp4"
-    },
-    {
       "start": 306,
       "type": "micro",
       "src": "cognition/ep06/14-motion-5s.mp4"
@@ -100,11 +95,18 @@
     {
       "type": "body",
       "start": 1.83,
+      "end": 2.815,
+      "text": "到头根本赚不到",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 2.815,
       "end": 3.66,
-      "text": "到头根本赚不到九万六块",
+      "text": "96000块",
       "hot": [
         {
-          "word": "九万六",
+          "word": "96000",
           "color": "#FFD23F"
         }
       ],
@@ -181,15 +183,22 @@
     {
       "type": "body",
       "start": 13.79,
-      "end": 15.65,
-      "text": "连九万六元的门槛都够不着",
+      "end": 14.853,
+      "text": "连96000元的",
       "hot": [
         {
-          "word": "九万六",
+          "word": "96000",
           "color": "#C792EA"
         }
       ],
       "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 14.853,
+      "end": 15.65,
+      "text": "门槛都够不着",
+      "hot": []
     },
     {
       "type": "body",
