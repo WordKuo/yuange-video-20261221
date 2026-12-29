@@ -6,19 +6,31 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { frame, validate } = require("./validate.cjs");
 const { sync } = require("./story-sync.cjs");
-const original = require("../src/cognition/ep08-story.json");
+const liveFile = require.resolve("../src/cognition/ep08-story.json");
 const candidate = require("../src/cognition/ep08-sync-candidate.json");
 const evidence = require("../../work/ep08/sync-evidence.json");
 const { rows, frameRate: fps, lastCue } = evidence;
 const digest = (file) =>
   createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+// The published story gained a different opening mix after the ASR audit.
+// Restore only that reference in memory and verify every byte of the historical input.
+const liveStory = require(liveFile);
+validate(liveStory);
+const baseline = fs
+  .readFileSync(liveFile, "utf8")
+  .replace(
+    JSON.stringify(liveStory.audioSrc),
+    JSON.stringify(evidence.audioFile),
+  );
+assert.equal(
+  createHash("sha256").update(baseline).digest("hex"),
+  evidence.baselineSha256,
+);
+const original = JSON.parse(baseline);
 const audio = path.join(__dirname, "../public", original.audioSrc);
 const audioHash = digest(audio);
 assert.equal(audioHash, evidence.audioSha256);
-assert.equal(
-  digest(require.resolve("../src/cognition/ep08-story.json")),
-  evidence.baselineSha256,
-);
+
 assert.equal(evidence.audioFile, original.audioSrc);
 assert.equal(fps, 30);
 assert.equal(evidence.ctcStepSeconds, 0.06);

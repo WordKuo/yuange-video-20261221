@@ -1,3 +1,4 @@
+const { waterAnchor, waterShot } = require("./water-outro.cjs");
 const frame = (s) => Math.round(s * 30);
 const hex = /^#(?:[\da-f]{3}|[\da-f]{6})$/i;
 function check(ok, path, msg) {
@@ -40,7 +41,7 @@ function validate(d) {
   fields(
     d,
     "root",
-    "version durationInSeconds scenes subtitles chapters audioSrc brand notice showRec",
+    "version durationInSeconds scenes subtitles chapters audioSrc brand notice showRec outro",
   );
   check(d.version === 1, "version", "仅支持 1");
   range(d.durationInSeconds, "durationInSeconds", 1 / 30, 86400);
@@ -184,6 +185,26 @@ function validate(d) {
           check(clean.includes(w), q, "未命中去标点后的文本");
         });
       }
+    });
+  }
+  if ("outro" in d) {
+    const { outro, ...story } = d;
+    check(outro === "water", "outro", "仅支持 water");
+    const index = waterAnchor(d.subtitles, d.scenes);
+    const cue = d.subtitles[index];
+    check(cue.type === "body", "outro", "“好了”应使用正文字幕");
+    // CenterSubtitle starts transparent. Switch picture and sound on the first visible frame.
+    const startFrame = frame(cue.start) + 1;
+    check(frame(cue.end) > startFrame, "outro", "“好了”至少需两帧");
+    check(
+      frame(d.scenes.at(-1).start) < startFrame,
+      "outro",
+      "收尾区间内已有镜头，请只保留正文镜头",
+    );
+    return validate({
+      ...story,
+      durationInSeconds: d.subtitles.at(-1).end,
+      scenes: [...d.scenes, waterShot(startFrame / 30)],
     });
   }
   return d;

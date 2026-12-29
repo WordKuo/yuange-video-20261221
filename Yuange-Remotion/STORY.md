@@ -15,7 +15,7 @@ npm run story -- render story.example.json out/story.mp4
 
 如已有系统 Chromium，Linux 可在渲染前执行 `export STORY_BROWSER=/usr/bin/chromium`。换集时复制示例为 ep08.json，替换两条命令里的文件名和输出名。建议素材放 public/episodes/ep08/，依次命名 01-cover.jpg、02-motion.mp4、03-live.mp4、voice.wav。JSON 填 episodes/ep08/01-cover.jpg 等，大小写一致。这个本地素材目录默认被 Git 忽略，交接时另附授权素材。路径只准字母、数字、下划线、横线、点和正斜杠，段首不能是点，不加 public/、盘符、网址或查询参数。
 
-[可执行校验器](tools/validate.cjs) 的 validate(data) 负责结构与时间，返回原对象或抛错。[命令入口](tools/story.cjs) 的 prepare 再读实际文件，按需生成尾帧并包装成 {story: …} 传入 [Story 类型及组件](src/cognition/JsonStory.tsx)。check 与 render 共用预检，失败返回非零退出码，先修提示中的数组下标或文件再重跑。不要自行填写 hold、tail、motionFrames 或绕开命令直接传原 JSON 给 Remotion。临时文件随命令退出清理。
+[可执行校验器](tools/validate.cjs) 的 validate(data) 负责结构与时间，未使用模板时返回原对象，使用模板时返回展开后的对象，失败抛错。[命令入口](tools/story.cjs) 的 prepare 再读实际文件，按需生成尾帧并包装成 {story: …} 传入 [Story 类型及组件](src/cognition/JsonStory.tsx)。check 与 render 共用预检，失败返回非零退出码，先修提示中的数组下标或文件再重跑。不要自行填写 hold、tail、motionFrames 或绕开命令直接传原 JSON 给 Remotion。临时文件随命令退出清理。
 
 ## 首镜和低成本验收
 
@@ -31,10 +31,32 @@ EP08 原版首镜设置了 `fx: 1`。第一份 Story 在转换时丢了这个字
 
 ```sh
 npm run story -- preview src/cognition/ep08-story.json out/intro.mp4 0 6
-npm run story -- preview src/cognition/ep08-story.json out/closing.mp4 303 8
+npm run story -- preview src/cognition/ep08-sync-candidate.json out/closing.mp4 298 6.4
 ```
 
 preview 后依次为配置、输出、起点秒和时长秒，默认从 0 秒取 4 秒，最多 30 秒。输出 480×270、30 fps 的 MP4 和同名 JPG 抽帧表（最多 12 张，先左后右）。已有输出请换文件名。使用正式入口的全片时钟和动画，只有选区内镜头需要解码。片段通过不代表整集通过，正式出片前仍要运行完整 QA。
+
+## 固定流水片尾
+
+新建财富认知局节目时，`npm run story:plan -- init ep09` 会在 plan.json 自动写入 `"outro": "water"`。保留原稿里“好了，这里是财富认知局”这句和后面的告别语。只列正文镜头，程序会把流水画面和水声加到最后几句，最后一句结束时停片。旧集没有此字段，渲染方式不变。其他节目或不需要流水的集数可删除这个字段。
+
+直接交付 v1 JSON 时也能使用同一字段。参见[可运行的 7.6 秒示例](story.water.example.json)，示例仅有水声，无旁白，2 秒处切入流水。以下命令在 Yuange-Remotion 目录执行。
+
+```sh
+npm run story -- check story.water.example.json
+npm run story -- preview story.water.example.json out/water.mp4 0 7.6
+```
+
+|输入|定位规则|结束规则|
+|---|---|---|
+|plan.json 和 speech.json|按实际 TTS 或强制对齐结果，取“好”所在语音单元的 start。自动断句时保证“好”在新字幕开头，正文镜头只排到这里|最后一个语音单元的 end|
+|直接编写的 v1 Story|把“好了”放在一条 body 字幕开头。按字幕首次显现帧切入，即 `(Math.round(start * 30) + 1) / 30`。这是基于字幕的定位，不能证明口播同步|最后一条字幕的 end|
+
+- 匹配完整的“好了这里是财富认知局”，忽略标点和空白，允许跨语音单元或多条字幕。必须唯一，且“好”不能夹在上一条中间。匹配失败会报错，先核对时间戳和断句，保留原文。只有“好了”两个字不会触发。
+- `outro` 目前只接受 `"water"`。勿同时写 plan 的独立 `tail`、手动添加流水镜头、在收尾区间安排其他分镜，或在旁白中提前混入同一水声。输出片长以表中终点为准，较长的音轨或 durationInSeconds 会裁到该处，durationInSeconds 不得短于最后一个 end。直接写 Story 时，请用 QA 检查音轨覆盖。最后一个 end 应覆盖完整尾音，章节也需在此之前结束。
+- [共享素材](public/cognition/ep08-motion/closing-water.mp4) 沿用 EP08 已发布路径，清理旧集时请保留。只在 [water-outro.cjs](tools/water-outro.cjs) 中维护固定素材和 25% 音量。原速播放 5 秒，短则裁切，长则取真实尾帧继续轻微缩放，水声随原速部分停止。字幕、旁白继续播放。不会补播独立的 5 秒流水。
+- build 输出的 story.json 已包含实际流水镜头，交给 QA 和渲染即可，不要再加 `outro`。直接编写的 Story 由 check、preview、render 和 QA 共用校验器展开，原文件不覆盖。
+- EP08 校时版的“好了”从 298.767 秒开始淡入，流水和水声从 298.8 秒开始，304.4 秒结束。新集按自己的旁白定位，不要复制这些秒数。
 
 ## 新集从旁白生成时间轴
 
@@ -48,18 +70,18 @@ npm run story:plan -- build ep09
 
 |位置|内容|
 |---|---|
-|episodes/ep09/plan.json|确认过的原稿和镜头顺序。init 默认首镜 fx 为 1，重复初始化不会覆盖文件|
+|episodes/ep09/plan.json|确认过的原稿和镜头顺序。init 默认首镜 fx 为 1，并启用固定流水片尾，重复初始化不会覆盖文件|
 |episodes/ep09/speech.json|最终音轨对应的真实字、词或短语时间戳。build 自动生成字幕下标，无需填 cue|
 |public/episodes/ep09/|媒体文件，JSON 路径仍从 public 内开始|
 |out/ep09/build-随机串/|每次新建。story.json 可预览，alignment.json 供 QA，reference.json 固化原稿与本次镜头计划，timeline.json 列出实际可播帧数及定格风险|
 
 项目输入、素材和输出默认不提交。交接时一并移交。已有批准的分镜仍应使用独立原始快照做 QA，自动生成的 reference.json 只能核对生成后发生的更改。
 
-plan.json 示例
+plan.json 固定流水片尾示例
 
 ```json
 {
-  "text": "月薪8000元，年薪96000元，低于10万门槛。",
+  "text": "月薪8000元，年薪96000元，低于10万门槛。好了，这里是财富认知局，我们下期见。",
   "audioSrc": "episodes/ep09/voice.wav",
   "durationInSeconds": 11,
   "protect": ["月薪", "年薪"],
@@ -68,7 +90,7 @@ plan.json 示例
     {"type":"micro","src":"episodes/ep09/01.mp4","fx":1},
     {"type":"image","src":"episodes/ep09/02.jpg","unit":2}
   ],
-  "tail": {"start":6,"type":"video","src":"episodes/ep09/water.mp4"},
+  "outro": "water",
   "chapters": []
 }
 ```
@@ -82,7 +104,9 @@ speech.json 示例。以下时间只说明格式，不能直接用于其他配�
   "units":[
     {"start":0.2,"end":1.4,"text":"月薪8000元"},
     {"start":1.6,"end":3.5,"text":"年薪96000元"},
-    {"start":4,"end":5.9,"text":"低于10万门槛"}
+    {"start":4,"end":5.9,"text":"低于10万门槛"},
+    {"start":6,"end":8,"text":"好了，这里是财富认知局"},
+    {"start":8,"end":9.2,"text":"我们下期见"}
   ]
 }
 ```
@@ -90,7 +114,7 @@ speech.json 示例。以下时间只说明格式，不能直接用于其他配�
 - 必填 text、audioSrc、scenes 和独立 speech.json。使用 tts 或 forced，绝对秒数须包含混音偏移。可用 `sha256sum public/episodes/ep09/voice.wav` 获取音轨指纹。不得复制字幕导出的 SRT 充当实际配音时间。音频指纹或原稿不匹配即停止，不能为了让它通过而把 10 万改成 96000。
 - 自动正文只在真实单元之间断开，结合中文分词、标点、停顿和长度选择边界。数字、常用量词、外卖、燃气、实实在在、protect 列表和 hot 词受保护。不要在数字内加空白。超过 12 字且无法安全拆分时补更细时间戳。小数或数字间的冒号在旧版会被隐藏，自动生成会要求人工确认。需要毛笔字或特殊动画时编辑本次生成的 story.json，沿用下文规则和原文。
 - scenes 只填 type、src 和可选 fx、motion、volume、unit，不填 start。unit 为首个语音单元的零基下标，用来钉住转折点，首幕从 0 秒开始。没指定的切点按同一锚点区间内的实测视频帧数和图片权重（每张 150 帧）分配，取相邻字幕边界，不重排、不删镜、不改变语速。边界不足时指定更多有效 unit 或补细时间戳。
-- durationInSeconds 默认取音轨时长按帧取整。可选 tail 是单独的一幕，必须给 start，不能与旁白重叠。chapters、brand、notice、showRec 可沿用。超过 3 秒的定格提示 LONG_HOLD，非零 fx 短于 3.3 秒提示 SHORT_FX。检查 build 打印的 QA 命令和预览，人工确认后再渲染。
+- 上例在 6 秒切入流水，9.2 秒结束。没有 outro 时，durationInSeconds 默认取音轨时长按帧取整。旧式独立片尾如 `"tail": {"start":9.2,"type":"video","src":"episodes/ep09/water.mp4"}` 需要移除 outro，必须给 start，不能与旁白重叠。chapters、brand、notice、showRec 可沿用。超过 3 秒的定格提示 LONG_HOLD，非零 fx 短于 3.3 秒提示 SHORT_FX。检查 build 打印的 QA 命令和预览，人工确认后再渲染。
 
 回归命令为 `npm run story:plan:test` 和 `npm run story:test -- --render --glass`。后者使用合成短片核对源声没有叠加，并检查延帧期间的字幕与音轨。
 
@@ -101,6 +125,7 @@ speech.json 示例。以下时间只说明格式，不能直接用于其他配�
 |顶层字段|必填与类型|用途和默认值|
 |---|---|---|
 |version|必填数字|固定 1|
+|outro|可选字符串|仅支持 `water`，按上文固定流水片尾规则跟随收尾口播，省略则不追加|
 |durationInSeconds|必填数字|1/30 至 86400 秒，决定总帧数|
 |scenes|必填非空数组|首幕 start 必须为 0，到下幕起点或片尾|
 |subtitles|必填数组|正文和毛笔字共用，纯画面填 []|
@@ -300,4 +325,4 @@ npm run story:qa -- "$run/newer.json" --reference src/cognition/ep08-motion-prop
 
 ## 交给另一个 AI
 
-> 阅读 Yuange-Remotion/STORY.md 和 story.example.json。根据我提供的真实时间戳、授权素材清单及旁白生成一份 version 1 JSON，只输出 JSON。缺时长、文件名或时间戳先向我索取，不编造。按绝对秒给 scenes 写 start、type、src，迁移时保留原有 fx，尤其是首幕 fx 1。静态图保持默认轻推拉，需静止才写 off。微动 micro、实拍 video 原速，禁止循环变速。subtitles 逐句写 type、start、end、text，平叙 body，金句用 brush 替换当句，热词只标正文，保留给定 hex。章节另放 chapters 用 chapter，允许跨幕。按意群拆短句，同轨不重叠。遵守字段白名单。若能运行项目，执行 npm run story -- check 文件名，修正所有报错再交付。
+> 阅读 Yuange-Remotion/STORY.md 和 story.example.json。根据我提供的真实时间戳、授权素材清单及旁白生成一份 version 1 JSON，只输出 JSON。缺时长、文件名或时间戳先向我索取，不编造。按绝对秒给 scenes 写 start、type、src，迁移时保留原有 fx，尤其是首幕 fx 1。静态图保持默认轻推拉，需静止才写 off。微动 micro、实拍 video 原速，禁止循环变速。subtitles 逐句写 type、start、end、text，平叙 body，金句用 brush 替换当句，热词只标正文，保留给定 hex。章节另放 chapters 用 chapter，允许跨幕。按意群拆短句，同轨不重叠。财富认知局新集有“好了，这里是财富认知局”时，顶层写 `"outro":"water"`，让“好了”从正文字幕开头起，确保最后一条 end 覆盖完整尾音。只填正文分镜，不重复添加流水或独立尾巴。旧集已展开的收尾镜头原样保留。遵守字段白名单。若能运行项目，执行 npm run story -- check 文件名，修正所有报错再交付。

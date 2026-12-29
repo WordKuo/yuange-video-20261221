@@ -85,6 +85,8 @@ try {
   cli("init", id);
   const plan = JSON.parse(fs.readFileSync(dir + "/plan.json"));
   assert.equal(plan.scenes[0].fx, 1);
+  assert.equal(plan.outro, "water");
+  delete plan.outro; // Legacy standalone tail remains available.
   run("ffmpeg", [
     "-v",
     "error",
@@ -174,6 +176,51 @@ try {
     assert.equal(res.status, 1);
     assert.match(res.stderr, re);
   };
+  const withWater = { ...plan, outro: "water" };
+  write("plan", withWater);
+  fail(/互斥/);
+  delete withWater.tail;
+  write("plan", withWater);
+  fail(/找不到/);
+  const ending = [
+    { text: "好了，", start: 6, end: 6.2 },
+    { text: "这里是财富认知局", start: 6.2, end: 7.2 },
+    { text: "我们下期见", start: 7.2, end: 7.9 },
+  ];
+  withWater.text += ending.map((s) => s.text).join("");
+  write("plan", withWater);
+  write("speech", { ...speech, units: [...speech.units, ...ending] });
+  const build = cli("build", id).match(/out\/test-[\w-]+\/build-[\w-]+/)[0];
+  const get = (name) =>
+    JSON.parse(fs.readFileSync(build + "/" + name + ".json"));
+  const water = get("story");
+  assert.equal(water.durationInSeconds, 7.9);
+  assert.equal(water.scenes.length, 3);
+  assert.equal(water.scenes.at(-1).start, 6);
+  assert.equal(water.scenes.at(-1).volume, 0.25);
+  assert.match(water.scenes.at(-1).src, /closing-water.mp4$/);
+  assert.deepEqual(water.scenes, get("reference").scenes);
+  assert.equal(get("timeline").at(-1).frames, 57);
+  assert.equal(get("timeline").at(-1).freezeSeconds, 0);
+  assert.ok(
+    water.subtitles.find((s) => s.start === 6 && s.text.startsWith("好了")),
+  );
+  assert.match(
+    run(
+      process.execPath,
+      [
+        "tools/story-qa.cjs",
+        build + "/story.json",
+        "--reference",
+        build + "/reference.json",
+        "--alignment",
+        build + "/alignment.json",
+      ],
+      { encoding: "utf8" },
+    ),
+    /ready /,
+  );
+  write("speech", speech);
   write("plan", { ...plan, text: plan.text.replace("10万", "96000") });
   fail(/NUMBER_DRIFT/);
   write("plan", plan);

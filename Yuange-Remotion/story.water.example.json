@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "durationInSeconds": 7.6,
+  "brand": "财富认知局",
+  "outro": "water",
+  "scenes": [
+    {"type":"image","src":"cognition/ep07-freeze/01.jpg","start":0}
+  ],
+  "chapters": [],
+  "subtitles": [
+    {"type":"body","start":0,"end":1.967,"text":"一切都来得及"},
+    {"type":"body","start":1.967,"end":3.833,"text":"好了 这里是财富认知局"},
+    {"type":"body","start":3.833,"end":5.7,"text":"如果这条视频对你有帮助"},
+    {"type":"body","start":5.7,"end":6.633,"text":"请点赞关注"},
+    {"type":"body","start":6.633,"end":7.6,"text":"我们下期见"}
+  ]
+}

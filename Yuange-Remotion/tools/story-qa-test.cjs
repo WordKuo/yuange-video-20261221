@@ -34,6 +34,13 @@ const run = (d, args = [], status = 0) => {
   return { ...read(report), report };
 };
 try {
+  const water = require("../story.water.example.json");
+  const preset = run(water, ["--reference", "story.water.example.json"]);
+  assert.equal(preset.textCompared, true);
+  assert.equal(preset.plan.length, 2);
+  assert.equal(preset.plan[1].start, 2);
+  assert.equal(preset.plan[1].playSeconds, 5);
+  assert.equal(preset.plan[1].freezeSeconds, 0.6);
   const image = "cognition/ep07-freeze/01.jpg";
   const colors = [
     "#42D6CE",

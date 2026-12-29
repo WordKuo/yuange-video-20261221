@@ -31,6 +31,8 @@ type Shot = { start: number; src: string } & (
   | { type: "image"; fx: Exclude<FxKind, 0>; motion?: never }
   | (VideoShot & { fx: 1 | 2 | 3 | 5; motion?: never })
 );
+// The CLI resolves input presets before the composition receives the Story.
+export type StoryInput = Story & {outro?: "water"};
 export type Story = {
   version: 1;
   durationInSeconds: number;

@@ -6,6 +6,39 @@ const { validate } = require("./validate.cjs");
 const { prepare } = require("./story.cjs");
 const example = require("../story.example.json");
 validate(example);
+const waterExample = require("../story.water.example.json");
+const resolved = validate({ ...waterExample, durationInSeconds: 12 });
+assert.equal(resolved.durationInSeconds, 7.6);
+assert.equal(resolved.scenes.at(-1).start, 2);
+assert.equal(resolved.scenes.at(-1).volume, 0.25);
+assert.equal(waterExample.scenes.length, 1);
+assert.equal(validate(resolved), resolved);
+const signed = require("../src/cognition/ep08-sync-candidate.json");
+assert.deepEqual(
+  validate({ ...signed, scenes: signed.scenes.slice(0, -1), outro: "water" }),
+  signed,
+);
+assert.throws(() => validate({ ...signed, outro: "water" }), /已包含流水/);
+for (const [key, pattern] of [
+  ["另一句", /找不到/],
+  ["呀好了这里是财富认知局", /下标 1/],
+]) {
+  const d = structuredClone(waterExample);
+  d.subtitles[1].text = key;
+  assert.throws(() => validate(d), pattern);
+}
+const repeated = structuredClone(waterExample);
+repeated.subtitles[0].text = "好了，这里是财富认知局";
+assert.throws(() => validate(repeated), /重复/);
+assert.throws(() => validate({ ...waterExample, outro: "other" }), /outro/);
+assert.throws(
+  () =>
+    validate({
+      ...waterExample,
+      scenes: [...waterExample.scenes, { ...waterExample.scenes[0], start: 2 }],
+    }),
+  /已有镜头/,
+);
 for (const change of [
   (d) => (d.scenes[1].type = "image"),
   (d) => (d.scenes[1].loop = true),

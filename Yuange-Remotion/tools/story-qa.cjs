@@ -15,6 +15,7 @@ for (const file of [
   __filename,
   require.resolve("./story.cjs"),
   require.resolve("./validate.cjs"),
+  require.resolve("./water-outro.cjs"),
   require.resolve("./story-compare.cjs"),
   require.resolve("./story-sync.cjs"),
 ])
@@ -157,7 +158,7 @@ function inspect(d, reference, cuts, tmp, previous, alignment) {
     textCompared: false,
   };
   try {
-    validate(d);
+    d = validate(d);
   } catch (e) {
     result.issues.push(
       issue("INVALID", "story", e.message, "先修复 JSON 结构或时间"),
@@ -327,7 +328,17 @@ function main() {
     const cuts = (o.cut ?? []).map(Number);
     try {
       d = read(file);
-      if (o.reference) reference = read(o.reference);
+      if (o.reference) {
+        reference = read(o.reference);
+        if (reference?.outro !== undefined) {
+          const story = validate(reference);
+          reference = {
+            durationInSeconds: story.durationInSeconds,
+            scenes: story.scenes,
+            text: story.subtitles.map((s) => s.text).join(""),
+          };
+        }
+      }
       if (o.alignment) alignment = read(o.alignment);
       if (o.retime && (!o.reference || !o.alignment))
         throw Error("--retime 需原稿和真实对齐");

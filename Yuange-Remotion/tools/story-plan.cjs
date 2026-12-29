@@ -6,6 +6,7 @@ const { createHash } = require("node:crypto");
 const { validate, frame, asset, fields } = require("./validate.cjs");
 const { clean, compareText } = require("./story-compare.cjs");
 const { sync } = require("./story-sync.cjs");
+const { waterAnchor, waterShot } = require("./water-outro.cjs");
 const { probe, measure } = require("./story.cjs");
 
 function assert(ok, message) {
@@ -148,13 +149,14 @@ function compile(plan, speech) {
   fields(
     plan,
     "plan",
-    "text audioSrc durationInSeconds scenes tail chapters brand notice showRec protect hot",
+    "text audioSrc durationInSeconds scenes tail outro chapters brand notice showRec protect hot",
   );
   const {
     text,
     audioSrc,
-    scenes: shots,
+    scenes: bodyShots,
     tail,
+    outro,
     protect = [],
     hot,
     durationInSeconds,
@@ -173,8 +175,17 @@ function compile(plan, speech) {
       .digest("hex"),
   };
   assert(audio.sha256 === speech?.audioSha256, "时间戳必须对应最终音频 SHA256");
-  const duration = durationInSeconds ?? frame(audio.seconds) / 30;
-  const end = tail?.start ?? duration;
+  if ("outro" in plan) {
+    assert(outro === "water", "outro 仅支持 water");
+    assert(!("tail" in plan), "outro 与独立 tail 互斥");
+    if ("durationInSeconds" in plan)
+      assert(
+        Number.isFinite(durationInSeconds) &&
+          durationInSeconds > 0 &&
+          durationInSeconds <= 86400,
+        "durationInSeconds 无效",
+      );
+  }
   const units = speech.units;
   assert(
     ["tts", "forced"].includes(speech.source) &&
@@ -189,6 +200,13 @@ function compile(plan, speech) {
       (!("hot" in plan) || Array.isArray(hot)),
     "检查 text、protect、hot",
   );
+  const duration = outro
+    ? units.at(-1)?.end
+    : (durationInSeconds ?? frame(audio.seconds) / 30);
+  const end = tail?.start ?? duration;
+  const limit = outro
+    ? Math.min(durationInSeconds ?? Infinity, audio.seconds + 1 / 30)
+    : end;
   units.forEach((u, i) => {
     assert(
       typeof u?.text === "string" &&
@@ -197,7 +215,7 @@ function compile(plan, speech) {
         Number.isFinite(u.end) &&
         u.start >= (units[i - 1]?.end ?? 0) &&
         u.end > u.start &&
-        u.end <= end &&
+        u.end <= limit &&
         u.cue === undefined,
       "speech.units[" +
         i +
@@ -211,8 +229,19 @@ function compile(plan, speech) {
     !/\d[.．:：]\d/.test(text + "\n" + units.map((u) => u.text).join("")),
     "旧版会隐藏小数点或时间冒号，请人工确认数字显示",
   );
-  assert(Array.isArray(shots) && shots.length, "至少需要一幕");
-  for (const s of shots) fields(s, "scene", "src type fx motion volume unit");
+  assert(Array.isArray(bodyShots) && bodyShots.length, "至少需要一幕");
+  for (const s of bodyShots)
+    fields(s, "scene", "src type fx motion volume unit");
+  const shots = bodyShots.slice();
+  if (outro) {
+    const unit = waterAnchor(units, bodyShots);
+    assert(
+      unit > 0 && bodyShots.every((s) => s.unit === undefined || s.unit < unit),
+      "outro 前需保留正文，正文镜头不能进入收尾区间",
+    );
+    // Pin the shot before pagination so “好” always starts its own subtitle.
+    shots.push({ ...waterShot(units[unit].start), unit });
+  }
   const anchors = new Set(
     shots.map((s) => s.unit).filter((i) => i !== undefined),
   );
@@ -296,6 +325,7 @@ function main() {
     fs.mkdirSync(dir, { recursive: true });
     write(path.join(dir, "plan.json"), {
       text: "",
+      outro: "water",
       audioSrc: dir + "/voice.wav",
       scenes: [{ type: "micro", src: dir + "/01.mp4", fx: 1 }],
       chapters: [],

@@ -82,7 +82,7 @@ function measure(s, i) {
   return { full, frames: hold, lastIndex: pts.length - 1 };
 }
 function prepare(d, tmp, range) {
-  validate(d);
+  d = validate(d);
   if (d.audioSrc && !probe(d.audioSrc).audio)
     throw Error(d.audioSrc + " 没有音轨");
   probeFont("NotoSerifSC-Black.ttf");
@@ -148,7 +148,7 @@ function main() {
     );
   const tmp = fs.mkdtempSync(path.join(root, "story-"));
   try {
-    const input = JSON.parse(fs.readFileSync(file, "utf8"));
+    const input = validate(JSON.parse(fs.readFileSync(file, "utf8")));
     const range = preview
       ? previewRange(input.durationInSeconds, ...args.map(Number))
       : undefined;
