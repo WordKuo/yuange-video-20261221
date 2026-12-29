@@ -22,7 +22,10 @@
     "cognition:ep02": "remotion render CognitionVideo out/ep02.mp4 --props=src/cognition/ep02-props.json",
     "cognition:ep02r-sample15": "remotion render CognitionVideo out/ep02r-sample15.mp4 --props=src/cognition/ep02r-props.json --frames=0-449",
     "cognition:ep02r": "remotion render CognitionVideo out/ep02r.mp4 --props=src/cognition/ep02r-props.json",
-    "cognition:ep04-open15": "remotion render CognitionVideo out/ep04-open15.mp4 --props=src/cognition/ep04-open15-props.json --frames=0-449"
+    "cognition:ep04-open15": "remotion render CognitionVideo out/ep04-open15.mp4 --props=src/cognition/ep04-open15-props.json --frames=0-449",
+    "cognition:ep07": "node -e \"require('./tools/ep07.cjs').sync()\" && node tools/ep07.cjs",
+    "ep07:check": "node tools/ep07.cjs --check",
+    "ep07:test": "node tools/ep07-test.cjs"
   },
   "keywords": [],
   "author": "",
@@ -41,5 +44,8 @@
     "remotion": "4.0.551",
     "typescript": "5.9.3"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "@types/culori": "^4.0.1"
+  }
 }

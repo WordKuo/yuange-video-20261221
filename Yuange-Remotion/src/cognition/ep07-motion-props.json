@@ -50,8 +50,7 @@
           ]
         }
       ],
-      "freezeLastSeconds": 1,
-      "freezeImage": "cognition/ep07-freeze/01.jpg"
+      "motionFrames": 150
     },
     {
       "image": "cognition/ep07-motion-original/02.mp4",
@@ -107,8 +106,7 @@
           }
         }
       ],
-      "freezeLastSeconds": 1,
-      "freezeImage": "cognition/ep07-freeze/02.jpg"
+      "motionFrames": 150
     },
     {
       "image": "cognition/ep07-motion-original/03.mp4",
@@ -158,8 +156,7 @@
           ]
         }
       ],
-      "freezeLastSeconds": 1,
-      "freezeImage": "cognition/ep07-freeze/03.jpg"
+      "motionFrames": 150
     },
     {
       "image": "cognition/ep07-motion-original/04.mp4",
@@ -199,8 +196,7 @@
           ]
         }
       ],
-      "freezeLastSeconds": 1,
-      "freezeImage": "cognition/ep07-freeze/04.jpg"
+      "motionFrames": 150
     },
     {
       "image": "cognition/ep07-motion-original/05.mp4",
@@ -230,8 +226,7 @@
           ]
         }
       ],
-      "freezeLastSeconds": 1,
-      "freezeImage": "cognition/ep07-freeze/05.jpg"
+      "motionFrames": 150
     },
     {
       "image": "cognition/ep07-motion-original/06.mp4",
@@ -271,8 +266,7 @@
           ]
         }
       ],
-      "freezeLastSeconds": 1,
-      "freezeImage": "cognition/ep07-freeze/06.jpg"
+      "motionFrames": 150
     },
     {
       "image": "cognition/ep07-motion-original/07.mp4",
@@ -312,8 +306,7 @@
           ]
         }
       ],
-      "freezeLastSeconds": 1,
-      "freezeImage": "cognition/ep07-freeze/07.jpg"
+      "motionFrames": 150
     },
     {
       "image": "cognition/ep07-motion-original/08.mp4",
@@ -343,8 +336,7 @@
           ]
         }
       ],
-      "freezeLastSeconds": 1,
-      "freezeImage": "cognition/ep07-freeze/08.jpg"
+      "motionFrames": 150
     },
     {
       "image": "cognition/ep07-motion-original/09.mp4",
@@ -384,8 +376,7 @@
           ]
         }
       ],
-      "freezeLastSeconds": 1,
-      "freezeImage": "cognition/ep07-freeze/09.jpg"
+      "motionFrames": 150
     },
     {
       "image": "cognition/ep07-motion-original/10.mp4",
@@ -415,8 +406,7 @@
           ]
         }
       ],
-      "freezeLastSeconds": 1,
-      "freezeImage": "cognition/ep07-freeze/10.jpg"
+      "motionFrames": 150
     },
     {
       "image": "cognition/ep07-motion-regenerated/11.mp4",
@@ -466,8 +456,7 @@
           ]
         }
       ],
-      "freezeLastSeconds": 1,
-      "freezeImage": "cognition/ep07-freeze/11.jpg"
+      "motionFrames": 150
     },
     {
       "image": "cognition/ep07-motion-regenerated/12.mp4",
@@ -497,8 +486,7 @@
           ]
         }
       ],
-      "freezeLastSeconds": 1,
-      "freezeImage": "cognition/ep07-freeze/12.jpg"
+      "motionFrames": 150
     },
     {
       "image": "cognition/ep06/14-motion-5s.mp4",
@@ -534,8 +522,7 @@
           }
         }
       ],
-      "freezeLastSeconds": 1,
-      "freezeImage": "cognition/ep07-freeze/13.jpg"
+      "motionFrames": 150
     }
   ]
 }

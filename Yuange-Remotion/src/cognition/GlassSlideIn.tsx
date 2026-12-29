@@ -1,7 +1,8 @@
 import { Img, Loop, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { COLORS, black, ease, clamp, kenBurns } from "./theme";
 import type { FxKind } from "./types";
-function Media({ src, style }: { src: string; style: React.CSSProperties }) {
+export function Media({ src, style, motionFrames }: { motionFrames?: number; src: string; style: React.CSSProperties }) {
+  if (motionFrames) return <OffthreadVideo src={src} muted style={style} />;
   return /\.(mp4|webm|mov)$/i.test(src) ? (
     // 1.0 原速：0.88 会周期性重复帧、微动发卡；循环靠素材本身乒乓无缝
     <Loop durationInFrames={150}><OffthreadVideo src={src} muted style={style} /></Loop>
@@ -14,11 +15,13 @@ export function GlassSlideIn({
   fx,
   sceneIndex,
   sceneDuration,
+  motionFrames,
 }: {
   image: string;
   fx: FxKind;
   sceneIndex: number;
   sceneDuration: number;
+  motionFrames?: number;
 }) {
   const u = useCurrentFrame() / useVideoConfig().fps;
   const kb = kenBurns(u, sceneIndex, sceneDuration);
@@ -45,7 +48,7 @@ export function GlassSlideIn({
     } as const;
   return (
     <>
-      <Media
+      <Media motionFrames={motionFrames}
         src={src.replace(/-motion\.(mp4|webm|mov)$/i, ".webp")}
         style={{
           ...cover,
@@ -64,7 +67,7 @@ export function GlassSlideIn({
           boxShadow: `0 18px ${70 * h + 10}px ${black(0.75 * h)}`,
         }}
       >
-        <Media
+        <Media motionFrames={motionFrames}
           src={src}
           style={{
             ...cover,

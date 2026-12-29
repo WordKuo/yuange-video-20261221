@@ -143,3 +143,14 @@ size 是最大字号，y 为画面中心纵坐标（像素），enter 是扫入�
 node -e 'const fs=require("fs"),d=require("./src/cognition/ep05-v7-props.json");d.scenes[0]=JSON.parse(JSON.stringify(d.scenes[0]).replaceAll("我要翻身","财路大开"));fs.mkdirSync("out",{recursive:true});fs.writeFileSync("out/cailu.json",JSON.stringify(d))'
 npx remotion still CognitionVideo out/cailu.png --props=out/cailu.json --frame=291
 ```
+
+### EP07 正片
+在 Yuange-Remotion 下安装依赖（npm ci），确保 FFmpeg 和 ffprobe 在 PATH。
+运行 `npm run cognition:ep07` 输出 out/ep07-motion.mp4。
+样片用 `npm run cognition:ep07 -- --frames=298-312 --concurrency=2`。
+入口只接受干净且跟踪 origin/main 的 main，先快进同步，再核对素材和时长。
+直接调用 Remotion 会跳过这些保护。motionFrames 是按合成帧率 30 fps 计的源时长。
+末幕使用含旁白的水流混音，若画面不足则停止，不裁剪混音。
+
+`npm run ep07:check` 仅检查素材。`npm run ep07:test -- --render` 使用真实视频、
+临时测试字幕及原版尾幕检查定格、字幕颜色和水流运动，不修改生产 props。

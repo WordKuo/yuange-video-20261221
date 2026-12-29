@@ -1,4 +1,4 @@
-export type HotColor = "gold" | "red" | "cyan" | "green";
+export type HotColor = "gold" | "red" | "cyan" | "green" | `#${string}`;
 export type HotMark = string | { word: string; color?: HotColor };
 export type FxKind = 0 | 1 | 2 | 3 | 5 | 6 | 7 | 8; // 0=静态全屏（无转场动画，仅Ken Burns慢缩放） // 注意：没有 4，fx4 圆形扩散已去掉；6分裂合并 7四象限拼图 8百叶窗（开头特效，显式指定）
 
@@ -35,8 +35,7 @@ export type SubtitleAnim =
 
 export interface Scene {
   image: string;
-  freezeImage?: string;
-  freezeLastSeconds?: number; // public/ 下相对路径，如 "cognition/01.jpg"，组件内 staticFile(image)
+  motionFrames?: number; // Source duration on the composition clock
   start: number; // 场景开始，秒，全片绝对时间
   lead?: string; // 如 "第一"（仅供关键词匹配/调试，不直接上屏）
   key?: string; // 如 "现金"（本章重点词，自动加入 hot 匹配）

@@ -1,6 +1,6 @@
 import { useMemo } from "react";
-import { Img, Loop, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { GlassSlideIn } from "./GlassSlideIn";
+import { Freeze, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { GlassSlideIn, Media } from "./GlassSlideIn";
 import { GlassSplitIn } from "./GlassSplitIn";
 import { CenterSubtitle } from "./CenterSubtitle";
 import { paginate } from "./pagination";
@@ -13,9 +13,11 @@ export const allFx = [0, 1, 2, 3, 5, 6, 7, 8] as const;
 // 奇数章（sceneIndex 偶数）先放大、偶数章先缩小，scale 恒 ≥1 不露边。
 function StaticFull({
   image,
+  motionFrames,
   sceneIndex,
 }: {
   image: string;
+  motionFrames?: number;
   sceneIndex: number;
   sceneDuration: number;
 }) {
@@ -33,12 +35,7 @@ function StaticFull({
   } as const;
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
-      {/\.(mp4|webm|mov)$/i.test(image) ? (
-        // 后面章节微动：全屏原速播放（素材已乒乓无缝循环），无滑入
-        <Loop durationInFrames={150}><OffthreadVideo src={staticFile(image)} muted style={style} /></Loop>
-      ) : (
-        <Img src={staticFile(image)} style={style} />
-      )}
+      <Media src={staticFile(image)} style={style} motionFrames={motionFrames} />
     </div>
   );
 }
@@ -58,17 +55,17 @@ export function ChapterScene({
   duration?: number;
 }) {
   const frame = useCurrentFrame();
-  const frozen = !!scene.freezeImage && frame >= durationInFrames - (scene.freezeLastSeconds ?? 1) * fps;
-  const fu = Math.max(0, durationInFrames / fps - (scene.freezeLastSeconds ?? 1)); const ftravel = (fu * 0.08) / 15; const fcycle = ftravel % 0.16; const foffset = fcycle <= 0.08 ? fcycle : 0.16 - fcycle; const freezeKb = sceneIndex % 2 === 0 ? 1 + foffset : 1.08 - foffset;
+  const last = (scene.motionFrames ?? durationInFrames) - 1;
   const pages = useMemo(
     () => paginate(scene, nextStart, duration),
     [scene, nextStart, duration],
   );
   return (
     <>
+      <Freeze frame={last} active={frame > last}>
       {(() => {
         const fx = scene.fx ?? rotation[sceneIndex % rotation.length];
-        const kb = { sceneIndex, sceneDuration: durationInFrames / fps };
+        const kb = { motionFrames: scene.motionFrames, sceneIndex, sceneDuration: durationInFrames / fps };
         return fx === 0 ? (
           <StaticFull image={scene.image} {...kb} />
         ) : fx >= 6 ? (
@@ -77,7 +74,7 @@ export function ChapterScene({
           <GlassSlideIn image={scene.image} fx={fx} {...kb} />
         );
       })()}
-      {frozen && scene.freezeImage ? (<Img src={staticFile(scene.freezeImage)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transform: `scale(${freezeKb})` }} />) : null}
+      </Freeze>
       <div style={{ position: "absolute", inset: 0, background: filmShade }} />
       
     </>
