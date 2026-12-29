@@ -2,7 +2,7 @@ import type { BrushStyle, HotMark, FxKind, SubtitleAnim } from "./types";
 
 export type Timed = { start: number; end: number; text: string };
 type Motion = "auto" | "in" | "out" | "off" | "pan";
-type VideoShot = { type: "micro" | "video"; volume?: number };
+type VideoShot = { type: "micro" | "video"; volume?: number; playbackRate?: number };
 export type ShotSpec = { src: string } & (
   | (({ type: "image" } | VideoShot) & { fx?: 0; motion?: Motion })
   | { type: "image"; fx: Exclude<FxKind, 0>; motion?: never }

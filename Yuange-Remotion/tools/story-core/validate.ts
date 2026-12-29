@@ -83,7 +83,7 @@ function checkInput(d: unknown): asserts d is StoryInput {
         x,
         p,
         scene
-          ? "start type src motion fx volume"
+          ? "start type src motion fx volume playbackRate"
           : chapter
             ? "start end type text"
             : x && typeof x === "object" && "type" in x && x.type === "brush"
@@ -111,7 +111,8 @@ function checkInput(d: unknown): asserts d is StoryInput {
           check(!image, p, "图片无声音");
           range(x.volume, p + ".volume", 0, 1);
         }
-        if ("fx" in x)
+        if ("playbackRate" in x) { check(!image, p, "image has no playbackRate"); range(x.playbackRate, p + ".playbackRate", 0.1, 1); }
+    if ("fx" in x)
           check(
             includes([0, 1, 2, 3, 5], x.fx) ||
               (image && includes([6, 7, 8], x.fx)),
@@ -224,7 +225,7 @@ export function validate(d: unknown): Story {
     return validate({
       ...story,
       durationInSeconds: d.subtitles[d.subtitles.length - 1].end,
-      scenes: [...d.scenes, waterShot(startFrame / 30)],
+      scenes: [...d.scenes, waterShot(startFrame / 30, d.subtitles.at(-1)!.end)],
     });
   }
   return d;

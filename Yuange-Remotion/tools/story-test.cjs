@@ -16,7 +16,7 @@ assert.equal(validate(resolved), resolved);
 const signed = require("../src/cognition/ep08-sync-candidate.json");
 assert.deepEqual(
   validate({ ...signed, scenes: signed.scenes.slice(0, -1), outro: "water" }),
-  signed,
+  { ...signed, scenes: [...signed.scenes.slice(0, -1), { ...signed.scenes.at(-1), playbackRate: 5 / (304.4 - 298.8) }] },
 );
 assert.throws(() => validate({ ...signed, outro: "water" }), /已包含流水/);
 for (const [key, pattern] of [
@@ -42,7 +42,6 @@ assert.throws(
 for (const change of [
   (d) => (d.scenes[1].type = "image"),
   (d) => (d.scenes[1].loop = true),
-  (d) => (d.scenes[1].playbackRate = 0.5),
   (d) => (d.scenes[0].src = "../bad.jpg"),
   (d) => (d.scenes[2].fx = 3),
   (d) => (d.scenes[1].start = 0.001),

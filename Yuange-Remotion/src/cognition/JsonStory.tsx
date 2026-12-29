@@ -76,7 +76,7 @@ export function ShotLayer({
           src={staticFile(s.src)}
           muted={!volume}
           volume={volume}
-          playbackRate={1}
+          playbackRate={s.playbackRate ?? 1}
           style={css}
         />
       </Sequence>

@@ -26,6 +26,11 @@ export function waterAnchor(
   }
   throw Error("outro 缺少收尾单元");
 }
-export function waterShot(start: number): Shot {
-  return { start, type: "micro", src, volume: 0.25 };
+// closing-water.mp4 is exactly 5s/150 frames; slow it to fill the outro
+// interval instead of letting the player loop it back to the start.
+const waterDuration = 5;
+export function waterShot(start: number, end: number): Shot {
+  const span = Math.max(end - start, 0.001);
+  const playbackRate = Math.min(1, waterDuration / span);
+  return { start, type: "micro", src, volume: 0.25, playbackRate };
 }
