@@ -7,13 +7,9 @@ import {
   staticFile,
   useCurrentFrame,
 } from "remotion";
-import type {
-  BrushStyle,
-  HotMark,
-  FxKind,
-  SubtitleAnim,
-  SubtitlePage,
-} from "./types";
+import type { SubtitlePage } from "./types";
+import type { Timed, Story, ReadyShot } from "./story-types";
+export type { Story, StoryInput } from "./story-types";
 import { useSerif } from "./CognitionVideo";
 import { CenterSubtitle } from "./CenterSubtitle";
 import { GlassLayers } from "./GlassSlideIn";
@@ -23,33 +19,6 @@ import { Notice } from "./Notice";
 import { RecDot } from "./RecDot";
 import { filmShade, serif, COLORS, fps } from "./theme";
 
-type Timed = { start: number; end: number; text: string };
-type Motion = "auto" | "in" | "out" | "off" | "pan";
-type VideoShot = { type: "micro" | "video"; volume?: number };
-type Shot = { start: number; src: string } & (
-  | (({ type: "image" } | VideoShot) & { fx?: 0; motion?: Motion })
-  | { type: "image"; fx: Exclude<FxKind, 0>; motion?: never }
-  | (VideoShot & { fx: 1 | 2 | 3 | 5; motion?: never })
-);
-// The CLI resolves input presets before the composition receives the Story.
-export type StoryInput = Story & {outro?: "water"};
-export type Story = {
-  version: 1;
-  durationInSeconds: number;
-  audioSrc?: string;
-  brand?: string;
-  notice?: string;
-  showRec?: boolean;
-  scenes: Shot[];
-  chapters?: (Timed & { type: "chapter" })[];
-  subtitles: (Timed &
-    (
-      | { type: "body"; anim?: SubtitleAnim; hot?: HotMark[] }
-      | { type: "brush"; brush?: BrushStyle }
-    ))[];
-};
-
-type ReadyShot = Shot & { hold?: number; tail?: string };
 const at = (s: number) => Math.round(s * fps);
 export function ShotLayer({
   shot: s,

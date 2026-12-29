@@ -2,6 +2,8 @@
 
 交付一份 UTF-8 JSON 和它引用的本地素材。每集共用 JsonStory，画布 1920×1080，30 fps。复制 [可直接渲染的完整示例](story.example.json)，按下表换内容即可。示例为 5 秒无旁白片段，含 EP07 两张图、EP04 视频、跨幕小标题、青色关键词、毛笔字和留白。
 
+维护工具时请阅读 [TypeScript 迁移与兼容说明](TYPESCRIPT.md)。
+
 ## 第一次运行
 
 在仓库根目录开始，准备 Node 22 或 24、npm、可执行的 ffmpeg 和 ffprobe，首次使用 Remotion 需要可用的 Chromium。保留仓库的 public/cognition/NotoSerifSC-Black.ttf 和 brush/ZhiMangXing-Regular.ttf。
@@ -15,7 +17,7 @@ npm run story -- render story.example.json out/story.mp4
 
 如已有系统 Chromium，Linux 可在渲染前执行 `export STORY_BROWSER=/usr/bin/chromium`。换集时复制示例为 ep08.json，替换两条命令里的文件名和输出名。建议素材放 public/episodes/ep08/，依次命名 01-cover.jpg、02-motion.mp4、03-live.mp4、voice.wav。JSON 填 episodes/ep08/01-cover.jpg 等，大小写一致。这个本地素材目录默认被 Git 忽略，交接时另附授权素材。路径只准字母、数字、下划线、横线、点和正斜杠，段首不能是点，不加 public/、盘符、网址或查询参数。
 
-[可执行校验器](tools/validate.cjs) 的 validate(data) 负责结构与时间，未使用模板时返回原对象，使用模板时返回展开后的对象，失败抛错。[命令入口](tools/story.cjs) 的 prepare 再读实际文件，按需生成尾帧并包装成 {story: …} 传入 [Story 类型及组件](src/cognition/JsonStory.tsx)。check 与 render 共用预检，失败返回非零退出码，先修提示中的数组下标或文件再重跑。不要自行填写 hold、tail、motionFrames 或绕开命令直接传原 JSON 给 Remotion。临时文件随命令退出清理。
+[可执行校验器](tools/story-core/validate.ts) 的 validate(data) 负责结构与时间，未使用模板时返回原对象，使用模板时返回展开后的对象，失败抛错。[命令入口](tools/story.cjs) 的 prepare 再读实际文件，按需生成尾帧并包装成 {story: …} 传入 [Story 类型及组件](src/cognition/JsonStory.tsx)。check 与 render 共用预检，失败返回非零退出码，先修提示中的数组下标或文件再重跑。不要自行填写 hold、tail、motionFrames 或绕开命令直接传原 JSON 给 Remotion。临时文件随命令退出清理。
 
 ## 首镜和低成本验收
 
@@ -54,7 +56,7 @@ npm run story -- preview story.water.example.json out/water.mp4 0 7.6
 
 - 匹配完整的“好了这里是财富认知局”，忽略标点和空白，允许跨语音单元或多条字幕。必须唯一，且“好”不能夹在上一条中间。匹配失败会报错，先核对时间戳和断句，保留原文。只有“好了”两个字不会触发。
 - `outro` 目前只接受 `"water"`。勿同时写 plan 的独立 `tail`、手动添加流水镜头、在收尾区间安排其他分镜，或在旁白中提前混入同一水声。输出片长以表中终点为准，较长的音轨或 durationInSeconds 会裁到该处，durationInSeconds 不得短于最后一个 end。直接写 Story 时，请用 QA 检查音轨覆盖。最后一个 end 应覆盖完整尾音，章节也需在此之前结束。
-- [共享素材](public/cognition/ep08-motion/closing-water.mp4) 沿用 EP08 已发布路径，清理旧集时请保留。只在 [water-outro.cjs](tools/water-outro.cjs) 中维护固定素材和 25% 音量。原速播放 5 秒，短则裁切，长则取真实尾帧继续轻微缩放，水声随原速部分停止。字幕、旁白继续播放。不会补播独立的 5 秒流水。
+- [共享素材](public/cognition/ep08-motion/closing-water.mp4) 沿用 EP08 已发布路径，清理旧集时请保留。只在 [water-outro.ts](tools/story-core/water-outro.ts) 中维护固定素材和 25% 音量。原速播放 5 秒，短则裁切，长则取真实尾帧继续轻微缩放，水声随原速部分停止。字幕、旁白继续播放。不会补播独立的 5 秒流水。
 - build 输出的 story.json 已包含实际流水镜头，交给 QA 和渲染即可，不要再加 `outro`。直接编写的 Story 由 check、preview、render 和 QA 共用校验器展开，原文件不覆盖。
 - EP08 校时版的“好了”从 298.767 秒开始淡入，流水和水声从 298.8 秒开始，304.4 秒结束。新集按自己的旁白定位，不要复制这些秒数。
 

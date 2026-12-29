@@ -20,6 +20,7 @@ for (const file of [
   require.resolve("./story-sync.cjs"),
 ])
   fingerprint.update(fs.readFileSync(file));
+fingerprint.update(require("./story-core.cjs").version);
 const version = fingerprint.digest("hex");
 const digest = (data) => crypto.createHash("sha256").update(data).digest("hex");
 function assetKey(src, ...params) {

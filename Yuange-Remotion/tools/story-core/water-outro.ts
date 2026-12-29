@@ -1,0 +1,31 @@
+import type { Shot } from "../../src/cognition/story-types";
+// Shared, already muxed 5 s clip. Keep its published path for EP08 compatibility.
+const src = "cognition/ep08-motion/closing-water.mp4";
+const phrase = "好了这里是财富认知局";
+export function waterAnchor(
+  items: readonly { text: string }[],
+  shots: readonly { src: string }[],
+): number {
+  if (shots.some((s) => s.src === src))
+    throw Error("outro 已包含流水，请删除手写的流水镜头");
+  const parts = items.map((item) =>
+    item.text.normalize("NFC").replace(/[\s\p{P}]/gu, ""),
+  );
+  const text = parts.join("");
+  const at = text.indexOf(phrase);
+  if (at < 0)
+    throw Error("outro 找不到“好了，这里是财富认知局”，请核对口播或移除 outro");
+  if (at !== text.lastIndexOf(phrase))
+    throw Error("outro 收尾口播重复，请保留唯一的收尾定位或手写分镜");
+  let offset = 0;
+  for (const [i, part] of parts.entries()) {
+    if (offset === at && part.length) return i;
+    offset += part.length;
+    if (offset > at)
+      throw Error("outro 请从“好了”开始独立的字幕或真实语音单元，下标 " + i);
+  }
+  throw Error("outro 缺少收尾单元");
+}
+export function waterShot(start: number): Shot {
+  return { start, type: "micro", src, volume: 0.25 };
+}

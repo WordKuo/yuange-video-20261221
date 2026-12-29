@@ -1,0 +1,30 @@
+import type { BrushStyle, HotMark, FxKind, SubtitleAnim } from "./types";
+
+export type Timed = { start: number; end: number; text: string };
+type Motion = "auto" | "in" | "out" | "off" | "pan";
+type VideoShot = { type: "micro" | "video"; volume?: number };
+export type ShotSpec = { src: string } & (
+  | (({ type: "image" } | VideoShot) & { fx?: 0; motion?: Motion })
+  | { type: "image"; fx: Exclude<FxKind, 0>; motion?: never }
+  | (VideoShot & { fx: 1 | 2 | 3 | 5; motion?: never })
+);
+export type Shot = ShotSpec & { start: number };
+// The CLI resolves input presets before the composition receives the Story.
+export type StoryInput = Story & { outro?: "water" };
+export type Story = {
+  version: 1;
+  durationInSeconds: number;
+  audioSrc?: string;
+  brand?: string;
+  notice?: string;
+  showRec?: boolean;
+  scenes: Shot[];
+  chapters?: (Timed & { type: "chapter" })[];
+  subtitles: (Timed &
+    (
+      | { type: "body"; anim?: SubtitleAnim; hot?: HotMark[] }
+      | { type: "brush"; brush?: BrushStyle }
+    ))[];
+};
+
+export type ReadyShot = Shot & { hold?: number; tail?: string };

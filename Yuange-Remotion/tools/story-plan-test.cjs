@@ -73,6 +73,77 @@ assert.deepEqual(
   [0, 4],
 );
 assert.throws(() => schedule([{}, {}, {}], mock.slice(0, 2), 6, [30, 60, 60]));
+// Golden outputs captured from the pre-TypeScript CLI at aa0c384.
+const phrases = [
+  "月薪",
+  "8000元",
+  "年薪",
+  "96000元",
+  "跑外",
+  "卖",
+  "实实在在",
+  "节省开支",
+].map((text, i) => ({ text, start: i, end: i + 0.8 }));
+const pages = paginate(phrases, [], ["96000元"], new Set([2]));
+assert.deepEqual(pages, [
+  {
+    first: 0,
+    until: 2,
+    subtitle: { type: "body", text: "月薪8000元", start: 0, end: 1.8, hot: [] },
+  },
+  {
+    first: 2,
+    until: 4,
+    subtitle: {
+      type: "body",
+      text: "年薪96000元",
+      start: 2,
+      end: 3.8,
+      hot: ["96000元"],
+    },
+  },
+  {
+    first: 4,
+    until: 8,
+    subtitle: {
+      type: "body",
+      text: "跑外卖实实在在节省开支",
+      start: 4,
+      end: 7.8,
+      hot: [],
+    },
+  },
+]);
+assert.deepEqual(
+  schedule(
+    [
+      { type: "image", src: "1.jpg" },
+      { type: "micro", src: "2.mp4", unit: 2 },
+    ],
+    pages,
+    8,
+    [null, 150],
+  ),
+  [
+    { type: "image", src: "1.jpg", start: 0 },
+    { type: "micro", src: "2.mp4", start: 2 },
+  ],
+);
+assert.throws(
+  () => validate({ ...ep, scenes: [{ ...ep.scenes[0], motion: "auto" }] }),
+  { message: "scenes[0].motion 需 auto/off/in/out/pan，非零 fx 自带运镜" },
+);
+assert.equal(validate(ep), ep);
+assert.deepEqual(Object.keys(require("./validate.cjs")).sort(), [
+  "asset",
+  "fields",
+  "frame",
+  "validate",
+]);
+assert.deepEqual(Object.keys(require("./water-outro.cjs")).sort(), [
+  "waterAnchor",
+  "waterShot",
+]);
 // End-to-end fixture. Generated sine and unit times test binding only.
 const id = "test-" + crypto.randomUUID();
 const dir = "episodes/" + id;
