@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
+    "story": "node tools/story.cjs",
+    "story:test": "node tools/story-test.cjs",
     "studio": "remotion studio",
     "check": "tsc --noEmit",
     "dark": "remotion render DemoDark out/demo.mp4",

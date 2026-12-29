@@ -40,28 +40,7 @@ export function CognitionVideo({
   showRec,
   audioSrc,
 }: CognitionVideoProps) {
-  const [handle] = useState(() => delayRender("Noto Serif SC Black"));
-  useEffect(() => {
-    const face = new FontFace(
-      "Noto Serif SC Black",
-      `url("${staticFile("cognition/NotoSerifSC-Black.ttf")}")`,
-      { weight: "900" },
-    );
-    let active = true;
-    face
-      .load()
-      .then(() => {
-        if (active) {
-          document.fonts.add(face);
-          continueRender(handle);
-        }
-      })
-      .catch(cancelRender);
-    return () => {
-      active = false;
-      document.fonts.delete(face);
-    };
-  }, [handle]);
+  useSerif();
   return (
     <AbsoluteFill
       style={{ backgroundColor: COLORS.stageBg, overflow: "hidden" }}
@@ -92,4 +71,29 @@ export function CognitionVideo({
       <BrandMark brand={brand} />
     </AbsoluteFill>
   );
+}
+
+export function useSerif() {
+  const [handle] = useState(() => delayRender("Noto Serif SC Black"));
+  useEffect(() => {
+    const face = new FontFace(
+      "Noto Serif SC Black",
+      `url("${staticFile("cognition/NotoSerifSC-Black.ttf")}")`,
+      { weight: "900" },
+    );
+    let active = true;
+    face
+      .load()
+      .then(() => {
+        if (active) {
+          document.fonts.add(face);
+          continueRender(handle);
+        }
+      })
+      .catch(cancelRender);
+    return () => {
+      active = false;
+      document.fonts.delete(face);
+    };
+  }, [handle]);
 }

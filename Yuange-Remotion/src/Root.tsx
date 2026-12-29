@@ -1,3 +1,5 @@
+import { JsonStory, type Story } from "./cognition/JsonStory";
+import story from "../story.example.json";
 import { CognitionVideo, metadata } from "./cognition/CognitionVideo";
 import example from "./cognition/example-props.json";
 import type { CognitionVideoProps } from "./cognition/types";
@@ -9,6 +11,18 @@ import { defaults, gallery } from "./examples";
 export function Root() {
   return (
     <>
+      <Composition
+        id="JsonStory"
+        component={JsonStory}
+        width={1920}
+        height={1080}
+        fps={30}
+        durationInFrames={150}
+        defaultProps={{ story: story as Story }}
+        calculateMetadata={({ props }) => ({
+          durationInFrames: Math.round(props.story.durationInSeconds * 30),
+        })}
+      />
       <Composition
         id="CognitionVideo"
         component={CognitionVideo}

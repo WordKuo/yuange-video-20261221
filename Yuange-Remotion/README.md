@@ -1,5 +1,7 @@
 # 源哥搞AI · 竖屏视频组件库
 
+横屏认知类新集请看 [JSON 制作与交接指南](STORY.md) 和 [完整示例](story.example.json)。
+
 1080 × 1920 / 30 fps。Node 22 或更新版本。首次安装需要访问 npm，Remotion 首次导出可能安装浏览器。画面不依赖在线素材服务。Noto Sans SC 由 Fontsource 依赖本地提供，许可见依赖的 LICENSE。
 
 ## 预览和导出

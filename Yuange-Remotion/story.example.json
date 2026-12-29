@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "durationInSeconds": 5,
+  "scenes": [
+    { "start": 0, "type": "image", "src": "cognition/ep07-freeze/01.jpg" },
+    { "start": 2, "type": "micro", "src": "cognition/ep04/01-motion.mp4" },
+    {
+      "start": 4,
+      "type": "image",
+      "src": "cognition/ep07-freeze/02.jpg",
+      "motion": "off"
+    }
+  ],
+  "chapters": [
+    { "type": "chapter", "start": 0, "end": 3.5, "text": "第一章 留出余地" }
+  ],
+  "subtitles": [
+    {
+      "type": "body",
+      "start": 0,
+      "end": 1.7,
+      "text": "留一点现金",
+      "anim": "gold",
+      "hot": [{ "word": "现金", "color": "#42D6CE" }]
+    },
+    {
+      "type": "brush",
+      "start": 1.7,
+      "end": 3.5,
+      "text": "底气",
+      "brush": { "angle": -2 }
+    },
+    { "type": "body", "start": 3.7, "end": 5, "text": "从今天开始", "hot": [] }
+  ]
+}
