@@ -1,6 +1,6 @@
 {
-  "durationInSeconds": 68,
-  "audioSrc": "cognition/ep07-audio-water-tail68.mp3",
+  "durationInSeconds": 65,
+  "audioSrc": "cognition/ep07-audio-water-tail.mp3",
   "scenes": [
     {
       "image": "cognition/ep07-motion-original/01.mp4",
@@ -534,7 +534,7 @@
           }
         }
       ],
-      "freezeLastSeconds": 4,
+      "freezeLastSeconds": 1,
       "freezeImage": "cognition/ep07-freeze/13.jpg"
     }
   ]
