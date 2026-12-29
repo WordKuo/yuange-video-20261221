@@ -3,106 +3,78 @@
   "durationInSeconds": 306,
   "audioSrc": "cognition/ep08-audio-mix.mp3",
   "brand": "财富认知局",
-  "notice": "",
+  "notice": "本内容为个人观点，仅供参考 | 独立思考，理性判断",
   "showRec": true,
   "scenes": [
     {
       "start": 0.0,
-      "end": 15.65,
       "type": "micro",
-      "src": "cognition/ep08-motion/01.mp4",
-      "motion": "loop"
+      "src": "cognition/ep08-motion/01.mp4"
     },
     {
       "start": 15.65,
-      "end": 21.19,
       "type": "micro",
-      "src": "cognition/ep08-motion/02.mp4",
-      "motion": "loop"
+      "src": "cognition/ep08-motion/02.mp4"
     },
     {
       "start": 21.19,
-      "end": 37.86,
       "type": "micro",
-      "src": "cognition/ep08-motion/03.mp4",
-      "motion": "loop"
+      "src": "cognition/ep08-motion/03.mp4"
     },
     {
       "start": 37.86,
-      "end": 56.21,
       "type": "micro",
-      "src": "cognition/ep08-motion/04.mp4",
-      "motion": "loop"
+      "src": "cognition/ep08-motion/04.mp4"
     },
     {
       "start": 56.21,
-      "end": 80.0,
       "type": "micro",
-      "src": "cognition/ep08-motion/05.mp4",
-      "motion": "loop"
+      "src": "cognition/ep08-motion/05.mp4"
     },
     {
       "start": 80.0,
-      "end": 99.27,
       "type": "micro",
-      "src": "cognition/ep08-motion/06.mp4",
-      "motion": "loop"
+      "src": "cognition/ep08-motion/06.mp4"
     },
     {
       "start": 99.27,
-      "end": 123.59,
       "type": "micro",
-      "src": "cognition/ep08-motion/07.mp4",
-      "motion": "loop"
+      "src": "cognition/ep08-motion/07.mp4"
     },
     {
       "start": 123.59,
-      "end": 153.97,
       "type": "micro",
-      "src": "cognition/ep08-motion/08.mp4",
-      "motion": "loop"
+      "src": "cognition/ep08-motion/08.mp4"
     },
     {
       "start": 153.97,
-      "end": 175.24,
       "type": "micro",
-      "src": "cognition/ep08-motion/09.mp4",
-      "motion": "loop"
+      "src": "cognition/ep08-motion/09.mp4"
     },
     {
       "start": 175.24,
-      "end": 195.12,
       "type": "micro",
-      "src": "cognition/ep08-motion/10.mp4",
-      "motion": "loop"
+      "src": "cognition/ep08-motion/10.mp4"
     },
     {
       "start": 195.12,
-      "end": 215.55,
       "type": "micro",
-      "src": "cognition/ep08-motion/11.mp4",
-      "motion": "loop"
+      "src": "cognition/ep08-motion/11.mp4"
     },
     {
       "start": 215.55,
-      "end": 231.67,
       "type": "micro",
-      "src": "cognition/ep08-motion/12.mp4",
-      "motion": "loop"
+      "src": "cognition/ep08-motion/12.mp4"
     },
     {
       "start": 231.67,
-      "end": 243.27,
       "type": "micro",
-      "src": "cognition/ep08-motion/13.mp4",
-      "motion": "loop"
+      "src": "cognition/ep08-motion/13.mp4"
     },
     {
       "start": 243.27,
-      "end": 306,
       "type": "micro",
-      "src": "cognition/ep08-motion/14.mp4",
-      "motion": "loop"
+      "src": "cognition/ep08-motion/14.mp4"
     }
   ],
   "chapters": [
@@ -110,85 +82,85 @@
       "type": "chapter",
       "start": 0.0,
       "end": 15.65,
-      "text": "1"
+      "text": "第一章 算一笔账"
     },
     {
       "type": "chapter",
       "start": 15.65,
       "end": 21.19,
-      "text": "2"
+      "text": "第二章 第一层"
     },
     {
       "type": "chapter",
       "start": 21.19,
       "end": 37.86,
-      "text": "3"
+      "text": "第三章 第二层"
     },
     {
       "type": "chapter",
       "start": 37.86,
       "end": 56.21,
-      "text": "4"
+      "text": "第四章 第三层"
     },
     {
       "type": "chapter",
       "start": 56.21,
       "end": 80.0,
-      "text": "5"
+      "text": "第五章 第四层"
     },
     {
       "type": "chapter",
       "start": 80.0,
       "end": 99.27,
-      "text": "6"
+      "text": "第六章 卖时间"
     },
     {
       "type": "chapter",
       "start": 99.27,
       "end": 123.59,
-      "text": "7"
+      "text": "第七章 工资涨了"
     },
     {
       "type": "chapter",
       "start": 123.59,
       "end": 153.97,
-      "text": "8"
+      "text": "第八章 副业陷阱"
     },
     {
       "type": "chapter",
       "start": 153.97,
       "end": 175.24,
-      "text": "9"
+      "text": "第九章 杠杆"
     },
     {
       "type": "chapter",
       "start": 175.24,
       "end": 195.12,
-      "text": "10"
+      "text": "第十章 复利"
     },
     {
       "type": "chapter",
       "start": 195.12,
       "end": 215.55,
-      "text": "11"
+      "text": "第十一章 时间定价"
     },
     {
       "type": "chapter",
       "start": 215.55,
       "end": 231.67,
-      "text": "12"
+      "text": "第十二章 普通人路线"
     },
     {
       "type": "chapter",
       "start": 231.67,
       "end": 243.27,
-      "text": "13"
+      "text": "第十三章 年轻的本钱"
     },
     {
       "type": "chapter",
       "start": 243.27,
       "end": 306,
-      "text": "14"
+      "text": "第十四章 年轻的本钱"
     }
   ],
   "subtitles": [
@@ -196,8 +168,14 @@
       "type": "body",
       "start": 0.0,
       "text": "其实绝大多数普通人一年到头根本赚不到10万块",
-      "hot": [],
-      "end": 3.66
+      "hot": [
+        {
+          "word": "10万",
+          "color": "#42D6CE"
+        }
+      ],
+      "end": 3.66,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -217,8 +195,14 @@
       "type": "body",
       "start": 6.76,
       "text": "月薪8000元",
-      "hot": [],
-      "end": 7.7
+      "hot": [
+        {
+          "word": "8000",
+          "color": "#FFD23F"
+        }
+      ],
+      "end": 7.7,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -231,22 +215,40 @@
       "type": "body",
       "start": 10.31,
       "text": "可就算月月拿满",
-      "hot": [],
-      "end": 11.46
+      "hot": [
+        {
+          "word": "月",
+          "color": "#FF6B6B"
+        }
+      ],
+      "end": 11.46,
+      "anim": "gold"
     },
     {
       "type": "body",
       "start": 11.46,
       "text": "一年满打满算也就96000",
-      "hot": [],
-      "end": 13.79
+      "hot": [
+        {
+          "word": "96000",
+          "color": "#7CFC98"
+        }
+      ],
+      "end": 13.79,
+      "anim": "gold"
     },
     {
       "type": "body",
       "start": 13.79,
       "text": "连10万元的门槛都够不着",
-      "hot": [],
-      "end": 15.65
+      "hot": [
+        {
+          "word": "10万",
+          "color": "#C792EA"
+        }
+      ],
+      "end": 15.65,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -259,8 +261,18 @@
       "type": "body",
       "start": 16.42,
       "text": "大部分人的薪资水平在3000-5000元之间",
-      "hot": [],
-      "end": 19.62
+      "hot": [
+        {
+          "word": "3000",
+          "color": "#FF9F43"
+        },
+        {
+          "word": "5000",
+          "color": "#4DA3FF"
+        }
+      ],
+      "end": 19.62,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -280,15 +292,27 @@
       "type": "body",
       "start": 23.24,
       "text": "他今年整整30岁",
-      "hot": [],
-      "end": 24.66
+      "hot": [
+        {
+          "word": "30",
+          "color": "#FF7EB6"
+        }
+      ],
+      "end": 24.66,
+      "anim": "gold"
     },
     {
       "type": "body",
       "start": 24.66,
       "text": "手里存款只有2万元",
-      "hot": [],
-      "end": 26.3
+      "hot": [
+        {
+          "word": "2万",
+          "color": "#42D6CE"
+        }
+      ],
+      "end": 26.3,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -308,8 +332,18 @@
       "type": "body",
       "start": 30.52,
       "text": "能在30岁存下2万元存款",
-      "hot": [],
-      "end": 33.01
+      "hot": [
+        {
+          "word": "30",
+          "color": "#FFD23F"
+        },
+        {
+          "word": "2万",
+          "color": "#FF6B6B"
+        }
+      ],
+      "end": 33.01,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -357,8 +391,14 @@
       "type": "body",
       "start": 43.7,
       "text": "年收入百万轻轻松松",
-      "hot": [],
-      "end": 45.62
+      "hot": [
+        {
+          "word": "年",
+          "color": "#7CFC98"
+        }
+      ],
+      "end": 45.62,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -427,8 +467,14 @@
       "type": "body",
       "start": 60.46,
       "text": "很多连下个月的信用卡账单",
-      "hot": [],
-      "end": 62.38
+      "hot": [
+        {
+          "word": "月",
+          "color": "#C792EA"
+        }
+      ],
+      "end": 62.38,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -455,15 +501,27 @@
       "type": "body",
       "start": 67.2,
       "text": "虽说月收入不菲",
-      "hot": [],
-      "end": 68.34
+      "hot": [
+        {
+          "word": "月",
+          "color": "#FF9F43"
+        }
+      ],
+      "end": 68.34,
+      "anim": "gold"
     },
     {
       "type": "body",
       "start": 68.34,
       "text": "却始终存不下一分钱",
-      "hot": [],
-      "end": 69.91
+      "hot": [
+        {
+          "word": "存",
+          "color": "#4DA3FF"
+        }
+      ],
+      "end": 69.91,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -504,8 +562,14 @@
       "type": "body",
       "start": 75.91,
       "text": "连2万元应急钱都拿不出来",
-      "hot": [],
-      "end": 77.91
+      "hot": [
+        {
+          "word": "2万",
+          "color": "#FF7EB6"
+        }
+      ],
+      "end": 77.91,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -546,22 +610,40 @@
       "type": "body",
       "start": 87.9,
       "text": "逢年过节还要孝顺长辈",
-      "hot": [],
-      "end": 89.73
+      "hot": [
+        {
+          "word": "年",
+          "color": "#42D6CE"
+        }
+      ],
+      "end": 89.73,
+      "anim": "gold"
     },
     {
       "type": "body",
       "start": 89.73,
       "text": "处处都要花钱",
-      "hot": [],
-      "end": 90.86
+      "hot": [
+        {
+          "word": "钱",
+          "color": "#FFD23F"
+        }
+      ],
+      "end": 90.86,
+      "anim": "gold"
     },
     {
       "type": "body",
       "start": 90.86,
       "text": "工资刚发到手里",
-      "hot": [],
-      "end": 91.97
+      "hot": [
+        {
+          "word": "工资",
+          "color": "#FF6B6B"
+        }
+      ],
+      "end": 91.97,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -588,8 +670,14 @@
       "type": "body",
       "start": 97.13,
       "text": "到头来手里剩不下多少余钱",
-      "hot": [],
-      "end": 99.27
+      "hot": [
+        {
+          "word": "钱",
+          "color": "#7CFC98"
+        }
+      ],
+      "end": 99.27,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -602,8 +690,14 @@
       "type": "body",
       "start": 101.01,
       "text": "普通人一年能稳稳存下5万元",
-      "hot": [],
-      "end": 103.51
+      "hot": [
+        {
+          "word": "5万",
+          "color": "#C792EA"
+        }
+      ],
+      "end": 103.51,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -616,8 +710,14 @@
       "type": "body",
       "start": 104.66,
       "text": "别觉得5万元微不足道",
-      "hot": [],
-      "end": 106.4
+      "hot": [
+        {
+          "word": "5万",
+          "color": "#FF9F43"
+        }
+      ],
+      "end": 106.4,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -630,15 +730,27 @@
       "type": "body",
       "start": 107.11,
       "text": "每个月至少要存4千出头",
-      "hot": [],
-      "end": 109.02
+      "hot": [
+        {
+          "word": "4千",
+          "color": "#4DA3FF"
+        }
+      ],
+      "end": 109.02,
+      "anim": "gold"
     },
     {
       "type": "body",
       "start": 109.02,
       "text": "月薪5000的人想做到这点",
-      "hot": [],
-      "end": 111.01
+      "hot": [
+        {
+          "word": "5000",
+          "color": "#FF7EB6"
+        }
+      ],
+      "end": 111.01,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -651,15 +763,27 @@
       "type": "body",
       "start": 112.93,
       "text": "就算月薪8000",
-      "hot": [],
-      "end": 114.07
+      "hot": [
+        {
+          "word": "8000",
+          "color": "#42D6CE"
+        }
+      ],
+      "end": 114.07,
+      "anim": "gold"
     },
     {
       "type": "body",
       "start": 114.07,
       "text": "想要每月稳定存下这笔钱",
-      "hot": [],
-      "end": 115.88
+      "hot": [
+        {
+          "word": "存",
+          "color": "#FFD23F"
+        }
+      ],
+      "end": 115.88,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -672,8 +796,14 @@
       "type": "body",
       "start": 118.04,
       "text": "说到底存钱从来不是靠赚得多",
-      "hot": [],
-      "end": 120.45
+      "hot": [
+        {
+          "word": "存",
+          "color": "#FF6B6B"
+        }
+      ],
+      "end": 120.45,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -686,15 +816,27 @@
       "type": "body",
       "start": 122.06,
       "text": "我认识一对年轻夫妻",
-      "hot": [],
-      "end": 123.59
+      "hot": [
+        {
+          "word": "年",
+          "color": "#7CFC98"
+        }
+      ],
+      "end": 123.59,
+      "anim": "gold"
     },
     {
       "type": "body",
       "start": 123.59,
       "text": "两人每月总收入15000元",
-      "hot": [],
-      "end": 125.82
+      "hot": [
+        {
+          "word": "15000",
+          "color": "#C792EA"
+        }
+      ],
+      "end": 125.82,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -707,29 +849,53 @@
       "type": "body",
       "start": 127.7,
       "text": "可打拼三年",
-      "hot": [],
-      "end": 128.66
+      "hot": [
+        {
+          "word": "年",
+          "color": "#FF9F43"
+        }
+      ],
+      "end": 128.66,
+      "anim": "gold"
     },
     {
       "type": "body",
       "start": 128.66,
       "text": "手里存款还不到3万元",
-      "hot": [],
-      "end": 130.5
+      "hot": [
+        {
+          "word": "3万",
+          "color": "#4DA3FF"
+        }
+      ],
+      "end": 130.5,
+      "anim": "gold"
     },
     {
       "type": "body",
       "start": 130.5,
       "text": "平日里大手大脚花钱",
-      "hot": [],
-      "end": 132.25
+      "hot": [
+        {
+          "word": "钱",
+          "color": "#FF7EB6"
+        }
+      ],
+      "end": 132.25,
+      "anim": "gold"
     },
     {
       "type": "body",
       "start": 132.25,
       "text": "钱不知不觉就花光了",
-      "hot": [],
-      "end": 133.88
+      "hot": [
+        {
+          "word": "钱",
+          "color": "#42D6CE"
+        }
+      ],
+      "end": 133.88,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -749,8 +915,14 @@
       "type": "body",
       "start": 137.47,
       "text": "短短三个月就摸清了花销漏洞",
-      "hot": [],
-      "end": 139.71
+      "hot": [
+        {
+          "word": "月",
+          "color": "#FFD23F"
+        }
+      ],
+      "end": 139.71,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -763,8 +935,14 @@
       "type": "body",
       "start": 140.8,
       "text": "每月轻轻松松花掉1000多元",
-      "hot": [],
-      "end": 142.9
+      "hot": [
+        {
+          "word": "1000",
+          "color": "#FF6B6B"
+        }
+      ],
+      "end": 142.9,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -777,8 +955,14 @@
       "type": "body",
       "start": 144.91,
       "text": "每月又是一两千元",
-      "hot": [],
-      "end": 146.26
+      "hot": [
+        {
+          "word": "月",
+          "color": "#7CFC98"
+        }
+      ],
+      "end": 146.26,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -798,15 +982,27 @@
       "type": "body",
       "start": 149.52,
       "text": "零零散散全是不起眼的小钱",
-      "hot": [],
-      "end": 151.65
+      "hot": [
+        {
+          "word": "钱",
+          "color": "#C792EA"
+        }
+      ],
+      "end": 151.65,
+      "anim": "gold"
     },
     {
       "type": "body",
       "start": 151.65,
       "text": "日积月累却是一笔不小的数目",
-      "hot": [],
-      "end": 153.97
+      "hot": [
+        {
+          "word": "月",
+          "color": "#FF9F43"
+        }
+      ],
+      "end": 153.97,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -819,8 +1015,14 @@
       "type": "body",
       "start": 156.36,
       "text": "每月收入最高也就7000元",
-      "hot": [],
-      "end": 158.11
+      "hot": [
+        {
+          "word": "7000",
+          "color": "#4DA3FF"
+        }
+      ],
+      "end": 158.11,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -833,8 +1035,14 @@
       "type": "body",
       "start": 159.67,
       "text": "每天固定存下50元",
-      "hot": [],
-      "end": 161.3
+      "hot": [
+        {
+          "word": "50",
+          "color": "#FF7EB6"
+        }
+      ],
+      "end": 161.3,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -854,22 +1062,40 @@
       "type": "body",
       "start": 163.68,
       "text": "一年就能攒下不少",
-      "hot": [],
-      "end": 165.21
+      "hot": [
+        {
+          "word": "年",
+          "color": "#42D6CE"
+        }
+      ],
+      "end": 165.21,
+      "anim": "gold"
     },
     {
       "type": "body",
       "start": 165.21,
       "text": "再加上年终结余",
-      "hot": [],
-      "end": 166.44
+      "hot": [
+        {
+          "word": "年",
+          "color": "#FFD23F"
+        }
+      ],
+      "end": 166.44,
+      "anim": "gold"
     },
     {
       "type": "body",
       "start": 166.44,
       "text": "一年稳稳存下3万多元",
-      "hot": [],
-      "end": 168.32
+      "hot": [
+        {
+          "word": "3万",
+          "color": "#FF6B6B"
+        }
+      ],
+      "end": 168.32,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -896,8 +1122,14 @@
       "type": "body",
       "start": 171.93,
       "text": "唯有存进兜里的钱",
-      "hot": [],
-      "end": 173.34
+      "hot": [
+        {
+          "word": "存",
+          "color": "#7CFC98"
+        }
+      ],
+      "end": 173.34,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -910,8 +1142,14 @@
       "type": "body",
       "start": 175.24,
       "text": "我们并非倡导一味省钱",
-      "hot": [],
-      "end": 176.91
+      "hot": [
+        {
+          "word": "钱",
+          "color": "#C792EA"
+        }
+      ],
+      "end": 176.91,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -924,8 +1162,14 @@
       "type": "body",
       "start": 177.66,
       "text": "而是要学会把钱花在实处",
-      "hot": [],
-      "end": 179.83
+      "hot": [
+        {
+          "word": "钱",
+          "color": "#FF9F43"
+        }
+      ],
+      "end": 179.83,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -994,8 +1238,14 @@
       "type": "body",
       "start": 195.98,
       "text": "特指那些每月工资到手",
-      "hot": [],
-      "end": 197.72
+      "hot": [
+        {
+          "word": "工资",
+          "color": "#4DA3FF"
+        }
+      ],
+      "end": 197.72,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -1043,15 +1293,27 @@
       "type": "body",
       "start": 208.86,
       "text": "父母日渐年迈",
-      "hot": [],
-      "end": 209.96
+      "hot": [
+        {
+          "word": "年",
+          "color": "#FF7EB6"
+        }
+      ],
+      "end": 209.96,
+      "anim": "gold"
     },
     {
       "type": "body",
       "start": 209.96,
       "text": "家人随时可能需要用钱",
-      "hot": [],
-      "end": 211.65
+      "hot": [
+        {
+          "word": "钱",
+          "color": "#42D6CE"
+        }
+      ],
+      "end": 211.65,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -1064,8 +1326,14 @@
       "type": "body",
       "start": 213.22,
       "text": "手里有存款",
-      "hot": [],
-      "end": 214.17
+      "hot": [
+        {
+          "word": "存",
+          "color": "#FFD23F"
+        }
+      ],
+      "end": 214.17,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -1092,8 +1360,14 @@
       "type": "body",
       "start": 218.34,
       "text": "都比不上实实在在的存款靠谱",
-      "hot": [],
-      "end": 220.62
+      "hot": [
+        {
+          "word": "存",
+          "color": "#FF6B6B"
+        }
+      ],
+      "end": 220.62,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -1106,15 +1380,27 @@
       "type": "body",
       "start": 222.9,
       "text": "真心劝诫每一个努力生活的普通人",
-      "hot": [],
-      "end": 225.44
+      "hot": [
+        {
+          "word": "普通人",
+          "color": "#7CFC98"
+        }
+      ],
+      "end": 225.44,
+      "anim": "gold"
     },
     {
       "type": "body",
       "start": 225.44,
       "text": "认真踏实赚钱",
-      "hot": [],
-      "end": 226.52
+      "hot": [
+        {
+          "word": "赚",
+          "color": "#C792EA"
+        }
+      ],
+      "end": 226.52,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -1176,22 +1462,40 @@
       "type": "body",
       "start": 241.03,
       "text": "往往是普通人承担不起的压力",
-      "hot": [],
-      "end": 243.27
+      "hot": [
+        {
+          "word": "普通人",
+          "color": "#FF9F43"
+        }
+      ],
+      "end": 243.27,
+      "anim": "gold"
     },
     {
       "type": "body",
       "start": 243.27,
       "text": "我年轻的时候也曾误入消费误区",
-      "hot": [],
-      "end": 245.59
+      "hot": [
+        {
+          "word": "年",
+          "color": "#4DA3FF"
+        }
+      ],
+      "end": 245.59,
+      "anim": "gold"
     },
     {
       "type": "body",
       "start": 245.59,
       "text": "刚步入职场赚到工资",
-      "hot": [],
-      "end": 247.43
+      "hot": [
+        {
+          "word": "工资",
+          "color": "#FF7EB6"
+        }
+      ],
+      "end": 247.43,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -1225,15 +1529,27 @@
       "type": "body",
       "start": 253.49,
       "text": "直到家里突发急事 急需用钱",
-      "hot": [],
-      "end": 255.73
+      "hot": [
+        {
+          "word": "钱",
+          "color": "#42D6CE"
+        }
+      ],
+      "end": 255.73,
+      "anim": "gold"
     },
     {
       "type": "body",
       "start": 255.73,
       "text": "我翻遍所有账户都凑不起钱款",
-      "hot": [],
-      "end": 258.07
+      "hot": [
+        {
+          "word": "钱",
+          "color": "#FFD23F"
+        }
+      ],
+      "end": 258.07,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -1351,8 +1667,14 @@
       "type": "body",
       "start": 285.68,
       "text": "在好好存钱之余",
-      "hot": [],
-      "end": 287.04
+      "hot": [
+        {
+          "word": "存",
+          "color": "#FF6B6B"
+        }
+      ],
+      "end": 287.04,
+      "anim": "gold"
     },
     {
       "type": "body",
@@ -1372,29 +1694,53 @@
       "type": "body",
       "start": 290.13,
       "text": "日积月累就能实现自我蜕变",
-      "hot": [],
-      "end": 292.37
+      "hot": [
+        {
+          "word": "月",
+          "color": "#7CFC98"
+        }
+      ],
+      "end": 292.37,
+      "anim": "gold"
     },
     {
       "type": "body",
       "start": 292.37,
       "text": "今年余下的时间还很充足",
-      "hot": [],
-      "end": 294.45
+      "hot": [
+        {
+          "word": "时间",
+          "color": "#C792EA"
+        }
+      ],
+      "end": 294.45,
+      "anim": "gold"
     },
     {
       "type": "body",
       "start": 294.45,
       "text": "从现在开始改掉乱花钱的习惯",
-      "hot": [],
-      "end": 296.8
+      "hot": [
+        {
+          "word": "钱",
+          "color": "#FF9F43"
+        }
+      ],
+      "end": 296.8,
+      "anim": "gold"
     },
     {
       "type": "body",
       "start": 296.8,
       "text": "合理存钱",
-      "hot": [],
-      "end": 297.57
+      "hot": [
+        {
+          "word": "存",
+          "color": "#4DA3FF"
+        }
+      ],
+      "end": 297.57,
+      "anim": "gold"
     },
     {
       "type": "body",
