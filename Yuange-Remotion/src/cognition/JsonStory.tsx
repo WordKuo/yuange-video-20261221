@@ -16,6 +16,7 @@ import type {
 } from "./types";
 import { useSerif } from "./CognitionVideo";
 import { CenterSubtitle } from "./CenterSubtitle";
+import { GlassLayers } from "./GlassSlideIn";
 import { ChapterScene } from "./ChapterScene";
 import { BrandMark } from "./BrandMark";
 import { Notice } from "./Notice";
@@ -24,10 +25,11 @@ import { filmShade, serif, COLORS, fps } from "./theme";
 
 type Timed = { start: number; end: number; text: string };
 type Motion = "auto" | "in" | "out" | "off" | "pan";
+type VideoShot = { type: "micro" | "video"; volume?: number };
 type Shot = { start: number; src: string } & (
-  | { type: "image"; fx?: 0; motion?: Motion }
+  | (({ type: "image" } | VideoShot) & { fx?: 0; motion?: Motion })
   | { type: "image"; fx: Exclude<FxKind, 0>; motion?: never }
-  | { type: "micro" | "video"; volume?: number; motion?: Motion; fx?: never }
+  | (VideoShot & { fx: 1 | 2 | 3 | 5; motion?: never })
 );
 export type Story = {
   version: 1;
@@ -57,11 +59,10 @@ export function ShotLayer({
   length: number;
 }) {
   const f = useCurrentFrame();
-  if (s.fx)
+  if (s.type === "image" && s.fx)
     return (
       <ChapterScene
         scene={{ image: s.src, start: s.start, fx: s.fx, cues: [] }}
-        sceneStart={s.start}
         sceneIndex={index}
         durationInFrames={length}
       />
@@ -92,27 +93,32 @@ export function ShotLayer({
       ")",
   } as const;
   const live = s.hold ?? length;
+  const renderLayer = (css: React.CSSProperties, layer: "front" | "back") => {
+    if (s.type === "image") return <Img src={staticFile(s.src)} style={css} />;
+    // Only one audible layer. The local shot clock keeps running across the tail.
+    const volume = layer === "front" ? (s.volume ?? 0) : 0;
+    if (f >= live)
+      return s.tail ? <Img src={staticFile(s.tail)} style={css} /> : null;
+    return (
+      <Sequence durationInFrames={live}>
+        <OffthreadVideo
+          src={staticFile(s.src)}
+          muted={!volume}
+          volume={volume}
+          playbackRate={1}
+          style={css}
+        />
+      </Sequence>
+    );
+  };
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
-      {s.type === "image" ? (
-        <Img src={staticFile(s.src)} style={style} />
+      {s.fx ? (
+        <GlassLayers fx={s.fx} sceneIndex={index} sceneDuration={length / fps}>
+          {renderLayer}
+        </GlassLayers>
       ) : (
-        <>
-          {live > 0 && (
-            <Sequence durationInFrames={live}>
-              <OffthreadVideo
-                src={staticFile(s.src)}
-                muted={!s.volume}
-                volume={s.volume ?? 0}
-                playbackRate={1}
-                style={style}
-              />
-            </Sequence>
-          )}
-          {s.tail && f >= live && (
-            <Img src={staticFile(s.tail)} style={style} />
-          )}
-        </>
+        renderLayer(style, "front")
       )}
       <AbsoluteFill style={{ background: filmShade }} />
     </AbsoluteFill>

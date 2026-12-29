@@ -184,7 +184,7 @@ function inspect(d, reference, cuts, tmp, previous, alignment) {
           reference,
           cuts,
           d.durationInSeconds,
-          d.scenes.map((s) => [s.start, s.src]),
+          d.scenes.map((s) => [s.start, s.src, s.fx]),
           d.subtitles.map((s) => s.text),
         ]),
       );

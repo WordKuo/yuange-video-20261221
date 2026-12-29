@@ -96,9 +96,10 @@ function validate(d) {
         }
         if ("fx" in x)
           check(
-            image && [0, 1, 2, 3, 5, 6, 7, 8].includes(x.fx),
+            [0, 1, 2, 3, 5].includes(x.fx) ||
+              (image && [6, 7, 8].includes(x.fx)),
             p + ".fx",
-            "只支持图片转场 0/1/2/3/5/6/7/8",
+            "支持转场 0/1/2/3/5，图片另支持 6/7/8",
           );
         if ("motion" in x)
           check(
@@ -187,4 +188,4 @@ function validate(d) {
   }
   return d;
 }
-module.exports = { validate, frame };
+module.exports = { validate, frame, asset, fields };

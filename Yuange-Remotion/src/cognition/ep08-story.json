@@ -9,7 +9,8 @@
     {
       "start": 0,
       "type": "micro",
-      "src": "cognition/ep08-motion/01.mp4"
+      "src": "cognition/ep08-motion/01.mp4",
+      "fx": 1
     },
     {
       "start": 15.65,

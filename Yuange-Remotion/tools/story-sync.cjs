@@ -22,7 +22,7 @@ function sync(d, a, audio) {
       "核对最终混音和时间轴",
     );
   if (
-    !["tts", "forced"].includes(a.source) ||
+    !["tts", "forced", "asr"].includes(a.source) ||
     !Array.isArray(a.units) ||
     !a.units.length
   )
@@ -30,6 +30,17 @@ function sync(d, a, audio) {
       "ALIGNMENT_INVALID",
       "缺少可信来源或 units",
       "使用 TTS 或实际对齐结果",
+    );
+  // Recognition peaks are useful for drift diagnosis, never a license to retime.
+  const review = a.source === "asr";
+  if (review)
+    problems.push(
+      issue(
+        "ASR_REVIEW",
+        "alignment",
+        "仅有机器识别时间，不能认定精确边界",
+        "复听或补齐真实对齐后再校时",
+      ),
     );
   const groups = new Map();
   let last = -1,
@@ -160,14 +171,18 @@ function sync(d, a, audio) {
       ),
     );
   return {
-    status: problems.length ? "mismatch" : "verified",
+    status: review ? "unverified" : problems.length ? "mismatch" : "verified",
     source: a.source,
     tolerance,
     rows,
     median,
     drift,
-    narrationEnd: end,
-    postNarrationSeconds: round(d.durationInSeconds - end),
+    ...(review
+      ? { lastDetection: end }
+      : {
+          narrationEnd: end,
+          postNarrationSeconds: round(d.durationInSeconds - end),
+        }),
     issues: problems,
   };
 }

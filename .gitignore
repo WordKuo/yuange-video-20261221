@@ -9,6 +9,7 @@ mix.wav
 
 # Private episode inputs
 /Yuange-Remotion/public/episodes/
+/Yuange-Remotion/episodes/
 /Yuange-Remotion/horizontal/*.local.json
 
 # Temporary story preflight frames and test media

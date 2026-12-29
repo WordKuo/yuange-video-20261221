@@ -1,9 +1,6 @@
-import { useMemo } from "react";
 import { Freeze, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { GlassSlideIn, Media } from "./GlassSlideIn";
 import { GlassSplitIn } from "./GlassSplitIn";
-import { CenterSubtitle } from "./CenterSubtitle";
-import { paginate } from "./pagination";
 import type { Scene } from "./types";
 import { fps, filmShade } from "./theme";
 export const rotation = [1, 2, 3, 5] as const; // 默认轮换不变；fx6/7/8 开头特效需在 scene.fx 显式指定
@@ -19,7 +16,6 @@ function StaticFull({
   image: string;
   motionFrames?: number;
   sceneIndex: number;
-  sceneDuration: number;
 }) {
   const u = useCurrentFrame() / useVideoConfig().fps;
   const travel = (u * 0.08) / 15;
@@ -35,48 +31,45 @@ function StaticFull({
   } as const;
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
-      <Media src={staticFile(image)} style={style} motionFrames={motionFrames} />
+      <Media
+        src={staticFile(image)}
+        style={style}
+        motionFrames={motionFrames}
+      />
     </div>
   );
 }
 export function ChapterScene({
   scene,
   sceneIndex,
-  sceneStart,
   durationInFrames,
-  nextStart,
-  duration = sceneStart + durationInFrames / fps,
 }: {
   scene: Scene;
   sceneIndex: number;
-  sceneStart: number;
   durationInFrames: number;
-  nextStart?: number;
-  duration?: number;
 }) {
   const frame = useCurrentFrame();
   const last = (scene.motionFrames ?? durationInFrames) - 1;
-  const pages = useMemo(
-    () => paginate(scene, nextStart, duration),
-    [scene, nextStart, duration],
-  );
   return (
     <>
       <Freeze frame={last} active={frame > last}>
-      {(() => {
-        const fx = scene.fx ?? rotation[sceneIndex % rotation.length];
-        const kb = { motionFrames: scene.motionFrames, sceneIndex, sceneDuration: durationInFrames / fps };
-        return fx === 0 ? (
-          <StaticFull image={scene.image} {...kb} />
-        ) : fx >= 6 ? (
-          <GlassSplitIn image={scene.image} fx={fx as 6 | 7 | 8} {...kb} />
-        ) : (
-          <GlassSlideIn image={scene.image} fx={fx} {...kb} />
-        );
-      })()}
+        {(() => {
+          const fx = scene.fx ?? rotation[sceneIndex % rotation.length];
+          const kb = {
+            motionFrames: scene.motionFrames,
+            sceneIndex,
+            sceneDuration: durationInFrames / fps,
+          };
+          return fx === 0 ? (
+            <StaticFull image={scene.image} {...kb} />
+          ) : fx >= 6 ? (
+            <GlassSplitIn image={scene.image} fx={fx as 6 | 7 | 8} {...kb} />
+          ) : (
+            <GlassSlideIn image={scene.image} fx={fx} {...kb} />
+          );
+        })()}
       </Freeze>
       <div style={{ position: "absolute", inset: 0, background: filmShade }} />
-      
     </>
   );
 }

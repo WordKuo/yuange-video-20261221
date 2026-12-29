@@ -17,6 +17,83 @@ npm run story -- render story.example.json out/story.mp4
 
 [可执行校验器](tools/validate.cjs) 的 validate(data) 负责结构与时间，返回原对象或抛错。[命令入口](tools/story.cjs) 的 prepare 再读实际文件，按需生成尾帧并包装成 {story: …} 传入 [Story 类型及组件](src/cognition/JsonStory.tsx)。check 与 render 共用预检，失败返回非零退出码，先修提示中的数组下标或文件再重跑。不要自行填写 hold、tail、motionFrames 或绕开命令直接传原 JSON 给 Remotion。临时文件随命令退出清理。
 
+## 首镜和低成本验收
+
+EP08 原版首镜设置了 `fx: 1`。第一份 Story 在转换时丢了这个字段，当时校验器也只接收图片转场。迁移时保留旧场景明确设置的 fx。下面是已恢复的首镜。
+
+```json
+{"start":0,"type":"micro","src":"cognition/ep08-motion/01.mp4","fx":1}
+```
+
+- fx 控制画面入场，anim 控制字幕入场，motion 控制无转场镜头的运镜。三者不能互相替代。省略 fx 继续使用全屏，已有无转场镜头不受影响。
+- 首镜前景从右侧进入，背景从左侧进入，约 0.9 秒停稳，通常在 2.4–3.3 秒展开。视频前后层共用原速和同一尾帧，只有前景可播放源声。不要给非零 fx 另加 motion。
+- 质检时传原始快照。快照明确设置了 fx 时，遗漏或变更会报 FX_DRIFT。原本显式 0 和新配置省略 fx 视为一致。
+
+```sh
+npm run story -- preview src/cognition/ep08-story.json out/intro.mp4 0 6
+npm run story -- preview src/cognition/ep08-story.json out/closing.mp4 303 8
+```
+
+preview 后依次为配置、输出、起点秒和时长秒，默认从 0 秒取 4 秒，最多 30 秒。输出 480×270、30 fps 的 MP4 和同名 JPG 抽帧表（最多 12 张，先左后右）。已有输出请换文件名。使用正式入口的全片时钟和动画，只有选区内镜头需要解码。片段通过不代表整集通过，正式出片前仍要运行完整 QA。
+
+## 新集从旁白生成时间轴
+
+已完成的 v1 JSON 可以直接沿用。新集可先用以下命令创建目录，再将旁白工具的真实输出接入。没有联网合成或收费调用。
+
+```sh
+npm run story:plan -- init ep09
+# 准备好下方两个文件以及素材后执行
+npm run story:plan -- build ep09
+```
+
+|位置|内容|
+|---|---|
+|episodes/ep09/plan.json|确认过的原稿和镜头顺序。init 默认首镜 fx 为 1，重复初始化不会覆盖文件|
+|episodes/ep09/speech.json|最终音轨对应的真实字、词或短语时间戳。build 自动生成字幕下标，无需填 cue|
+|public/episodes/ep09/|媒体文件，JSON 路径仍从 public 内开始|
+|out/ep09/build-随机串/|每次新建。story.json 可预览，alignment.json 供 QA，reference.json 固化原稿与本次镜头计划，timeline.json 列出实际可播帧数及定格风险|
+
+项目输入、素材和输出默认不提交。交接时一并移交。已有批准的分镜仍应使用独立原始快照做 QA，自动生成的 reference.json 只能核对生成后发生的更改。
+
+plan.json 示例
+
+```json
+{
+  "text": "月薪8000元，年薪96000元，低于10万门槛。",
+  "audioSrc": "episodes/ep09/voice.wav",
+  "durationInSeconds": 11,
+  "protect": ["月薪", "年薪"],
+  "hot": [{"word":"10万","color":"#FFD23F"}],
+  "scenes": [
+    {"type":"micro","src":"episodes/ep09/01.mp4","fx":1},
+    {"type":"image","src":"episodes/ep09/02.jpg","unit":2}
+  ],
+  "tail": {"start":6,"type":"video","src":"episodes/ep09/water.mp4"},
+  "chapters": []
+}
+```
+
+speech.json 示例。以下时间只说明格式，不能直接用于其他配音。
+
+```json
+{
+  "source":"tts",
+  "audioSha256":"替换为最终混音的 SHA256",
+  "units":[
+    {"start":0.2,"end":1.4,"text":"月薪8000元"},
+    {"start":1.6,"end":3.5,"text":"年薪96000元"},
+    {"start":4,"end":5.9,"text":"低于10万门槛"}
+  ]
+}
+```
+
+- 必填 text、audioSrc、scenes 和独立 speech.json。使用 tts 或 forced，绝对秒数须包含混音偏移。可用 `sha256sum public/episodes/ep09/voice.wav` 获取音轨指纹。不得复制字幕导出的 SRT 充当实际配音时间。音频指纹或原稿不匹配即停止，不能为了让它通过而把 10 万改成 96000。
+- 自动正文只在真实单元之间断开，结合中文分词、标点、停顿和长度选择边界。数字、常用量词、外卖、燃气、实实在在、protect 列表和 hot 词受保护。不要在数字内加空白。超过 12 字且无法安全拆分时补更细时间戳。小数或数字间的冒号在旧版会被隐藏，自动生成会要求人工确认。需要毛笔字或特殊动画时编辑本次生成的 story.json，沿用下文规则和原文。
+- scenes 只填 type、src 和可选 fx、motion、volume、unit，不填 start。unit 为首个语音单元的零基下标，用来钉住转折点，首幕从 0 秒开始。没指定的切点按同一锚点区间内的实测视频帧数和图片权重（每张 150 帧）分配，取相邻字幕边界，不重排、不删镜、不改变语速。边界不足时指定更多有效 unit 或补细时间戳。
+- durationInSeconds 默认取音轨时长按帧取整。可选 tail 是单独的一幕，必须给 start，不能与旁白重叠。chapters、brand、notice、showRec 可沿用。超过 3 秒的定格提示 LONG_HOLD，非零 fx 短于 3.3 秒提示 SHORT_FX。检查 build 打印的 QA 命令和预览，人工确认后再渲染。
+
+回归命令为 `npm run story:plan:test` 和 `npm run story:test -- --render --glass`。后者使用合成短片核对源声没有叠加，并检查延帧期间的字幕与音轨。
+
 ## 时间和字段
 
 全片用绝对秒数，可带小数。边界统一 Math.round(秒 × 30)，含起帧、不含结束帧。按实际配音时间戳切句，禁止平均分时间。每轨按起点升序，每段至少一帧，不越界、不同轨可以重叠。同轨允许首尾相接。字幕和章节可留空档、跨镜头，到 end 自动消失。未知字段、互斥字段、null 和类型错误会被拒绝。
@@ -47,7 +124,7 @@ npm run story -- render story.example.json out/story.mp4
 
 可选 motion 适用于所有无转场场景。auto 默认按幕序奇数先推近、偶数先拉远，1 至 1.08 倍，每 15 秒折返。in 或 out 在整幕走完一次 1 到 1.08 倍或反向。pan 固定 1.04 倍，水平从 −16 到 +16 px。off 固定 1 倍。
 
-可选数字 fx 只给 image，默认 0 全屏。非零时不要写 motion，沿用玻璃组件自带缩放与展开。1 从右滑入、2 从左滑入、3 从下滑入、5 透视旋入，适合换章。6 左右拼合、7 四角拼图、8 六条百叶翻入，适合开场。没有 4。入场约 0.9 秒，前景通常在 2.4–3.3 秒铺满，短幕会提前展开，建议留满 3.5 秒。快速切句时保留 0。
+可选数字 fx 默认 0 全屏。image、micro、video 均可用 0、1、2、3、5。非零时不要写 motion，沿用玻璃组件自带缩放与展开。1 从右滑入、2 从左滑入、3 从下滑入、5 透视旋入，适合换章。仅 image 另支持 6 左右拼合、7 四角拼图、8 六条百叶翻入，适合开场。没有 4。入场约 0.9 秒，前景通常在 2.4–3.3 秒铺满，短幕会提前展开，建议留满 3.5 秒。快速切句时保留 0。
 
 ## 对白、金句和章节怎么选
 
@@ -144,7 +221,7 @@ npm run story:qa:test
 |检查步骤|如何验收|失败时只处理这一项|
 |---|---|---|
 |结构与文件|原 validate 和 prepare 校验，chapters 可为 []，合法 hex 包括 EP08 八色全部保留|INVALID 先修配置。MEDIA_UNKNOWN、AUDIO_UNKNOWN 或 FONT 按路径补真实文件，不能拿测试片代替|
-|分镜和正文|提供 --reference 后核顺序、路径、起点、净文本。未提供时 textCompared 为 false，无原稿一致性结论|检查 MISSING_SCENE、PATH、START、ORDER、EXTRA_SCENE、TEXT_DRIFT、NUMBER_DRIFT。FORMAT 仅提示格式差异|
+|分镜和正文|提供 --reference 后核顺序、路径、起点、显式 fx、净文本。未提供时 textCompared 为 false，无原稿一致性结论|检查 FX_DRIFT、MISSING_SCENE、PATH、START、ORDER、EXTRA_SCENE、TEXT_DRIFT、NUMBER_DRIFT。FORMAT 仅提示格式差异|
 |镜头时长|plan 每段列计划帧数、plannedSeconds、playSeconds、freezeSeconds。空值代表未知。静态图原速和定格均为 0|LONG_HOLD 超过 3 秒，先复核剪辑意图。短镜头自动裁切，勿循环|
 |字幕可读性|SHORT 少于 12 帧，SPLIT_NUMBER 提示相邻数字或数字接万千百亿，SPLIT_WORD 提示跑外/卖、燃/气、实实在/在|这些仅为启发式告警。按录音人工复核，不猜语义或均分时长|
 |音轨与语音|audio.seconds 检查音轨覆盖。配置 audioSrc 时还必须通过下方真实时间轴校验。无 audioSrc 时按无全局旁白处理，absent 不代表同步通过|AUDIO_SHORT 提示检查静音尾部。SYNC_UNVERIFIED 时补对齐文件。SPEECH_TEXT 或数字错配先核实实际说法|
@@ -184,7 +261,8 @@ npm run story:qa:test
 }
 ```
 
-- source 取 tts 或 forced。units 可按字、词、短语提供。每项必填 cue、start、end、text，时间递增、不可重叠，cue 为字幕数组下标，按非降序排列。实际有语音但无字幕填 null。跨两条字幕的短语必须回到原始对齐结果取得真实边界，不能按字数拆时间。
+- 若只有机器识别的粗粒度时间，可用 source 为 asr 的同格式文件做诊断。报告会给出检测偏移和 lastDetection，保持 ASR_REVIEW、unverified 和 blocked，不允许自动改时，也不会把末词检测峰当作精确收音时间。
+- 正式验收的 source 取 tts 或 forced。units 可按字、词、短语提供。每项必填 cue、start、end、text，时间递增、不可重叠，cue 为字幕数组下标，按非降序排列。实际有语音但无字幕填 null。跨两条字幕的短语必须回到原始对齐结果取得真实边界，不能按字数拆时间。
 - 同一 cue 用首项起点和末项终点，拼接转写后逐句核字。SPEECH_EXTRA、SPEECH_MISSING、SPEECH_TEXT 标出漏词、多词或错字。sync.rows 保存每句的实际语音区间和字幕区间。偏移 = 字幕时间 − 语音时间，正值表示字幕晚。起止任一偏移绝对值超过 0.20 秒报 CUE_DRIFT。起点偏移中位数及末句与首句偏移差超过同样阈值，分别报 GLOBAL_OFFSET 和 CUMULATIVE_DRIFT。首末差仅为漂移指标，不证明变速。
 - sync.narrationEnd 取最后一个语音单元的结束时间。postNarrationSeconds 是片长减该值。若语音到 306 秒、全片 311 秒，剩余 5 秒是无旁白区间，不要求转写水声。未提供有效对齐时显示 unverified，不能根据最后一句字幕推定旁白结束。verified 仅对应提交的转写与时间戳粒度。
 
@@ -222,4 +300,4 @@ npm run story:qa -- "$run/newer.json" --reference src/cognition/ep08-motion-prop
 
 ## 交给另一个 AI
 
-> 阅读 Yuange-Remotion/STORY.md 和 story.example.json。根据我提供的真实时间戳、授权素材清单及旁白生成一份 version 1 JSON，只输出 JSON。缺时长、文件名或时间戳先向我索取，不编造。按绝对秒给 scenes 写 start、type、src，静态图保持默认轻推拉，需静止才写 off。微动 micro、实拍 video 原速，禁止循环变速。subtitles 逐句写 type、start、end、text，平叙 body，金句用 brush 替换当句，热词只标正文，保留给定 hex。章节另放 chapters 用 chapter，允许跨幕。按意群拆短句，同轨不重叠。遵守字段白名单。若能运行项目，执行 npm run story -- check 文件名，修正所有报错再交付。
+> 阅读 Yuange-Remotion/STORY.md 和 story.example.json。根据我提供的真实时间戳、授权素材清单及旁白生成一份 version 1 JSON，只输出 JSON。缺时长、文件名或时间戳先向我索取，不编造。按绝对秒给 scenes 写 start、type、src，迁移时保留原有 fx，尤其是首幕 fx 1。静态图保持默认轻推拉，需静止才写 off。微动 micro、实拍 video 原速，禁止循环变速。subtitles 逐句写 type、start、end、text，平叙 body，金句用 brush 替换当句，热词只标正文，保留给定 hex。章节另放 chapters 用 chapter，允许跨幕。按意群拆短句，同轨不重叠。遵守字段白名单。若能运行项目，执行 npm run story -- check 文件名，修正所有报错再交付。

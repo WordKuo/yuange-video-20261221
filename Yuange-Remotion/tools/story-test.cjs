@@ -28,7 +28,7 @@ for (const change of [
 }
 const temp = fs.mkdtempSync(path.resolve("public", "fixture-"));
 try {
-  const src = path.basename(temp) + "/short.mp4";
+  const src = path.basename(temp) + "/short-motion.mp4";
   run("ffmpeg", [
     "-v",
     "error",
@@ -97,6 +97,10 @@ try {
   );
   assert.throws(() => prepare(exampleWithSmallImage(), temp), /1920/);
   if (process.argv.includes("--render")) {
+    if (process.argv.includes("--glass")) {
+      delete d.scenes[0].motion;
+      d.scenes[0].fx = 1;
+    }
     const json = temp + "/test.json";
     fs.writeFileSync(json, JSON.stringify(d));
     run(

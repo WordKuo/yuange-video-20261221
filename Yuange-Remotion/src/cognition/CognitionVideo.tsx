@@ -57,10 +57,7 @@ export function CognitionVideo({
             <ChapterScene
               scene={scene}
               sceneIndex={i}
-              sceneStart={scene.start}
               durationInFrames={length}
-              nextStart={nextStart}
-              duration={durationInSeconds}
             />
           </Sequence>
         );

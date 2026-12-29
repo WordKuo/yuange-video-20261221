@@ -107,7 +107,12 @@ function compare(d, m, cuts = []) {
       throw Error("快照 scenes[" + i + "] 路径或时间无效");
     if (s.src !== undefined && s.image !== undefined && s.src !== s.image)
       throw Error("快照路径冲突");
-    return { src, start: s.start, type: s.type };
+    return {
+      src,
+      start: s.start,
+      type: s.type,
+      ...("fx" in s ? { fx: s.fx } : {}),
+    };
   });
   const end = m.durationInSeconds;
   if (
@@ -138,7 +143,19 @@ function compare(d, m, cuts = []) {
       );
       return;
     }
-    if (same?.src === s.src) return;
+    if (same?.src === s.src) {
+      if (s.fx !== undefined && (same.fx ?? 0) !== s.fx) {
+        issues.push(
+          issue(
+            "FX_DRIFT",
+            loc + ".fx",
+            s.src + " 转场 " + s.fx + " → " + (same.fx ?? 0),
+            "核对原转场，首镜滑入须保留 fx: 1",
+          ),
+        );
+      }
+      return;
+    }
     const moved = actual.find((x) => x.src === s.src);
     if (same || moved) {
       const code = same && moved ? "ORDER" : same ? "PATH" : "START";

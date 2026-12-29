@@ -26,6 +26,11 @@ assert(
   amplitude(800, 0.25) > 250 && amplitude(800, 1.25) < 50,
   "source audio did not stop at hold",
 );
+const ratio = amplitude(800, 0.25) / amplitude(300, 0.25);
+assert(
+  ratio > 0.38 && ratio < 0.62,
+  "source audio gain changed or played twice",
+);
 const rgb = decode(
   "-ss",
   "1.7",
