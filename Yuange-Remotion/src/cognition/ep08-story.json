@@ -77,92 +77,7 @@
       "src": "cognition/ep08-motion/14.mp4"
     }
   ],
-  "chapters": [
-    {
-      "type": "chapter",
-      "start": 0.0,
-      "end": 15.65,
-      "text": "第一章 算一笔账"
-    },
-    {
-      "type": "chapter",
-      "start": 15.65,
-      "end": 21.19,
-      "text": "第二章 第一层"
-    },
-    {
-      "type": "chapter",
-      "start": 21.19,
-      "end": 37.86,
-      "text": "第三章 第二层"
-    },
-    {
-      "type": "chapter",
-      "start": 37.86,
-      "end": 56.21,
-      "text": "第四章 第三层"
-    },
-    {
-      "type": "chapter",
-      "start": 56.21,
-      "end": 80.0,
-      "text": "第五章 第四层"
-    },
-    {
-      "type": "chapter",
-      "start": 80.0,
-      "end": 99.27,
-      "text": "第六章 卖时间"
-    },
-    {
-      "type": "chapter",
-      "start": 99.27,
-      "end": 123.59,
-      "text": "第七章 工资涨了"
-    },
-    {
-      "type": "chapter",
-      "start": 123.59,
-      "end": 153.97,
-      "text": "第八章 副业陷阱"
-    },
-    {
-      "type": "chapter",
-      "start": 153.97,
-      "end": 175.24,
-      "text": "第九章 杠杆"
-    },
-    {
-      "type": "chapter",
-      "start": 175.24,
-      "end": 195.12,
-      "text": "第十章 复利"
-    },
-    {
-      "type": "chapter",
-      "start": 195.12,
-      "end": 215.55,
-      "text": "第十一章 时间定价"
-    },
-    {
-      "type": "chapter",
-      "start": 215.55,
-      "end": 231.67,
-      "text": "第十二章 普通人路线"
-    },
-    {
-      "type": "chapter",
-      "start": 231.67,
-      "end": 243.27,
-      "text": "第十三章 年轻的本钱"
-    },
-    {
-      "type": "chapter",
-      "start": 243.27,
-      "end": 306,
-      "text": "第十四章 年轻的本钱"
-    }
-  ],
+  "chapters": [],
   "subtitles": [
     {
       "type": "body",
@@ -181,10 +96,10 @@
       "type": "body",
       "start": 1.83,
       "end": 3.66,
-      "text": "到头根本赚不到10万块",
+      "text": "到头根本赚不到九万六块",
       "hot": [
         {
-          "word": "10万",
+          "word": "九万六",
           "color": "#FFD23F"
         }
       ],
@@ -262,10 +177,10 @@
       "type": "body",
       "start": 13.79,
       "end": 15.65,
-      "text": "连10万元的门槛都够不着",
+      "text": "连九万六元的门槛都够不着",
       "hot": [
         {
-          "word": "10万",
+          "word": "九万六",
           "color": "#C792EA"
         }
       ],
