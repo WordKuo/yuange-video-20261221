@@ -34,7 +34,9 @@ export type SubtitleAnim =
   "smash" | "left" | "right" | "fade" | "gold" | "chars";
 
 export interface Scene {
-  image: string; // public/ 下相对路径，如 "cognition/01.jpg"，组件内 staticFile(image)
+  image: string;
+  freezeImage?: string;
+  freezeLastSeconds?: number; // public/ 下相对路径，如 "cognition/01.jpg"，组件内 staticFile(image)
   start: number; // 场景开始，秒，全片绝对时间
   lead?: string; // 如 "第一"（仅供关键词匹配/调试，不直接上屏）
   key?: string; // 如 "现金"（本章重点词，自动加入 hot 匹配）

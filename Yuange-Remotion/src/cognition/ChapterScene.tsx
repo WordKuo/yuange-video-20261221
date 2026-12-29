@@ -57,6 +57,8 @@ export function ChapterScene({
   nextStart?: number;
   duration?: number;
 }) {
+  const frame = useCurrentFrame();
+  const frozen = !!scene.freezeImage && frame >= durationInFrames - (scene.freezeLastSeconds ?? 1) * fps;
   const pages = useMemo(
     () => paginate(scene, nextStart, duration),
     [scene, nextStart, duration],
@@ -74,6 +76,7 @@ export function ChapterScene({
           <GlassSlideIn image={scene.image} fx={fx} {...kb} />
         );
       })()}
+      {frozen && scene.freezeImage ? (<Img src={staticFile(scene.freezeImage)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />) : null}
       <div style={{ position: "absolute", inset: 0, background: filmShade }} />
       
     </>

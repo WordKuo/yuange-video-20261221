@@ -1,515 +1,541 @@
 {
- "durationInSeconds": 65,
- "audioSrc": "cognition/ep07-audio-water-tail.mp3",
- "scenes": [
-  {
-   "image": "cognition/ep07-motion-original/01.mp4",
-   "start": 0,
-   "lead": "",
-   "key": "",
-   "fx": 1,
-   "cues": [
+  "durationInSeconds": 68,
+  "audioSrc": "cognition/ep07-audio-water-tail68.mp3",
+  "scenes": [
     {
-     "start": 0.167,
-     "text": "打工10年",
-     "hot": [
-      {
-       "word": "10年",
-       "color": "#57C7FF"
-      }
-     ]
+      "image": "cognition/ep07-motion-original/01.mp4",
+      "start": 0,
+      "lead": "",
+      "key": "",
+      "fx": 1,
+      "cues": [
+        {
+          "start": 0.167,
+          "text": "打工10年",
+          "hot": [
+            {
+              "word": "10年",
+              "color": "#57C7FF"
+            }
+          ]
+        },
+        {
+          "start": 1.5,
+          "text": "存款还是个位数",
+          "hot": [
+            {
+              "word": "个位数",
+              "color": "#4EE08A"
+            }
+          ]
+        },
+        {
+          "start": 2.9,
+          "text": "停下来就没钱",
+          "hot": [
+            {
+              "word": "没钱",
+              "color": "#FF5A4E"
+            }
+          ]
+        },
+        {
+          "start": 3.933,
+          "text": "的人听好",
+          "hot": [
+            {
+              "word": "听好",
+              "color": "#C792FF"
+            }
+          ]
+        }
+      ],
+      "freezeLastSeconds": 1,
+      "freezeImage": "cognition/ep07-freeze/01.jpg"
     },
     {
-     "start": 1.5,
-     "text": "存款还是个位数",
-     "hot": [
-      {
-       "word": "个位数",
-       "color": "#4EE08A"
-      }
-     ]
+      "image": "cognition/ep07-motion-original/02.mp4",
+      "start": 5.0,
+      "lead": "",
+      "key": "",
+      "fx": 0,
+      "cues": [
+        {
+          "start": 5.0,
+          "text": "3个台阶",
+          "hot": [
+            {
+              "word": "3个台阶",
+              "color": "#FF9F45"
+            }
+          ]
+        },
+        {
+          "start": 5.867,
+          "text": "把工资变被动收入",
+          "hot": [
+            {
+              "word": "被动收入",
+              "color": "#4ED8D8"
+            }
+          ]
+        },
+        {
+          "start": 6.9,
+          "text": "为自己写下4个字",
+          "hot": [
+            {
+              "word": "4个字",
+              "color": "#FF6FA5"
+            }
+          ]
+        },
+        {
+          "start": 8.367,
+          "text": "挣够为止",
+          "hot": [
+            {
+              "word": "挣够为止",
+              "color": "#FFD23F"
+            }
+          ],
+          "brush": {
+            "size": 340,
+            "y": 540,
+            "angle": 0,
+            "red": true
+          }
+        }
+      ],
+      "freezeLastSeconds": 1,
+      "freezeImage": "cognition/ep07-freeze/02.jpg"
     },
     {
-     "start": 2.9,
-     "text": "停下来就没钱",
-     "hot": [
-      {
-       "word": "没钱",
-       "color": "#FF5A4E"
-      }
-     ]
+      "image": "cognition/ep07-motion-original/03.mp4",
+      "start": 10.433,
+      "lead": "",
+      "key": "",
+      "fx": 0,
+      "cues": [
+        {
+          "start": 10.433,
+          "text": "1、时间换钱只是过渡",
+          "hot": [
+            {
+              "word": "过渡",
+              "color": "#FFD23F"
+            }
+          ]
+        },
+        {
+          "start": 12.533,
+          "text": "工资按月来",
+          "hot": [
+            {
+              "word": "按月",
+              "color": "#4EE08A"
+            }
+          ]
+        },
+        {
+          "start": 13.533,
+          "text": "账单按天来",
+          "hot": [
+            {
+              "word": "按天",
+              "color": "#FF5A4E"
+            }
+          ]
+        },
+        {
+          "start": 14.6,
+          "text": "靠卖时间",
+          "hot": [
+            {
+              "word": "卖时间",
+              "color": "#C792FF"
+            }
+          ]
+        }
+      ],
+      "freezeLastSeconds": 1,
+      "freezeImage": "cognition/ep07-freeze/03.jpg"
     },
     {
-     "start": 3.933,
-     "text": "的人听好",
-     "hot": [
-      {
-       "word": "听好",
-       "color": "#C792FF"
-      }
-     ]
+      "image": "cognition/ep07-motion-original/04.mp4",
+      "start": 15.6,
+      "lead": "",
+      "key": "",
+      "fx": 0,
+      "cues": [
+        {
+          "start": 15.6,
+          "text": "永远追不上生活",
+          "hot": [
+            {
+              "word": "生活",
+              "color": "#FF9F45"
+            }
+          ]
+        },
+        {
+          "start": 18.333,
+          "text": "2、先攒种子钱",
+          "hot": [
+            {
+              "word": "种子钱",
+              "color": "#FFD23F"
+            }
+          ]
+        },
+        {
+          "start": 19.2,
+          "text": "少一次面子消费",
+          "hot": [
+            {
+              "word": "面子消费",
+              "color": "#4ED8D8"
+            }
+          ]
+        }
+      ],
+      "freezeLastSeconds": 1,
+      "freezeImage": "cognition/ep07-freeze/04.jpg"
+    },
+    {
+      "image": "cognition/ep07-motion-original/05.mp4",
+      "start": 21.067,
+      "lead": "",
+      "key": "",
+      "fx": 0,
+      "cues": [
+        {
+          "start": 21.067,
+          "text": "多存一笔本金",
+          "hot": [
+            {
+              "word": "本金",
+              "color": "#FF6FA5"
+            }
+          ]
+        },
+        {
+          "start": 22.267,
+          "text": "没有本金钱没法替你上班",
+          "hot": [
+            {
+              "word": "上班",
+              "color": "#FFD23F"
+            }
+          ]
+        }
+      ],
+      "freezeLastSeconds": 1,
+      "freezeImage": "cognition/ep07-freeze/05.jpg"
+    },
+    {
+      "image": "cognition/ep07-motion-original/06.mp4",
+      "start": 25.433,
+      "lead": "",
+      "key": "",
+      "fx": 0,
+      "cues": [
+        {
+          "start": 25.433,
+          "text": "3、学一门能复利的技能",
+          "hot": [
+            {
+              "word": "技能",
+              "color": "#FFD23F"
+            }
+          ]
+        },
+        {
+          "start": 27.733,
+          "text": "挤零钱买书听课",
+          "hot": [
+            {
+              "word": "听课",
+              "color": "#4EE08A"
+            }
+          ]
+        },
+        {
+          "start": 28.867,
+          "text": "脑子先涨价",
+          "hot": [
+            {
+              "word": "涨价",
+              "color": "#C792FF"
+            }
+          ]
+        }
+      ],
+      "freezeLastSeconds": 1,
+      "freezeImage": "cognition/ep07-freeze/06.jpg"
+    },
+    {
+      "image": "cognition/ep07-motion-original/07.mp4",
+      "start": 30.367,
+      "lead": "",
+      "key": "",
+      "fx": 0,
+      "cues": [
+        {
+          "start": 30.367,
+          "text": "收入才有第2条腿",
+          "hot": [
+            {
+              "word": "第2条腿",
+              "color": "#FF9F45"
+            }
+          ]
+        },
+        {
+          "start": 32.9,
+          "text": "4、做小生意验证",
+          "hot": [
+            {
+              "word": "验证",
+              "color": "#FFD23F"
+            }
+          ]
+        },
+        {
+          "start": 34.833,
+          "text": "别辞职梭哈",
+          "hot": [
+            {
+              "word": "辞职",
+              "color": "#4ED8D8"
+            }
+          ]
+        }
+      ],
+      "freezeLastSeconds": 1,
+      "freezeImage": "cognition/ep07-freeze/07.jpg"
+    },
+    {
+      "image": "cognition/ep07-motion-original/08.mp4",
+      "start": 35.867,
+      "lead": "",
+      "key": "",
+      "fx": 0,
+      "cues": [
+        {
+          "start": 35.867,
+          "text": "先用小钱试出第1笔工资外收入",
+          "hot": [
+            {
+              "word": "工资外收入",
+              "color": "#FF6FA5"
+            }
+          ]
+        },
+        {
+          "start": 39.233,
+          "text": "5、搭被动收入",
+          "hot": [
+            {
+              "word": "被动收入",
+              "color": "#FFD23F"
+            }
+          ]
+        }
+      ],
+      "freezeLastSeconds": 1,
+      "freezeImage": "cognition/ep07-freeze/08.jpg"
+    },
+    {
+      "image": "cognition/ep07-motion-original/09.mp4",
+      "start": 40.833,
+      "lead": "",
+      "key": "",
+      "fx": 0,
+      "cues": [
+        {
+          "start": 40.833,
+          "text": "租金股息复购",
+          "hot": [
+            {
+              "word": "复购",
+              "color": "#57C7FF"
+            }
+          ]
+        },
+        {
+          "start": 43.0,
+          "text": "钱开始回来",
+          "hot": [
+            {
+              "word": "回来",
+              "color": "#4EE08A"
+            }
+          ]
+        },
+        {
+          "start": 44.0,
+          "text": "你才敢停下来喘气",
+          "hot": [
+            {
+              "word": "喘气",
+              "color": "#FF5A4E"
+            }
+          ]
+        }
+      ],
+      "freezeLastSeconds": 1,
+      "freezeImage": "cognition/ep07-freeze/09.jpg"
+    },
+    {
+      "image": "cognition/ep07-motion-original/10.mp4",
+      "start": 46.267,
+      "lead": "",
+      "key": "",
+      "fx": 0,
+      "cues": [
+        {
+          "start": 46.267,
+          "text": "6、挣够更要守住",
+          "hot": [
+            {
+              "word": "守住",
+              "color": "#FFD23F"
+            }
+          ]
+        },
+        {
+          "start": 48.133,
+          "text": "不乱投资不替人担保",
+          "hot": [
+            {
+              "word": "担保",
+              "color": "#C792FF"
+            }
+          ]
+        }
+      ],
+      "freezeLastSeconds": 1,
+      "freezeImage": "cognition/ep07-freeze/10.jpg"
+    },
+    {
+      "image": "cognition/ep07-motion-original/11.mp4",
+      "start": 50.067,
+      "lead": "",
+      "key": "",
+      "fx": 0,
+      "cues": [
+        {
+          "start": 50.067,
+          "text": "现金流在",
+          "hot": [
+            {
+              "word": "现金流",
+              "color": "#FF9F45"
+            }
+          ]
+        },
+        {
+          "start": 51.067,
+          "text": "日子就稳",
+          "hot": [
+            {
+              "word": "日子",
+              "color": "#4ED8D8"
+            }
+          ]
+        },
+        {
+          "start": 53.033,
+          "text": "7、挣够不是躺平",
+          "hot": [
+            {
+              "word": "躺平",
+              "color": "#FFD23F"
+            }
+          ]
+        },
+        {
+          "start": 54.533,
+          "text": "是有选择",
+          "hot": [
+            {
+              "word": "选择",
+              "color": "#57C7FF"
+            }
+          ]
+        }
+      ],
+      "freezeLastSeconds": 1,
+      "freezeImage": "cognition/ep07-freeze/11.jpg"
+    },
+    {
+      "image": "cognition/ep07-motion-original/12.mp4",
+      "start": 55.8,
+      "lead": "",
+      "key": "",
+      "fx": 0,
+      "cues": [
+        {
+          "start": 55.8,
+          "text": "陪家人睡整觉",
+          "hot": [
+            {
+              "word": "睡整觉",
+              "color": "#4EE08A"
+            }
+          ]
+        },
+        {
+          "start": 57.267,
+          "text": "这才是钱该买的东西",
+          "hot": [
+            {
+              "word": "该买",
+              "color": "#FF5A4E"
+            }
+          ]
+        }
+      ],
+      "freezeLastSeconds": 1,
+      "freezeImage": "cognition/ep07-freeze/12.jpg"
+    },
+    {
+      "image": "cognition/ep06/14-motion-5s.mp4",
+      "start": 60.3,
+      "lead": "",
+      "key": "",
+      "fx": 0,
+      "cues": [
+        {
+          "start": 60.3,
+          "text": "你现在卡在第几步",
+          "hot": [
+            {
+              "word": "第几步",
+              "color": "#C792FF"
+            }
+          ]
+        },
+        {
+          "start": 62.367,
+          "text": "评论区说说",
+          "hot": [
+            {
+              "word": "评论区",
+              "color": "#4ED8D8"
+            }
+          ],
+          "brush": {
+            "size": 220,
+            "y": 540,
+            "angle": 0,
+            "red": true
+          }
+        }
+      ],
+      "freezeLastSeconds": 4,
+      "freezeImage": "cognition/ep07-freeze/13.jpg"
     }
-   ]
-  },
-  {
-   "image": "cognition/ep07-motion-original/02.mp4",
-   "start": 5.0,
-   "lead": "",
-   "key": "",
-   "fx": 0,
-   "cues": [
-    {
-     "start": 5.0,
-     "text": "3个台阶",
-     "hot": [
-      {
-       "word": "3个台阶",
-       "color": "#FF9F45"
-      }
-     ]
-    },
-    {
-     "start": 5.867,
-     "text": "把工资变被动收入",
-     "hot": [
-      {
-       "word": "被动收入",
-       "color": "#4ED8D8"
-      }
-     ]
-    },
-    {
-     "start": 6.9,
-     "text": "为自己写下4个字",
-     "hot": [
-      {
-       "word": "4个字",
-       "color": "#FF6FA5"
-      }
-     ]
-    },
-    {
-     "start": 8.367,
-     "text": "挣够为止",
-     "hot": [
-      {
-       "word": "挣够为止",
-       "color": "#FFD23F"
-      }
-     ],
-     "brush": {
-      "size": 340,
-      "y": 540,
-      "angle": 0,
-      "red": true
-     }
-    }
-   ]
-  },
-  {
-   "image": "cognition/ep07-motion-original/03.mp4",
-   "start": 10.433,
-   "lead": "",
-   "key": "",
-   "fx": 0,
-   "cues": [
-    {
-     "start": 10.433,
-     "text": "1、时间换钱只是过渡",
-     "hot": [
-      {
-       "word": "过渡",
-       "color": "#FFD23F"
-      }
-     ]
-    },
-    {
-     "start": 12.533,
-     "text": "工资按月来",
-     "hot": [
-      {
-       "word": "按月",
-       "color": "#4EE08A"
-      }
-     ]
-    },
-    {
-     "start": 13.533,
-     "text": "账单按天来",
-     "hot": [
-      {
-       "word": "按天",
-       "color": "#FF5A4E"
-      }
-     ]
-    },
-    {
-     "start": 14.6,
-     "text": "靠卖时间",
-     "hot": [
-      {
-       "word": "卖时间",
-       "color": "#C792FF"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "image": "cognition/ep07-motion-original/04.mp4",
-   "start": 15.6,
-   "lead": "",
-   "key": "",
-   "fx": 0,
-   "cues": [
-    {
-     "start": 15.6,
-     "text": "永远追不上生活",
-     "hot": [
-      {
-       "word": "生活",
-       "color": "#FF9F45"
-      }
-     ]
-    },
-    {
-     "start": 18.333,
-     "text": "2、先攒种子钱",
-     "hot": [
-      {
-       "word": "种子钱",
-       "color": "#FFD23F"
-      }
-     ]
-    },
-    {
-     "start": 19.2,
-     "text": "少一次面子消费",
-     "hot": [
-      {
-       "word": "面子消费",
-       "color": "#4ED8D8"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "image": "cognition/ep07-motion-original/05.mp4",
-   "start": 21.067,
-   "lead": "",
-   "key": "",
-   "fx": 0,
-   "cues": [
-    {
-     "start": 21.067,
-     "text": "多存一笔本金",
-     "hot": [
-      {
-       "word": "本金",
-       "color": "#FF6FA5"
-      }
-     ]
-    },
-    {
-     "start": 22.267,
-     "text": "没有本金钱没法替你上班",
-     "hot": [
-      {
-       "word": "上班",
-       "color": "#FFD23F"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "image": "cognition/ep07-motion-original/06.mp4",
-   "start": 25.433,
-   "lead": "",
-   "key": "",
-   "fx": 0,
-   "cues": [
-    {
-     "start": 25.433,
-     "text": "3、学一门能复利的技能",
-     "hot": [
-      {
-       "word": "技能",
-       "color": "#FFD23F"
-      }
-     ]
-    },
-    {
-     "start": 27.733,
-     "text": "挤零钱买书听课",
-     "hot": [
-      {
-       "word": "听课",
-       "color": "#4EE08A"
-      }
-     ]
-    },
-    {
-     "start": 28.867,
-     "text": "脑子先涨价",
-     "hot": [
-      {
-       "word": "涨价",
-       "color": "#C792FF"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "image": "cognition/ep07-motion-original/07.mp4",
-   "start": 30.367,
-   "lead": "",
-   "key": "",
-   "fx": 0,
-   "cues": [
-    {
-     "start": 30.367,
-     "text": "收入才有第2条腿",
-     "hot": [
-      {
-       "word": "第2条腿",
-       "color": "#FF9F45"
-      }
-     ]
-    },
-    {
-     "start": 32.9,
-     "text": "4、做小生意验证",
-     "hot": [
-      {
-       "word": "验证",
-       "color": "#FFD23F"
-      }
-     ]
-    },
-    {
-     "start": 34.833,
-     "text": "别辞职梭哈",
-     "hot": [
-      {
-       "word": "辞职",
-       "color": "#4ED8D8"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "image": "cognition/ep07-motion-original/08.mp4",
-   "start": 35.867,
-   "lead": "",
-   "key": "",
-   "fx": 0,
-   "cues": [
-    {
-     "start": 35.867,
-     "text": "先用小钱试出第1笔工资外收入",
-     "hot": [
-      {
-       "word": "工资外收入",
-       "color": "#FF6FA5"
-      }
-     ]
-    },
-    {
-     "start": 39.233,
-     "text": "5、搭被动收入",
-     "hot": [
-      {
-       "word": "被动收入",
-       "color": "#FFD23F"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "image": "cognition/ep07-motion-original/09.mp4",
-   "start": 40.833,
-   "lead": "",
-   "key": "",
-   "fx": 0,
-   "cues": [
-    {
-     "start": 40.833,
-     "text": "租金股息复购",
-     "hot": [
-      {
-       "word": "复购",
-       "color": "#57C7FF"
-      }
-     ]
-    },
-    {
-     "start": 43.0,
-     "text": "钱开始回来",
-     "hot": [
-      {
-       "word": "回来",
-       "color": "#4EE08A"
-      }
-     ]
-    },
-    {
-     "start": 44.0,
-     "text": "你才敢停下来喘气",
-     "hot": [
-      {
-       "word": "喘气",
-       "color": "#FF5A4E"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "image": "cognition/ep07-motion-original/10.mp4",
-   "start": 46.267,
-   "lead": "",
-   "key": "",
-   "fx": 0,
-   "cues": [
-    {
-     "start": 46.267,
-     "text": "6、挣够更要守住",
-     "hot": [
-      {
-       "word": "守住",
-       "color": "#FFD23F"
-      }
-     ]
-    },
-    {
-     "start": 48.133,
-     "text": "不乱投资不替人担保",
-     "hot": [
-      {
-       "word": "担保",
-       "color": "#C792FF"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "image": "cognition/ep07-motion-original/11.mp4",
-   "start": 50.067,
-   "lead": "",
-   "key": "",
-   "fx": 0,
-   "cues": [
-    {
-     "start": 50.067,
-     "text": "现金流在",
-     "hot": [
-      {
-       "word": "现金流",
-       "color": "#FF9F45"
-      }
-     ]
-    },
-    {
-     "start": 51.067,
-     "text": "日子就稳",
-     "hot": [
-      {
-       "word": "日子",
-       "color": "#4ED8D8"
-      }
-     ]
-    },
-    {
-     "start": 53.033,
-     "text": "7、挣够不是躺平",
-     "hot": [
-      {
-       "word": "躺平",
-       "color": "#FFD23F"
-      }
-     ]
-    },
-    {
-     "start": 54.533,
-     "text": "是有选择",
-     "hot": [
-      {
-       "word": "选择",
-       "color": "#57C7FF"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "image": "cognition/ep07-motion-original/12.mp4",
-   "start": 55.8,
-   "lead": "",
-   "key": "",
-   "fx": 0,
-   "cues": [
-    {
-     "start": 55.8,
-     "text": "陪家人睡整觉",
-     "hot": [
-      {
-       "word": "睡整觉",
-       "color": "#4EE08A"
-      }
-     ]
-    },
-    {
-     "start": 57.267,
-     "text": "这才是钱该买的东西",
-     "hot": [
-      {
-       "word": "该买",
-       "color": "#FF5A4E"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "image": "cognition/ep06/14-motion-5s.mp4",
-   "start": 60.3,
-   "lead": "",
-   "key": "",
-   "fx": 0,
-   "cues": [
-    {
-     "start": 60.3,
-     "text": "你现在卡在第几步",
-     "hot": [
-      {
-       "word": "第几步",
-       "color": "#C792FF"
-      }
-     ]
-    },
-    {
-     "start": 62.367,
-     "text": "评论区说说",
-     "hot": [
-      {
-       "word": "评论区",
-       "color": "#4ED8D8"
-      }
-     ],
-     "brush": {
-      "size": 220,
-      "y": 540,
-      "angle": 0,
-      "red": true
-     }
-    }
-   ]
-  }
   ]
 }
