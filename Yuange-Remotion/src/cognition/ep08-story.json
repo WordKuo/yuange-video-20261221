@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "durationInSeconds": 306,
-  "audioSrc": "cognition/ep08-audio-mix.mp3",
+  "durationInSeconds": 311,
+  "audioSrc": "cognition/ep08-audio-water-tail.mp3",
   "brand": "财富认知局",
   "notice": "本内容为个人观点，仅供参考 | 独立思考，理性判断",
   "showRec": true,
   "scenes": [
     {
-      "start": 0.0,
+      "start": 0,
       "type": "micro",
       "src": "cognition/ep08-motion/01.mp4"
     },
@@ -32,7 +32,7 @@
       "src": "cognition/ep08-motion/05.mp4"
     },
     {
-      "start": 80.0,
+      "start": 80,
       "type": "micro",
       "src": "cognition/ep08-motion/06.mp4"
     },
@@ -75,13 +75,18 @@
       "start": 243.27,
       "type": "micro",
       "src": "cognition/ep08-motion/14.mp4"
+    },
+    {
+      "start": 306,
+      "type": "micro",
+      "src": "cognition/ep06/14-motion-5s.mp4"
     }
   ],
   "chapters": [],
   "subtitles": [
     {
       "type": "body",
-      "start": 0.0,
+      "start": 0,
       "end": 1.83,
       "text": "其实绝大多数普通人一年",
       "hot": [
@@ -263,15 +268,15 @@
     {
       "type": "body",
       "start": 26.3,
-      "end": 27.6,
-      "text": "满心自卑地问我是",
+      "end": 27.438,
+      "text": "满心自卑地问我",
       "hot": []
     },
     {
       "type": "body",
-      "start": 27.6,
+      "start": 27.438,
       "end": 28.9,
-      "text": "不是活得特别失败",
+      "text": "是不是活得特别失败",
       "hot": []
     },
     {
@@ -549,7 +554,7 @@
     {
       "type": "body",
       "start": 77.91,
-      "end": 80.0,
+      "end": 80,
       "text": "妥妥被消费主义牢牢困住",
       "hot": [
         {
@@ -561,7 +566,7 @@
     },
     {
       "type": "body",
-      "start": 80.0,
+      "start": 80,
       "end": 81.48,
       "text": "反观我们普通老百姓",
       "hot": []
@@ -637,15 +642,15 @@
     {
       "type": "body",
       "start": 93.33,
-      "end": 94.697,
-      "text": "房贷 车贷 水",
+      "end": 94.908,
+      "text": "房贷车贷水电燃",
       "hot": []
     },
     {
       "type": "body",
-      "start": 94.697,
+      "start": 94.908,
       "end": 96.26,
-      "text": "电燃气等各类费用",
+      "text": "气等各类费用",
       "hot": []
     },
     {
@@ -744,8 +749,8 @@
     {
       "type": "body",
       "start": 109.02,
-      "end": 110.092,
-      "text": "月薪5000的",
+      "end": 109.938,
+      "text": "月薪5000",
       "hot": [
         {
           "word": "月薪",
@@ -756,9 +761,9 @@
     },
     {
       "type": "body",
-      "start": 110.092,
+      "start": 109.938,
       "end": 111.01,
-      "text": "人想做到这点",
+      "text": "的人想做到这点",
       "hot": []
     },
     {
@@ -850,19 +855,25 @@
     {
       "type": "body",
       "start": 123.59,
-      "end": 124.619,
-      "text": "两人每月总收",
-      "hot": []
+      "end": 124.791,
+      "text": "两人每月总收入",
+      "hot": [
+        {
+          "word": "收入",
+          "color": "#4DA3FF"
+        }
+      ],
+      "anim": "gold"
     },
     {
       "type": "body",
-      "start": 124.619,
+      "start": 124.791,
       "end": 125.82,
-      "text": "入15000元",
+      "text": "15000元",
       "hot": [
         {
           "word": "15000元",
-          "color": "#4DA3FF"
+          "color": "#FF7EB6"
         }
       ],
       "anim": "gold"
@@ -889,7 +900,7 @@
       "hot": [
         {
           "word": "存款",
-          "color": "#FF7EB6"
+          "color": "#42D6CE"
         }
       ],
       "anim": "gold"
@@ -946,15 +957,15 @@
     {
       "type": "body",
       "start": 140.8,
-      "end": 141.85,
-      "text": "每月轻轻松松花",
+      "end": 141.7,
+      "text": "每月轻轻松松",
       "hot": []
     },
     {
       "type": "body",
-      "start": 141.85,
+      "start": 141.7,
       "end": 142.9,
-      "text": "掉1000多元",
+      "text": "花掉1000多元",
       "hot": []
     },
     {
@@ -986,7 +997,7 @@
       "hot": [
         {
           "word": "消费",
-          "color": "#42D6CE"
+          "color": "#FFD23F"
         }
       ],
       "anim": "gold"
@@ -1034,7 +1045,7 @@
       "hot": [
         {
           "word": "收入",
-          "color": "#FFD23F"
+          "color": "#FF6B6B"
         }
       ],
       "anim": "gold"
@@ -1047,7 +1058,7 @@
       "hot": [
         {
           "word": "7000元",
-          "color": "#FF6B6B"
+          "color": "#7CFC98"
         }
       ],
       "anim": "gold"
@@ -1067,7 +1078,7 @@
       "hot": [
         {
           "word": "50元",
-          "color": "#7CFC98"
+          "color": "#C792EA"
         }
       ],
       "anim": "gold"
@@ -1108,7 +1119,7 @@
       "hot": [
         {
           "word": "3万",
-          "color": "#C792EA"
+          "color": "#FF9F43"
         }
       ],
       "anim": "gold"
@@ -1149,7 +1160,7 @@
       "hot": [
         {
           "word": "底气",
-          "color": "#FF9F43"
+          "color": "#4DA3FF"
         }
       ],
       "anim": "gold"
@@ -1185,15 +1196,15 @@
     {
       "type": "body",
       "start": 181.51,
-      "end": 183.156,
-      "text": "跟风入手的潮牌服饰",
+      "end": 182.79,
+      "text": "跟风入手的潮牌",
       "hot": []
     },
     {
       "type": "body",
-      "start": 183.156,
+      "start": 182.79,
       "end": 184.07,
-      "text": "和轻奢包包",
+      "text": "服饰和轻奢包包",
       "hot": []
     },
     {
@@ -1260,7 +1271,7 @@
       "hot": [
         {
           "word": "工资",
-          "color": "#4DA3FF"
+          "color": "#FF7EB6"
         }
       ],
       "anim": "gold"
@@ -1303,29 +1314,29 @@
     {
       "type": "body",
       "start": 204.15,
-      "end": 205.41,
-      "text": "更惧怕生活里任",
+      "end": 205.23,
+      "text": "更惧怕生活里",
       "hot": []
     },
     {
       "type": "body",
-      "start": 205.41,
+      "start": 205.23,
       "end": 206.67,
-      "text": "何一场意外变故",
+      "text": "任何一场意外变故",
       "hot": []
     },
     {
       "type": "body",
       "start": 206.67,
-      "end": 207.344,
-      "text": "人的一生",
+      "end": 207.681,
+      "text": "人的一生从来",
       "hot": []
     },
     {
       "type": "body",
-      "start": 207.344,
+      "start": 207.681,
       "end": 208.86,
-      "text": "从来不可能一帆风顺",
+      "text": "不可能一帆风顺",
       "hot": []
     },
     {
@@ -1357,7 +1368,7 @@
       "hot": [
         {
           "word": "存款",
-          "color": "#FF7EB6"
+          "color": "#42D6CE"
         }
       ],
       "anim": "gold"
@@ -1370,7 +1381,7 @@
       "hot": [
         {
           "word": "底气",
-          "color": "#42D6CE"
+          "color": "#FFD23F"
         }
       ],
       "anim": "gold"
@@ -1392,19 +1403,19 @@
     {
       "type": "body",
       "start": 218.34,
-      "end": 219.392,
-      "text": "都比不上实实",
+      "end": 219.568,
+      "text": "都比不上实实在",
       "hot": []
     },
     {
       "type": "body",
-      "start": 219.392,
+      "start": 219.568,
       "end": 220.62,
-      "text": "在在的存款靠谱",
+      "text": "在的存款靠谱",
       "hot": [
         {
           "word": "存款",
-          "color": "#FFD23F"
+          "color": "#FF6B6B"
         }
       ],
       "anim": "gold"
@@ -1438,7 +1449,7 @@
       "hot": [
         {
           "word": "普通人",
-          "color": "#FF6B6B"
+          "color": "#7CFC98"
         }
       ],
       "anim": "gold"
@@ -1451,7 +1462,7 @@
       "hot": [
         {
           "word": "赚钱",
-          "color": "#7CFC98"
+          "color": "#C792EA"
         }
       ],
       "anim": "gold"
@@ -1464,7 +1475,7 @@
       "hot": [
         {
           "word": "消费",
-          "color": "#C792EA"
+          "color": "#FF9F43"
         }
       ],
       "anim": "gold"
@@ -1507,15 +1518,15 @@
     {
       "type": "body",
       "start": 234.14,
-      "end": 235.702,
-      "text": "买下惦记许久的好物",
+      "end": 235.355,
+      "text": "买下惦记许久的",
       "hot": []
     },
     {
       "type": "body",
-      "start": 235.702,
+      "start": 235.355,
       "end": 236.57,
-      "text": "都无可厚非",
+      "text": "好物都无可厚非",
       "hot": []
     },
     {
@@ -1526,7 +1537,7 @@
       "hot": [
         {
           "word": "消费",
-          "color": "#FF9F43"
+          "color": "#4DA3FF"
         }
       ],
       "anim": "gold"
@@ -1553,7 +1564,7 @@
       "hot": [
         {
           "word": "普通人",
-          "color": "#4DA3FF"
+          "color": "#FF7EB6"
         }
       ],
       "anim": "gold"
@@ -1573,7 +1584,7 @@
       "hot": [
         {
           "word": "年轻",
-          "color": "#FF7EB6"
+          "color": "#42D6CE"
         }
       ],
       "anim": "gold"
@@ -1586,7 +1597,7 @@
       "hot": [
         {
           "word": "消费",
-          "color": "#42D6CE"
+          "color": "#FFD23F"
         }
       ],
       "anim": "gold"
@@ -1599,7 +1610,7 @@
       "hot": [
         {
           "word": "工资",
-          "color": "#FFD23F"
+          "color": "#FF6B6B"
         }
       ],
       "anim": "gold"
@@ -1642,15 +1653,15 @@
     {
       "type": "body",
       "start": 253.49,
-      "end": 254.524,
+      "end": 254.61,
       "text": "直到家里突发",
       "hot": []
     },
     {
       "type": "body",
-      "start": 254.524,
+      "start": 254.61,
       "end": 255.73,
-      "text": "急事 急需用钱",
+      "text": "急事急需用钱",
       "hot": []
     },
     {
@@ -1670,15 +1681,15 @@
     {
       "type": "body",
       "start": 258.07,
-      "end": 259.166,
-      "text": "那一刻的窘迫",
+      "end": 259.349,
+      "text": "那一刻的窘迫与",
       "hot": []
     },
     {
       "type": "body",
-      "start": 259.166,
+      "start": 259.349,
       "end": 260.81,
-      "text": "与无助至今记忆犹新",
+      "text": "无助至今记忆犹新",
       "hot": []
     },
     {
@@ -1738,7 +1749,7 @@
       "hot": [
         {
           "word": "底气",
-          "color": "#FF6B6B"
+          "color": "#7CFC98"
         }
       ],
       "anim": "gold"
@@ -1753,15 +1764,21 @@
     {
       "type": "body",
       "start": 272.17,
-      "end": 273.407,
-      "text": "不必为当下的收",
-      "hot": []
+      "end": 273.684,
+      "text": "不必为当下的收入",
+      "hot": [
+        {
+          "word": "收入",
+          "color": "#C792EA"
+        }
+      ],
+      "anim": "gold"
     },
     {
       "type": "body",
-      "start": 273.407,
+      "start": 273.684,
       "end": 274.82,
-      "text": "入陷入内耗 焦虑",
+      "text": "陷入内耗焦虑",
       "hot": []
     },
     {
@@ -1828,7 +1845,7 @@
       "hot": [
         {
           "word": "存钱",
-          "color": "#7CFC98"
+          "color": "#FF9F43"
         }
       ],
       "anim": "gold"
@@ -1862,7 +1879,7 @@
       "hot": [
         {
           "word": "时间",
-          "color": "#C792EA"
+          "color": "#4DA3FF"
         }
       ],
       "anim": "gold"
@@ -1870,15 +1887,15 @@
     {
       "type": "body",
       "start": 294.45,
-      "end": 295.535,
-      "text": "从现在开始改",
+      "end": 295.715,
+      "text": "从现在开始改掉",
       "hot": []
     },
     {
       "type": "body",
-      "start": 295.535,
+      "start": 295.715,
       "end": 296.8,
-      "text": "掉乱花钱的习惯",
+      "text": "乱花钱的习惯",
       "hot": []
     },
     {
@@ -1889,7 +1906,7 @@
       "hot": [
         {
           "word": "存钱",
-          "color": "#FF9F43"
+          "color": "#FF7EB6"
         }
       ],
       "anim": "gold"
