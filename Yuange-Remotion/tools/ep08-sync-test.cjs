@@ -1,0 +1,206 @@
+// Offline audit of one EP08 candidate. No edits to the story or renderer.
+const assert = require("node:assert/strict");
+const { execFileSync } = require("node:child_process");
+const { createHash } = require("node:crypto");
+const fs = require("node:fs");
+const path = require("node:path");
+const { frame, validate } = require("./validate.cjs");
+const { sync } = require("./story-sync.cjs");
+const original = require("../src/cognition/ep08-story.json");
+const candidate = require("../src/cognition/ep08-sync-candidate.json");
+const evidence = require("../../work/ep08/sync-evidence.json");
+const { rows, frameRate: fps, lastCue } = evidence;
+const digest = (file) =>
+  createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+const audio = path.join(__dirname, "../public", original.audioSrc);
+const audioHash = digest(audio);
+assert.equal(audioHash, evidence.audioSha256);
+assert.equal(
+  digest(require.resolve("../src/cognition/ep08-story.json")),
+  evidence.baselineSha256,
+);
+assert.equal(evidence.audioFile, original.audioSrc);
+assert.equal(fps, 30);
+assert.equal(evidence.ctcStepSeconds, 0.06);
+assert.equal(rows.length, 220);
+assert.equal(original.subtitles.length, rows.length);
+validate(original);
+validate(candidate);
+
+// Literal readings in this episode only. A differing number must remain a mismatch.
+const readings = {
+  "3000-5000": "三千至五千",
+  15000: "一万五千",
+  96000: "九六零零零",
+  8000: "八千",
+  7000: "七千",
+  5000: "五千",
+  1000: "一千",
+  "10万": "十万",
+  "30岁": "三十岁",
+  "50元": "五十元",
+  "2万": "两万",
+  "3万": "三万",
+  "5万": "五万",
+  "4千": "四千",
+};
+const numbers = new RegExp(
+  Object.keys(readings)
+    .sort((a, b) => b.length - a.length)
+    .join("|"),
+  "g",
+);
+const compact = (text) => text.replace(/\s/g, "");
+const spoken = (text) =>
+  compact(text).replace(numbers, (token) => readings[token]);
+const round = (n) => Math.round(n * 1000) / 1000;
+const median = (values) => {
+  const sorted = [...values].sort((a, b) => a - b);
+  return round((sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2);
+};
+const expected = structuredClone(original);
+for (const [i, r] of rows.entries()) {
+  const source = original.subtitles[i],
+    sub = candidate.subtitles[i];
+  const { a, b, local } = r;
+  assert.equal(r.cue, i);
+  assert.equal(r.text, source.text);
+  assert.deepEqual(r.old, [source.start, source.end]);
+  assert.deepEqual(r.new, [sub.start, sub.end]);
+  assert.equal(source.type, "body");
+  assert.ok(["gold", "fade"].includes(source.anim ?? "fade"));
+  const onset = median([a[0], b[0], ...local.map(([t]) => t)]);
+  assert.equal(onset, r.onset);
+  const review = [];
+  if ([a, b].some((s) => s[2] !== spoken(r.text))) review.push("text");
+  if (round(Math.abs(a[0] - b[0])) > 0.06) review.push("spread");
+  if ([a, b].some((s) => round(Math.abs(s[1] - sub.end)) > 0.2))
+    review.push("end");
+  assert.deepEqual(r.review, review, "review flags at " + i);
+  if (
+    review.includes("spread") ||
+    [a, b].some((s) => s[2].slice(0, 2) !== spoken(r.text).slice(0, 2))
+  ) {
+    assert.equal(local.length, 2);
+    assert.ok(local.every(([time]) => round(Math.abs(time - onset)) <= 0.04));
+  }
+  const target = Math.max(0, frame(onset) - 1);
+  const start =
+    !i || Math.abs(frame(source.start) - target) <= 2
+      ? source.start
+      : round(target / fps);
+  expected.subtitles[i].start = start;
+  if (i) expected.subtitles[i - 1].end = start;
+  assert.ok(sub.end >= Math.max(a[1], b[1]), "cut off last detection at " + i);
+  assert.ok(frame(sub.end) - frame(sub.start) >= 12);
+  const offset = (t) => Math.round(((frame(t) + 1) / fps - onset) * 1000);
+  assert.equal(r.beforeMs, offset(source.start));
+  assert.equal(r.afterMs, offset(sub.start));
+}
+assert.equal(
+  lastCue.endFrameExclusive,
+  Math.ceil(lastCue.quietWindowStart * fps),
+);
+expected.subtitles.at(-1).end = lastCue.endFrameExclusive / fps;
+assert.deepEqual(
+  candidate,
+  expected,
+  "only the reviewed boundaries may change",
+);
+assert.deepEqual(
+  [2, 10, 11].map((i) => candidate.subtitles[i].text),
+  ["10万块", "也就96000", "连10万元的"],
+);
+assert.equal(candidate.scenes[0].fx, 1);
+assert.equal(candidate.scenes.at(-1).start, 306);
+assert.equal(candidate.durationInSeconds, 311);
+// Check the recorded excerpt measurements against this exact candidate.
+const sampleDiffs = [];
+for (const clip of evidence.samples) {
+  const [from, to] = clip.range;
+  assert.equal(clip.frames, frame(to) - frame(from));
+  for (const [i, localFrame, visible, peak, delta] of clip.checks) {
+    const first = frame(candidate.subtitles[i].start);
+    assert.equal(first - frame(from), localFrame);
+    assert.equal(round((first + 1) / fps), visible);
+    assert.ok(
+      clip.tokens.some(
+        ([time, word]) => time === peak && word === spoken(rows[i].text)[0],
+      ),
+    );
+    assert.equal(Math.round(((first + 1) / fps - peak) * 1000), delta);
+    sampleDiffs.push(Math.abs(delta));
+  }
+}
+assert.equal(sampleDiffs.length, 15);
+assert.equal(Math.max(...sampleDiffs), 87);
+assert.equal(sampleDiffs.sort((a, b) => a - b)[7], 20);
+for (const k of ["a", "b"])
+  assert.equal(
+    round(rows.at(-1)[k][1] - evidence.ctcStepSeconds),
+    lastCue.lastTokenPeak,
+  );
+const pcm = execFileSync(
+  "ffmpeg",
+  ["-v", "error", "-i", audio, "-ar", "16000", "-ac", "1", "-f", "s16le", "-"],
+  { maxBuffer: 16 * 1024 * 1024 },
+);
+const sample = (sec) => Math.round(sec * 16000) * 2;
+const silence = pcm.subarray(
+  sample(lastCue.quietWindowStart),
+  sample(lastCue.quietWindowEnd),
+);
+assert.equal(silence.length, 19200);
+assert.ok(silence.every((byte) => byte === 0));
+assert.ok(pcm.subarray(sample(306), sample(311)).some((byte) => byte !== 0));
+let exportDir;
+if (process.argv[2] === "--export") {
+  fs.mkdirSync("out", { recursive: true });
+  exportDir = fs.mkdtempSync(path.join("out", "ep08-audit-"));
+}
+for (const [j, key] of ["a", "b"].entries()) {
+  const data = {
+    source: "asr",
+    audioSha256: evidence.audioSha256,
+    model: evidence.models[j],
+    step: evidence.ctcStepSeconds,
+    units: rows.map((r) => {
+      const [start, end, heard] = r[key];
+      return {
+        cue: r.cue,
+        text: spoken(r.text) === heard ? compact(r.text) : heard,
+        start,
+        end,
+        heard,
+      };
+    }),
+  };
+  const results = [original, candidate].map((d) =>
+    sync(d, data, { sha256: audioHash, seconds: pcm.length / 32000 }),
+  );
+  for (const r of results) {
+    assert.equal(r.status, "unverified");
+    assert.equal(r.rows.length, rows.length);
+    assert.ok(r.issues.some((x) => x.code === "ASR_REVIEW"));
+  }
+  const counts = results.map(
+    (r) => r.issues.filter((x) => x.code === "CUE_DRIFT").length,
+  );
+  assert.deepEqual(counts, j ? [202, 32] : [200, 19]);
+  assert.ok(results[1].rows.every((r) => Math.abs(r.startDelta) <= 0.2));
+  assert.equal(results[1].drift, 0.013);
+  console.log(data.model, "CUE_DRIFT", counts.join(" -> "), "unverified");
+  if (exportDir)
+    fs.writeFileSync(
+      path.join(exportDir, key + ".json"),
+      JSON.stringify(data, null, 2) + "\n",
+      { flag: "wx" },
+    );
+}
+if (exportDir) console.log(exportDir);
+console.log(
+  rows.length,
+  "cues,",
+  rows.filter((r) => r.review.length).length,
+  "flagged, only timing changed",
+);

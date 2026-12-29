@@ -1,0 +1,1960 @@
+{
+  "version": 1,
+  "durationInSeconds": 311,
+  "audioSrc": "cognition/ep08-audio-water-tail.mp3",
+  "brand": "财富认知局",
+  "notice": "本内容为个人观点，仅供参考 | 独立思考，理性判断",
+  "showRec": true,
+  "scenes": [
+    {
+      "start": 0,
+      "type": "micro",
+      "src": "cognition/ep08-motion/01.mp4",
+      "fx": 1
+    },
+    {
+      "start": 15.65,
+      "type": "micro",
+      "src": "cognition/ep08-motion/02.mp4"
+    },
+    {
+      "start": 21.19,
+      "type": "micro",
+      "src": "cognition/ep08-motion/03.mp4"
+    },
+    {
+      "start": 37.86,
+      "type": "micro",
+      "src": "cognition/ep08-motion/04.mp4"
+    },
+    {
+      "start": 56.21,
+      "type": "micro",
+      "src": "cognition/ep08-motion/05.mp4"
+    },
+    {
+      "start": 80,
+      "type": "micro",
+      "src": "cognition/ep08-motion/06.mp4"
+    },
+    {
+      "start": 99.27,
+      "type": "micro",
+      "src": "cognition/ep08-motion/07.mp4"
+    },
+    {
+      "start": 123.59,
+      "type": "micro",
+      "src": "cognition/ep08-motion/08.mp4"
+    },
+    {
+      "start": 153.97,
+      "type": "micro",
+      "src": "cognition/ep08-motion/09.mp4"
+    },
+    {
+      "start": 175.24,
+      "type": "micro",
+      "src": "cognition/ep08-motion/10.mp4"
+    },
+    {
+      "start": 195.12,
+      "type": "micro",
+      "src": "cognition/ep08-motion/11.mp4"
+    },
+    {
+      "start": 215.55,
+      "type": "micro",
+      "src": "cognition/ep08-motion/12.mp4"
+    },
+    {
+      "start": 231.67,
+      "type": "micro",
+      "src": "cognition/ep08-motion/13.mp4"
+    },
+    {
+      "start": 306,
+      "type": "micro",
+      "src": "cognition/ep06/14-motion-5s.mp4"
+    }
+  ],
+  "chapters": [],
+  "subtitles": [
+    {
+      "type": "body",
+      "start": 0,
+      "end": 1.733,
+      "text": "其实绝大多数普通人一年",
+      "hot": [
+        {
+          "word": "普通人",
+          "color": "#42D6CE"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 1.733,
+      "end": 3.067,
+      "text": "到头根本赚不到",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 3.067,
+      "end": 3.66,
+      "text": "10万块",
+      "hot": [
+        {
+          "word": "10万",
+          "color": "#FFD23F"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 3.66,
+      "end": 4.97,
+      "text": "这话真不是瞎说",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 4.97,
+      "end": 6.76,
+      "text": "静下心来算笔账就明白了",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 6.76,
+      "end": 7.7,
+      "text": "月薪8000元",
+      "hot": [
+        {
+          "word": "月薪",
+          "color": "#FF6B6B"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 7.7,
+      "end": 9.005,
+      "text": "放在当下已经算得",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 9.005,
+      "end": 10.31,
+      "text": "上中等偏上的收入",
+      "hot": [
+        {
+          "word": "收入",
+          "color": "#7CFC98"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 10.31,
+      "end": 11.46,
+      "text": "可就算月月拿满",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 11.46,
+      "end": 12.535,
+      "text": "一年满打满算",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 12.535,
+      "end": 13.79,
+      "text": "也就96000",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 13.79,
+      "end": 14.6,
+      "text": "连10万元的",
+      "hot": [
+        {
+          "word": "10万",
+          "color": "#C792EA"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 14.6,
+      "end": 15.65,
+      "text": "门槛都够不着",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 15.65,
+      "end": 16.42,
+      "text": "反观现实",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 16.42,
+      "end": 18.133,
+      "text": "大部分人的薪资水平在",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 18.133,
+      "end": 19.62,
+      "text": "3000-5000元之间",
+      "hot": [
+        {
+          "word": "5000元",
+          "color": "#FF9F43"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 19.62,
+      "end": 21.19,
+      "text": "这才是最普遍的现状",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 21.19,
+      "end": 22.136,
+      "text": "之前我收到过",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 22.136,
+      "end": 23.24,
+      "text": "一位网友的私信",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 23.24,
+      "end": 24.66,
+      "text": "他今年整整30岁",
+      "hot": [
+        {
+          "word": "30岁",
+          "color": "#4DA3FF"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 24.66,
+      "end": 26.3,
+      "text": "手里存款只有2万元",
+      "hot": [
+        {
+          "word": "存款",
+          "color": "#FF7EB6"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 26.3,
+      "end": 27.438,
+      "text": "满心自卑地问我",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 27.438,
+      "end": 28.9,
+      "text": "是不是活得特别失败",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 28.9,
+      "end": 30.433,
+      "text": "我当时很认真地回复他",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 30.433,
+      "end": 32.9,
+      "text": "能在30岁存下2万元存款",
+      "hot": [
+        {
+          "word": "存款",
+          "color": "#42D6CE"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 32.9,
+      "end": 34.833,
+      "text": "其实已经胜过半数同龄人了",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 34.833,
+      "end": 36.08,
+      "text": "这不是刻意安慰",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 36.08,
+      "end": 37.767,
+      "text": "而是最真实的生活现状",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 37.767,
+      "end": 38.8,
+      "text": "我们早就被网络",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 38.8,
+      "end": 40.26,
+      "text": "环境蒙蔽了双眼",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 40.26,
+      "end": 41.58,
+      "text": "刷短视频刷多了",
+      "hot": [
+        {
+          "word": "短视频",
+          "color": "#FFD23F"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 41.58,
+      "end": 43.567,
+      "text": "总觉得身边的人都家境优渥",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 43.567,
+      "end": 45.433,
+      "text": "年收入百万轻轻松松",
+      "hot": [
+        {
+          "word": "收入",
+          "color": "#FF6B6B"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 45.433,
+      "end": 47.1,
+      "text": "网红们四处游玩打卡",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 47.1,
+      "end": 48.2,
+      "text": "出入高档场所",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 48.2,
+      "end": 49.533,
+      "text": "日子过得光鲜亮丽",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 49.533,
+      "end": 50.6,
+      "text": "仿佛放眼全国",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 50.6,
+      "end": 52.567,
+      "text": "只有自己还在为日常开销",
+      "hot": [
+        {
+          "word": "开销",
+          "color": "#7CFC98"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 52.567,
+      "end": 54.4,
+      "text": "房租生活费苦苦奔波",
+      "hot": [
+        {
+          "word": "房租",
+          "color": "#C792EA"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 54.4,
+      "end": 56.067,
+      "text": "可光鲜亮丽的表象背后",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 56.067,
+      "end": 58.1,
+      "text": "藏着太多不为人知的窘迫",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 58.1,
+      "end": 60.267,
+      "text": "而且热衷于晒精致生活的人",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 60.267,
+      "end": 62.133,
+      "text": "很多连下个月的信用卡账单",
+      "hot": [
+        {
+          "word": "信用卡",
+          "color": "#FF9F43"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 62.133,
+      "end": 63.033,
+      "text": "都无力偿还",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 63.033,
+      "end": 64.38,
+      "text": "我有个在MCN",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 64.38,
+      "end": 65.2,
+      "text": "行业工作的朋友",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 65.2,
+      "end": 66.933,
+      "text": "他坦言旗下不少网红",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 66.933,
+      "end": 68.133,
+      "text": "虽说月收入不菲",
+      "hot": [
+        {
+          "word": "收入",
+          "color": "#4DA3FF"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 68.133,
+      "end": 69.7,
+      "text": "却始终存不下一分钱",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 69.7,
+      "end": 70.8,
+      "text": "盲目买奢侈品",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 70.8,
+      "end": 71.833,
+      "text": "频繁做医美",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 71.833,
+      "end": 73.333,
+      "text": "出门常住高端酒店",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 73.333,
+      "end": 74.767,
+      "text": "外表看着风光无限",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 74.767,
+      "end": 75.633,
+      "text": "真遇到急事",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 75.633,
+      "end": 77.667,
+      "text": "连2万元应急钱都拿不出来",
+      "hot": [
+        {
+          "word": "应急钱",
+          "color": "#FF7EB6"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 77.667,
+      "end": 79.767,
+      "text": "妥妥被消费主义牢牢困住",
+      "hot": [
+        {
+          "word": "消费主义",
+          "color": "#42D6CE"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 79.767,
+      "end": 81.2,
+      "text": "反观我们普通老百姓",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 81.2,
+      "end": 82.533,
+      "text": "每天一睁眼全是",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 82.533,
+      "end": 83.8,
+      "text": "躲不开的固定开支",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 83.8,
+      "end": 85.567,
+      "text": "日常吃饭 通勤出行",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 85.567,
+      "end": 87.6,
+      "text": "人情往来 谈恋爱等开销",
+      "hot": [
+        {
+          "word": "开销",
+          "color": "#FFD23F"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 87.6,
+      "end": 89.533,
+      "text": "逢年过节还要孝顺长辈",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 89.533,
+      "end": 90.567,
+      "text": "处处都要花钱",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 90.567,
+      "end": 91.633,
+      "text": "工资刚发到手里",
+      "hot": [
+        {
+          "word": "工资",
+          "color": "#FF6B6B"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 91.633,
+      "end": 93.033,
+      "text": "还没来得及好好规划",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 93.033,
+      "end": 94.908,
+      "text": "房贷车贷水电燃",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 94.908,
+      "end": 95.9,
+      "text": "气等各类费用",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 95.9,
+      "end": 96.8,
+      "text": "就接连扣除",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 96.8,
+      "end": 99.0,
+      "text": "到头来手里剩不下多少余钱",
+      "hot": [
+        {
+          "word": "余钱",
+          "color": "#7CFC98"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 99.0,
+      "end": 100.7,
+      "text": "说一句实在又扎心的话",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 100.7,
+      "end": 101.6,
+      "text": "普通人一年能",
+      "hot": [
+        {
+          "word": "普通人",
+          "color": "#C792EA"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 101.6,
+      "end": 103.167,
+      "text": "稳稳存下5万元",
+      "hot": [
+        {
+          "word": "5万",
+          "color": "#FF9F43"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 103.167,
+      "end": 104.3,
+      "text": "就已经十分出色",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 104.3,
+      "end": 106.067,
+      "text": "别觉得5万元微不足道",
+      "hot": [
+        {
+          "word": "5万",
+          "color": "#4DA3FF"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 106.067,
+      "end": 106.767,
+      "text": "折算下来",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 106.767,
+      "end": 108.7,
+      "text": "每个月至少要存4千出头",
+      "hot": [
+        {
+          "word": "4千",
+          "color": "#FF7EB6"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 108.7,
+      "end": 109.4,
+      "text": "月薪5000",
+      "hot": [
+        {
+          "word": "月薪",
+          "color": "#42D6CE"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 109.4,
+      "end": 110.667,
+      "text": "的人想做到这点",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 110.667,
+      "end": 112.6,
+      "text": "几乎要舍弃所有日常开销",
+      "hot": [
+        {
+          "word": "开销",
+          "color": "#FFD23F"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 112.6,
+      "end": 113.733,
+      "text": "就算月薪8000",
+      "hot": [
+        {
+          "word": "月薪",
+          "color": "#FF6B6B"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 113.733,
+      "end": 115.5,
+      "text": "想要每月稳定存下这笔钱",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 115.5,
+      "end": 117.7,
+      "text": "也必须精打细算 克制消费",
+      "hot": [
+        {
+          "word": "消费",
+          "color": "#7CFC98"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 117.7,
+      "end": 119.133,
+      "text": "说到底存钱从来",
+      "hot": [
+        {
+          "word": "存钱",
+          "color": "#C792EA"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 119.133,
+      "end": 120.1,
+      "text": "不是靠赚得多",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 120.1,
+      "end": 121.7,
+      "text": "而是靠懂得节制花销",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 121.7,
+      "end": 123.2,
+      "text": "我认识一对年轻夫妻",
+      "hot": [
+        {
+          "word": "年轻",
+          "color": "#FF9F43"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 123.2,
+      "end": 124.5,
+      "text": "两人每月总收入",
+      "hot": [
+        {
+          "word": "收入",
+          "color": "#4DA3FF"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 124.5,
+      "end": 125.433,
+      "text": "15000元",
+      "hot": [
+        {
+          "word": "15000元",
+          "color": "#FF7EB6"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 125.433,
+      "end": 127.333,
+      "text": "在二线城市已然不算低",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 127.333,
+      "end": 128.267,
+      "text": "可打拼三年",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 128.267,
+      "end": 130.167,
+      "text": "手里存款还不到3万元",
+      "hot": [
+        {
+          "word": "存款",
+          "color": "#42D6CE"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 130.167,
+      "end": 131.833,
+      "text": "平日里大手大脚花钱",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 131.833,
+      "end": 133.467,
+      "text": "钱不知不觉就花光了",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 133.467,
+      "end": 135.333,
+      "text": "压根说不清具体花在了哪里",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 135.333,
+      "end": 137.1,
+      "text": "后来我劝他们坚持记账",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 137.1,
+      "end": 137.9,
+      "text": "短短三个月",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 137.9,
+      "end": 139.333,
+      "text": "就摸清了花销漏洞",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 139.333,
+      "end": 140.367,
+      "text": "每天两杯饮品",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 140.367,
+      "end": 141.333,
+      "text": "每月轻轻松松",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 141.333,
+      "end": 142.467,
+      "text": "花掉1000多元",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 142.467,
+      "end": 144.5,
+      "text": "频繁点外卖 外出聚餐",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 144.5,
+      "end": 145.867,
+      "text": "每月又是一两千元",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 145.867,
+      "end": 148.3,
+      "text": "换季添置新衣 日常逛超市",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 148.3,
+      "end": 149.067,
+      "text": "随手消费",
+      "hot": [
+        {
+          "word": "消费",
+          "color": "#FFD23F"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 149.067,
+      "end": 151.2,
+      "text": "零零散散全是不起眼的小钱",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 151.2,
+      "end": 151.933,
+      "text": "日积月累",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 151.933,
+      "end": 153.5,
+      "text": "却是一笔不小的数目",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 153.5,
+      "end": 154.633,
+      "text": "还有一个靠跑外",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 154.633,
+      "end": 155.9,
+      "text": "卖谋生的小伙子",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 155.9,
+      "end": 156.8,
+      "text": "每月收入最高",
+      "hot": [
+        {
+          "word": "收入",
+          "color": "#FF6B6B"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 156.8,
+      "end": 157.633,
+      "text": "也就7000元",
+      "hot": [
+        {
+          "word": "7000元",
+          "color": "#7CFC98"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 157.633,
+      "end": 159.2,
+      "text": "他一直保持着一个习惯",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 159.2,
+      "end": 160.9,
+      "text": "每天固定存下50元",
+      "hot": [
+        {
+          "word": "50元",
+          "color": "#C792EA"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 160.9,
+      "end": 161.9,
+      "text": "从来不曾间断",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 161.9,
+      "end": 163.3,
+      "text": "单单这笔固定储蓄",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 163.3,
+      "end": 164.733,
+      "text": "一年就能攒下不少",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 164.733,
+      "end": 166.0,
+      "text": "再加上年终结余",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 166.0,
+      "end": 167.833,
+      "text": "一年稳稳存下3万多元",
+      "hot": [
+        {
+          "word": "3万",
+          "color": "#FF9F43"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 167.833,
+      "end": 168.833,
+      "text": "他说得很实在",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 168.833,
+      "end": 169.767,
+      "text": "自己能力有限",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 169.767,
+      "end": 171.433,
+      "text": "只能踏踏实实多拼一点",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 171.433,
+      "end": 172.833,
+      "text": "唯有存进兜里的钱",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 172.833,
+      "end": 174.733,
+      "text": "才是真正属于自己的底气",
+      "hot": [
+        {
+          "word": "底气",
+          "color": "#4DA3FF"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 174.733,
+      "end": 176.433,
+      "text": "我们并非倡导一味省钱",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 176.433,
+      "end": 177.133,
+      "text": "委屈自己",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 177.133,
+      "end": 179.367,
+      "text": "而是要学会把钱花在实处",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 179.367,
+      "end": 181.033,
+      "text": "网红餐厅的一时新鲜感",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 181.033,
+      "end": 182.233,
+      "text": "跟风入手的潮牌",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 182.233,
+      "end": 183.6,
+      "text": "服饰和轻奢包包",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 183.6,
+      "end": 185.733,
+      "text": "新鲜感退去之后便失去价值",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 185.733,
+      "end": 187.867,
+      "text": "根本算不上真正的生活品质",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 187.867,
+      "end": 188.967,
+      "text": "真正的体面从",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 188.967,
+      "end": 190.467,
+      "text": "不是外在的穿搭排场",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 190.467,
+      "end": 191.967,
+      "text": "而是银行卡里有积蓄",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 191.967,
+      "end": 193.033,
+      "text": "遇事内心不慌乱",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 193.033,
+      "end": 194.667,
+      "text": "如今网上很流行一个词",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 194.667,
+      "end": 195.467,
+      "text": "叫精穷人",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 195.467,
+      "end": 197.233,
+      "text": "特指那些每月工资到手",
+      "hot": [
+        {
+          "word": "工资",
+          "color": "#FF7EB6"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 197.233,
+      "end": 198.6,
+      "text": "还清各类欠款后",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 198.6,
+      "end": 199.967,
+      "text": "依旧身无分文的人",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 199.967,
+      "end": 201.5,
+      "text": "这类人最没有安全感",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 201.5,
+      "end": 202.6,
+      "text": "害怕生病就医",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 202.6,
+      "end": 203.567,
+      "text": "害怕突然失业",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 203.567,
+      "end": 204.633,
+      "text": "更惧怕生活里",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 204.633,
+      "end": 206.067,
+      "text": "任何一场意外变故",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 206.067,
+      "end": 207.2,
+      "text": "人的一生从来",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 207.2,
+      "end": 208.333,
+      "text": "不可能一帆风顺",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 208.333,
+      "end": 209.433,
+      "text": "父母日渐年迈",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 209.433,
+      "end": 211.033,
+      "text": "家人随时可能需要用钱",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 211.033,
+      "end": 212.667,
+      "text": "自己也难免遇上难处",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 212.667,
+      "end": 213.533,
+      "text": "手里有存款",
+      "hot": [
+        {
+          "word": "存款",
+          "color": "#42D6CE"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 213.533,
+      "end": 214.933,
+      "text": "才有抵御风险的底气",
+      "hot": [
+        {
+          "word": "底气",
+          "color": "#FFD23F"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 214.933,
+      "end": 216.2,
+      "text": "到那时才会明白",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 216.2,
+      "end": 217.7,
+      "text": "所有虚无的精致排场",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 217.7,
+      "end": 218.867,
+      "text": "都比不上实实在",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 218.867,
+      "end": 220.0,
+      "text": "在的存款靠谱",
+      "hot": [
+        {
+          "word": "存款",
+          "color": "#FF6B6B"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 220.0,
+      "end": 221.033,
+      "text": "永远不要提前",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 221.033,
+      "end": 222.2,
+      "text": "透支未来的生活",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 222.2,
+      "end": 223.5,
+      "text": "真心劝诫每一个",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 223.5,
+      "end": 224.767,
+      "text": "努力生活的普通人",
+      "hot": [
+        {
+          "word": "普通人",
+          "color": "#7CFC98"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 224.767,
+      "end": 225.833,
+      "text": "认真踏实赚钱",
+      "hot": [
+        {
+          "word": "赚钱",
+          "color": "#C792EA"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 225.833,
+      "end": 226.933,
+      "text": "理性克制消费",
+      "hot": [
+        {
+          "word": "消费",
+          "color": "#FF9F43"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 226.933,
+      "end": 228.8,
+      "text": "这不是刻意降低生活水准",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 228.8,
+      "end": 229.833,
+      "text": "而是牢牢掌控",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 229.833,
+      "end": 230.967,
+      "text": "自己的生活节奏",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 230.967,
+      "end": 232.167,
+      "text": "偶尔犒劳自己吃",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 232.167,
+      "end": 233.433,
+      "text": "一顿心仪的美食",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 233.433,
+      "end": 234.633,
+      "text": "买下惦记许久的",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 234.633,
+      "end": 235.833,
+      "text": "好物都无可厚非",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 235.833,
+      "end": 237.6,
+      "text": "但千万别养成盲目消费",
+      "hot": [
+        {
+          "word": "消费",
+          "color": "#4DA3FF"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 237.6,
+      "end": 239.1,
+      "text": "跟风攀比的坏习惯",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 239.1,
+      "end": 240.333,
+      "text": "光鲜生活的背后",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 240.333,
+      "end": 241.367,
+      "text": "往往是普通人",
+      "hot": [
+        {
+          "word": "普通人",
+          "color": "#FF7EB6"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 241.367,
+      "end": 242.533,
+      "text": "承担不起的压力",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 242.533,
+      "end": 243.433,
+      "text": "我年轻的时候",
+      "hot": [
+        {
+          "word": "年轻",
+          "color": "#42D6CE"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 243.433,
+      "end": 244.9,
+      "text": "也曾误入消费误区",
+      "hot": [
+        {
+          "word": "消费",
+          "color": "#FFD23F"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 244.9,
+      "end": 246.7,
+      "text": "刚步入职场赚到工资",
+      "hot": [
+        {
+          "word": "工资",
+          "color": "#FF6B6B"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 246.7,
+      "end": 247.7,
+      "text": "就肆意挥霍",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 247.7,
+      "end": 248.833,
+      "text": "追求名牌服饰",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 248.833,
+      "end": 250.5,
+      "text": "出门旅游 享受生活",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 250.5,
+      "end": 251.2,
+      "text": "误以为这",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 251.2,
+      "end": 252.733,
+      "text": "就是最好的生活状态",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 252.733,
+      "end": 253.667,
+      "text": "直到家里突发",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 253.667,
+      "end": 254.967,
+      "text": "急事急需用钱",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 254.967,
+      "end": 256.233,
+      "text": "我翻遍所有账户",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 256.233,
+      "end": 257.367,
+      "text": "都凑不起钱款",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 257.367,
+      "end": 258.533,
+      "text": "那一刻的窘迫与",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 258.533,
+      "end": 260.133,
+      "text": "无助至今记忆犹新",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 260.133,
+      "end": 260.8,
+      "text": "从那之后",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 260.8,
+      "end": 261.733,
+      "text": "我彻底醒悟",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 261.733,
+      "end": 263.067,
+      "text": "不是变得吝啬小气",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 263.067,
+      "end": 264.5,
+      "text": "而是活得清醒通透",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 264.5,
+      "end": 266.2,
+      "text": "比起朋友圈的虚假夸赞",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 266.2,
+      "end": 267.733,
+      "text": "旁人眼中的羡慕眼光",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 267.733,
+      "end": 268.467,
+      "text": "内心安稳",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 268.467,
+      "end": 269.633,
+      "text": "遇事从容的底气",
+      "hot": [
+        {
+          "word": "底气",
+          "color": "#7CFC98"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 269.633,
+      "end": 271.333,
+      "text": "才是人生最珍贵的东西",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 271.333,
+      "end": 272.733,
+      "text": "不必为当下的收入",
+      "hot": [
+        {
+          "word": "收入",
+          "color": "#C792EA"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 272.733,
+      "end": 274.033,
+      "text": "陷入内耗焦虑",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 274.033,
+      "end": 275.2,
+      "text": "眼前的境遇从",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 275.2,
+      "end": 276.433,
+      "text": "不是人生的定局",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 276.433,
+      "end": 278.367,
+      "text": "稳步前行就一直在变好",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 278.367,
+      "end": 279.9,
+      "text": "也别盲目和他人攀比",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 279.9,
+      "end": 281.433,
+      "text": "众人展示出来的永远",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 281.433,
+      "end": 282.567,
+      "text": "都是光鲜的一面",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 282.567,
+      "end": 283.8,
+      "text": "背后的心酸难处",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 283.8,
+      "end": 284.9,
+      "text": "从不轻易示人",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 284.9,
+      "end": 286.233,
+      "text": "在好好存钱之余",
+      "hot": [
+        {
+          "word": "存钱",
+          "color": "#FF9F43"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 286.233,
+      "end": 287.9,
+      "text": "也别忘了提升自身能力",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 287.9,
+      "end": 289.333,
+      "text": "每天坚持学习一点点",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 289.333,
+      "end": 291.567,
+      "text": "日积月累就能实现自我蜕变",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 291.567,
+      "end": 293.6,
+      "text": "今年余下的时间还很充足",
+      "hot": [
+        {
+          "word": "时间",
+          "color": "#4DA3FF"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 293.6,
+      "end": 294.867,
+      "text": "从现在开始改掉",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 294.867,
+      "end": 295.967,
+      "text": "乱花钱的习惯",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 295.967,
+      "end": 296.733,
+      "text": "合理存钱",
+      "hot": [
+        {
+          "word": "存钱",
+          "color": "#FF7EB6"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "start": 296.733,
+      "end": 298.767,
+      "text": "沉淀自己 一切都来得及",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 298.767,
+      "end": 300.633,
+      "text": "好了 这里是财富认知局",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 300.633,
+      "end": 302.5,
+      "text": "如果这条视频对你有帮助",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 302.5,
+      "end": 303.433,
+      "text": "请点赞关注",
+      "hot": []
+    },
+    {
+      "type": "body",
+      "start": 303.433,
+      "end": 304.4,
+      "text": "我们下期见",
+      "hot": []
+    }
+  ]
+}
