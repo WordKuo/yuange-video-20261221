@@ -9,9 +9,11 @@ import { framing, WIDTH, HEIGHT, type CoverSpec } from "./spec";
 
 type Ctx = CanvasRenderingContext2D;
 const family = "YuangeCoverSerif";
-const white = "#fffef7",
-  gold = "#ffca05",
-  ivory = "#fff4d2";
+// Three face samples, top to bottom. Keep the shadow separate from the ink.
+type Ink = readonly [string, string, string];
+const white: Ink = ["#fefef8", "#fcfcf5", "#fafaf0"];
+const gold: Ink = ["#fecb17", "#fdc705", "#fdc503"];
+const ivory: Ink = ["#fbf2d0", "#f8efc8", "#f6edc2"];
 
 // Map the visible ink (not the font's em box) to the reference artwork.
 // Each slot reserves the right half for the face. Long lines reduce height
@@ -20,7 +22,7 @@ function drawLine(
   ctx: Ctx,
   text: string,
   name: string,
-  color: string,
+  color: Ink,
   x: number,
   center: number,
   maxWidth: number,
@@ -31,6 +33,10 @@ function drawLine(
 ) {
   ctx.font = '900 256px "' + family + '"';
   ctx.textBaseline = "alphabetic";
+  ctx.save();
+  // The reference second line has a narrow seam between two large glyphs.
+  if (name === "title[1]" && Array.from(text).length === 2)
+    ctx.letterSpacing = "-9px";
   const m = ctx.measureText(text);
   const w = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
   const h = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
@@ -39,34 +45,52 @@ function drawLine(
   if (!Number.isFinite(sx * sy) || w <= 0 || h * sy < minHeight)
     throw Error(name + " 排版过长或无法显示，请缩短这一行，原文字未改动");
   const top = center - (h * sy) / 2;
-  ctx.save();
   ctx.translate(
     x + sx * m.actualBoundingBoxLeft,
     top + sy * m.actualBoundingBoxAscent,
   );
   ctx.scale(sx, sy);
-  ctx.fillStyle = color;
   const large = maxHeight >= 100;
-  ctx.strokeStyle = color;
-  ctx.lineWidth = large ? 2 : 1;
+  const face = ctx.createLinearGradient(
+    0,
+    -m.actualBoundingBoxAscent,
+    0,
+    m.actualBoundingBoxDescent,
+  );
+  color.forEach((stop, i) => face.addColorStop(i / 2, stop));
   ctx.lineJoin = "round";
-  for (const [blur, dy, alpha] of large
-    ? [
-        [25, 9, 0.99],
-        [13, 7, 1],
-        [5, 4, 0.98],
-      ]
-    : [
-        [11, 5, 0.9],
-        [4, 2, 0.94],
-      ]) {
-    ctx.shadowColor = "rgba(12,5,0," + alpha + ")";
-    ctx.shadowBlur = blur;
-    ctx.shadowOffsetY = dy;
-    ctx.fillText(text, 0, 0);
+
+  // Shadow blur/offset are canvas pixels. Convert the keyline from pixels
+  // to font units so shorter lines keep a clean edge after scaling.
+  ctx.fillStyle = "#080400";
+  ctx.strokeStyle = "#080400";
+  const scale = Math.sqrt(sx * sy);
+  ctx.shadowColor = "rgba(0,0,0,.97)";
+  ctx.shadowBlur = large ? 20 : 10;
+  ctx.shadowOffsetY = large ? 8 : 4;
+  ctx.fillText(text, 0, 0);
+  // A soft dark surround under the tighter edge keeps bright backgrounds
+  // from showing through the shadow between strokes.
+  if (large) {
+    ctx.lineWidth = 10 / scale;
+    ctx.shadowBlur = 14;
+    ctx.shadowOffsetY = 5;
+    ctx.strokeText(text, 0, 0);
   }
-  ctx.shadowColor = "transparent";
+  ctx.lineWidth = (large ? 4 : 1.5) / scale;
+  ctx.shadowBlur = large ? 10 : 5;
+  ctx.shadowOffsetY = large ? 3 : 2;
   ctx.strokeText(text, 0, 0);
+  ctx.shadowBlur = large ? 6 : 3;
+  ctx.shadowOffsetY = large ? 6 : 2;
+  ctx.fillText(text, 0, 0);
+
+  ctx.shadowColor = "transparent";
+  ctx.fillStyle = face;
+  ctx.strokeStyle = face;
+  ctx.lineWidth = large ? (/\d/.test(text) ? 3 : 1.5) : 1;
+  ctx.strokeText(text, 0, 0);
+  ctx.fillText(text, 0, 0);
   ctx.restore();
   return Math.round(w * sx);
 }
@@ -85,13 +109,13 @@ function paint(ctx: Ctx, img: HTMLImageElement, spec: CoverSpec) {
   ctx.imageSmoothingQuality = "high";
   ctx.filter =
     "sepia(" +
-    0.48 * warmth +
+    0.45 * warmth +
     ") saturate(" +
     (1 + warmth * 0.54) +
     ") contrast(" +
-    (1 + warmth * 0.16) +
+    (1 + warmth * 0.12) +
     ") brightness(" +
-    (1 + warmth * 0.09) +
+    (1 + warmth * 0.15) +
     ")";
   ctx.drawImage(img, left, top, width, height);
   ctx.restore();
@@ -102,7 +126,7 @@ function paint(ctx: Ctx, img: HTMLImageElement, spec: CoverSpec) {
   const gradient = ctx.createLinearGradient(0, 0, WIDTH * 0.72, 0);
   for (const [p, a] of [
     [0, 1],
-    [0.48, 0.78],
+    [0.48, 0.61],
     [1, 0],
   ])
     gradient.addColorStop(p, "rgba(25,10,1," + shade * a + ")");
@@ -113,18 +137,18 @@ function paint(ctx: Ctx, img: HTMLImageElement, spec: CoverSpec) {
     ctx,
     spec.header,
     "header",
-    "#ffe17b",
+    ["#ffdf80", "#fbd66a", "#fbd260"],
     46,
     78,
     534,
     52,
     34,
-    1.075,
+    1.089,
     0.8,
   );
   ctx.save();
-  ctx.fillStyle = "#ffdf71";
-  ctx.shadowColor = "#251002";
+  ctx.fillStyle = "#fdd75c";
+  ctx.shadowColor = "#080300";
   ctx.shadowBlur = 7;
   ctx.shadowOffsetY = 3;
   ctx.fillRect(46, 121, headerWidth, 6);
@@ -136,7 +160,7 @@ function paint(ctx: Ctx, img: HTMLImageElement, spec: CoverSpec) {
     "title[0]",
     white,
     44,
-    333,
+    334,
     520,
     148,
     91,
@@ -149,11 +173,11 @@ function paint(ctx: Ctx, img: HTMLImageElement, spec: CoverSpec) {
     "title[1]",
     white,
     44,
-    556,
+    557,
     520,
-    231,
+    232,
     108,
-    0.84,
+    0.856,
     0.68,
   );
   drawLine(
@@ -162,11 +186,11 @@ function paint(ctx: Ctx, img: HTMLImageElement, spec: CoverSpec) {
     "title[2]",
     gold,
     39,
-    833,
+    832,
     526,
-    267,
+    268,
     115,
-    0.84,
+    0.833,
     0.68,
   );
   spec.footer.forEach((s, i) =>
@@ -180,7 +204,7 @@ function paint(ctx: Ctx, img: HTMLImageElement, spec: CoverSpec) {
       555,
       53,
       34,
-      1.035,
+      1.04,
       0.8,
     ),
   );
