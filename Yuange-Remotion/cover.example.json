@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "image": "public/cognition/ep07-freeze/01.jpg",
+  "header": "认清现实·先算清账",
+  "title": ["月薪8000", "一年也才", "9万6"],
+  "footer": ["拒绝透支·坚持记账", "清醒过日子·别装精致"],
+  "crop": {"x": 0.31, "y": 0.5, "zoom": 1},
+  "grade": {"warmth": 0.32, "shade": 0.42}
+}
