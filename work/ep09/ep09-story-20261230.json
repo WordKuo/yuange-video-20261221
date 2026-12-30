@@ -1,0 +1,1909 @@
+{
+  "version": 1,
+  "durationInSeconds": 224.156,
+  "audioSrc": "episodes/ep09/audio.mp3",
+  "chapters": [],
+  "brand": "财富认知局",
+  "notice": "本视频为认知分享，不构成投资建议",
+  "showRec": true,
+  "scenes": [
+    {
+      "type": "micro",
+      "fx": 1,
+      "src": "episodes/ep09/01-loop.mp4",
+      "start": 0
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep09/02-loop.mp4",
+      "start": 10.623
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep09/03-loop.mp4",
+      "start": 24.004
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep09/04-loop.mp4",
+      "start": 37.864
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep09/05-loop.mp4",
+      "start": 44.14
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep09/06-loop.mp4",
+      "start": 54.814
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep09/07-loop.mp4",
+      "start": 64.693
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep09/08-loop.mp4",
+      "start": 82.828
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep09/09-loop.mp4",
+      "start": 96.095
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep09/10-loop.mp4",
+      "start": 107.484
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep09/11-loop.mp4",
+      "start": 122.48
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep09/12-loop.mp4",
+      "start": 134.095
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep09/13-loop.mp4",
+      "start": 144.912
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep09/14-loop.mp4",
+      "start": 158.253
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep09/15-loop.mp4",
+      "start": 167.663
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep09/16-loop.mp4",
+      "start": 181.256
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep09/17-loop.mp4",
+      "start": 191.421
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep09/18-loop.mp4",
+      "start": 201.182
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep09/19-loop.mp4",
+      "start": 213.053
+    },
+    {
+      "start": 218.312,
+      "type": "micro",
+      "src": "cognition/ep08-motion/closing-water.mp4",
+      "volume": 0.25,
+      "playbackRate": 0.8555783709787825
+    }
+  ],
+  "subtitles": [
+    {
+      "type": "body",
+      "text": "今天我们聊借钱真相",
+      "start": 0,
+      "end": 1.418,
+      "hot": [
+        {
+          "word": "借钱",
+          "color": "#42D6CE"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "在当下这个社会",
+      "start": 1.658,
+      "end": 2.74,
+      "hot": [
+        {
+          "word": "下这个",
+          "color": "#4DA3FF"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "如果有人向你开口",
+      "start": 2.82,
+      "end": 4.064,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "借钱别轻易把钱借出去",
+      "start": 4.064,
+      "end": 5.865,
+      "hot": [
+        {
+          "word": "借钱",
+          "color": "#42D6CE"
+        },
+        {
+          "word": "把钱借",
+          "color": "#7CFC98"
+        },
+        {
+          "word": "借出去",
+          "color": "#FF7EB6"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "哪怕他恶语相向指责",
+      "start": 5.945,
+      "end": 7.484,
+      "hot": [
+        {
+          "word": "他恶语",
+          "color": "#C792EA"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "你冷漠无情你也要",
+      "start": 7.484,
+      "end": 8.907,
+      "hot": [
+        {
+          "word": "漠无情",
+          "color": "#FF6B6B"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "稳住别因此产生愧疚感",
+      "start": 8.907,
+      "end": 10.543,
+      "hot": [
+        {
+          "word": "此产生",
+          "color": "#FF7EB6"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "说句实在话在这个",
+      "start": 10.623,
+      "end": 12.052,
+      "hot": [
+        {
+          "word": "在话在",
+          "color": "#FF9F43"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "时代那些找你借钱",
+      "start": 12.052,
+      "end": 13.427,
+      "hot": [
+        {
+          "word": "借钱",
+          "color": "#42D6CE"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "的人说白了心底里",
+      "start": 13.427,
+      "end": 14.808,
+      "hot": [
+        {
+          "word": "白了心",
+          "color": "#FFD23F"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "未必瞧得上你而且",
+      "start": 14.808,
+      "end": 16.143,
+      "hot": [
+        {
+          "word": "得上你",
+          "color": "#42D6CE"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "钱一旦借出去就别",
+      "start": 16.143,
+      "end": 17.669,
+      "hot": [
+        {
+          "word": "出去就",
+          "color": "#4DA3FF"
+        },
+        {
+          "word": "借出去",
+          "color": "#FF7EB6"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "指望他能还哪怕你抱着",
+      "start": 17.669,
+      "end": 19.352,
+      "hot": [
+        {
+          "word": "哪怕你",
+          "color": "#7CFC98"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "一丝希望也要明白这钱",
+      "start": 19.352,
+      "end": 21.056,
+      "hot": [
+        {
+          "word": "要明白",
+          "color": "#C792EA"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "大概率是要不回来了",
+      "start": 21.056,
+      "end": 22.432,
+      "hot": [
+        {
+          "word": "要不回",
+          "color": "#FF6B6B"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "很多人还抱着老观念",
+      "start": 22.512,
+      "end": 23.924,
+      "hot": [
+        {
+          "word": "还抱着",
+          "color": "#FF7EB6"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "觉得别人找自己借钱",
+      "start": 24.004,
+      "end": 25.45,
+      "hot": [
+        {
+          "word": "借钱",
+          "color": "#42D6CE"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "是因为自己混得不错",
+      "start": 25.53,
+      "end": 26.806,
+      "hot": [
+        {
+          "word": "自己混",
+          "color": "#FF9F43"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "是因为彼此关系铁借完",
+      "start": 26.886,
+      "end": 28.487,
+      "hot": [
+        {
+          "word": "关系",
+          "color": "#FFD23F"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "钱后还觉得自己是雪中送炭",
+      "start": 28.487,
+      "end": 30.756,
+      "hot": [
+        {
+          "word": "己是雪",
+          "color": "#42D6CE"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "对方肯定会感激涕零",
+      "start": 30.836,
+      "end": 32.241,
+      "hot": [
+        {
+          "word": "定会感",
+          "color": "#4DA3FF"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "可只要你在借钱这",
+      "start": 32.321,
+      "end": 33.607,
+      "hot": [
+        {
+          "word": "借钱",
+          "color": "#42D6CE"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "件事上吃过亏就会",
+      "start": 33.607,
+      "end": 35.013,
+      "hot": [
+        {
+          "word": "亏就会",
+          "color": "#7CFC98"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "发现这种想法大错",
+      "start": 35.013,
+      "end": 36.457,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "特错这些人大概率",
+      "start": 36.457,
+      "end": 37.784,
+      "hot": [
+        {
+          "word": "错这些",
+          "color": "#C792EA"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "不会感激你轻易借钱",
+      "start": 37.864,
+      "end": 39.481,
+      "hot": [
+        {
+          "word": "借钱",
+          "color": "#42D6CE"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "无异于养白眼狼甚至",
+      "start": 39.561,
+      "end": 41.134,
+      "hot": [
+        {
+          "word": "白眼狼",
+          "color": "#FF6B6B"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "会把对方养成不知",
+      "start": 41.134,
+      "end": 42.32,
+      "hot": [
+        {
+          "word": "养成不",
+          "color": "#FF7EB6"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "感恩的人从心里层面看",
+      "start": 42.32,
+      "end": 44.06,
+      "hot": [
+        {
+          "word": "心里层",
+          "color": "#FF9F43"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "你有没有想过那些手头",
+      "start": 44.14,
+      "end": 45.955,
+      "hot": [
+        {
+          "word": "想过那",
+          "color": "#FFD23F"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "紧的人为什么总找你借钱",
+      "start": 45.955,
+      "end": 47.894,
+      "hot": [
+        {
+          "word": "借钱",
+          "color": "#42D6CE"
+        },
+        {
+          "word": "为什么",
+          "color": "#42D6CE"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "真不是因为你们关系有",
+      "start": 47.974,
+      "end": 49.551,
+      "hot": [
+        {
+          "word": "关系",
+          "color": "#FFD23F"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "多好而是你在他认识的",
+      "start": 49.551,
+      "end": 51.09,
+      "hot": [
+        {
+          "word": "是你在",
+          "color": "#4DA3FF"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "人里最不起眼最好欺负",
+      "start": 51.09,
+      "end": 52.861,
+      "hot": [
+        {
+          "word": "不起眼",
+          "color": "#7CFC98"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "你先别急着反驳我问你",
+      "start": 52.941,
+      "end": 54.734,
+      "hot": [
+        {
+          "word": "着反驳",
+          "color": "#C792EA"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "如果一个人对你很",
+      "start": 54.814,
+      "end": 55.964,
+      "hot": [
+        {
+          "word": "人对你",
+          "color": "#FF6B6B"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "重要比如你的直属",
+      "start": 55.964,
+      "end": 57.251,
+      "hot": [
+        {
+          "word": "的直属",
+          "color": "#FF7EB6"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "领导或者你的贵人",
+      "start": 57.251,
+      "end": 58.631,
+      "hot": [
+        {
+          "word": "的贵人",
+          "color": "#FF9F43"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "你会去找他借钱吗",
+      "start": 58.711,
+      "end": 60.025,
+      "hot": [
+        {
+          "word": "借钱",
+          "color": "#42D6CE"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "大概率不会因为",
+      "start": 60.105,
+      "end": 61.262,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "你重视他怕借钱这件",
+      "start": 61.262,
+      "end": 62.852,
+      "hot": [
+        {
+          "word": "借钱",
+          "color": "#42D6CE"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "事破坏你们的关系同理",
+      "start": 62.852,
+      "end": 64.613,
+      "hot": [
+        {
+          "word": "关系",
+          "color": "#FFD23F"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "你会找那些脾气暴躁",
+      "start": 64.693,
+      "end": 66.236,
+      "hot": [
+        {
+          "word": "那些脾",
+          "color": "#FFD23F"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "凡事较真会一直催债",
+      "start": 66.316,
+      "end": 67.9,
+      "hot": [
+        {
+          "word": "会一直",
+          "color": "#42D6CE"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "的人借吗也不会所以",
+      "start": 67.9,
+      "end": 69.483,
+      "hot": [
+        {
+          "word": "不会所",
+          "color": "#4DA3FF"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "最后他只会把目标",
+      "start": 69.483,
+      "end": 70.83,
+      "hot": [
+        {
+          "word": "把目标",
+          "color": "#7CFC98"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "锁定在那些对他来说",
+      "start": 70.91,
+      "end": 72.46,
+      "hot": [
+        {
+          "word": "他来说",
+          "color": "#C792EA"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "有你没你都无所谓的人",
+      "start": 72.54,
+      "end": 73.981,
+      "hot": [
+        {
+          "word": "所谓的",
+          "color": "#FF6B6B"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "身上因为他知道善良",
+      "start": 73.981,
+      "end": 75.46,
+      "hot": [
+        {
+          "word": "知道善",
+          "color": "#FF7EB6"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "心软好说话还特别",
+      "start": 75.46,
+      "end": 76.842,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "爱面子的人最容易",
+      "start": 76.842,
+      "end": 78.218,
+      "hot": [
+        {
+          "word": "面子",
+          "color": "#FF9F43"
+        },
+        {
+          "word": "最容易",
+          "color": "#FFD23F"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "成功我身边就有一个",
+      "start": 78.218,
+      "end": 79.651,
+      "hot": [
+        {
+          "word": "有一个",
+          "color": "#42D6CE"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "很典型的例子这也是我",
+      "start": 79.651,
+      "end": 81.187,
+      "hot": [
+        {
+          "word": "这也是",
+          "color": "#4DA3FF"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "多年来不轻易借钱的原因",
+      "start": 81.187,
+      "end": 82.748,
+      "hot": [
+        {
+          "word": "借钱",
+          "color": "#42D6CE"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "一个做生意的朋友",
+      "start": 82.828,
+      "end": 84.075,
+      "hot": [
+        {
+          "word": "朋友",
+          "color": "#7CFC98"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "当时资金周转不开",
+      "start": 84.155,
+      "end": 85.432,
+      "hot": [
+        {
+          "word": "周转",
+          "color": "#C792EA"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "需要借钱他没有找平时",
+      "start": 85.512,
+      "end": 87.256,
+      "hot": [
+        {
+          "word": "借钱",
+          "color": "#42D6CE"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "经常来往的合作伙伴",
+      "start": 87.256,
+      "end": 88.65,
+      "hot": [
+        {
+          "word": "往的合",
+          "color": "#FF6B6B"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "也没有找关系亲近",
+      "start": 88.73,
+      "end": 90,
+      "hot": [
+        {
+          "word": "关系",
+          "color": "#FFD23F"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "的亲戚反而翻遍",
+      "start": 90,
+      "end": 91.161,
+      "hot": [
+        {
+          "word": "亲戚",
+          "color": "#FF7EB6"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "通讯录找到一个多年",
+      "start": 91.161,
+      "end": 92.642,
+      "hot": [
+        {
+          "word": "一个多",
+          "color": "#FF9F43"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "没怎么来往的远方亲戚",
+      "start": 92.642,
+      "end": 94.221,
+      "hot": [
+        {
+          "word": "亲戚",
+          "color": "#FF7EB6"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "有人问他你为什么找他",
+      "start": 94.301,
+      "end": 96.015,
+      "hot": [
+        {
+          "word": "为什么",
+          "color": "#42D6CE"
+        },
+        {
+          "word": "你为什",
+          "color": "#FFD23F"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "你们平时也不怎么联系",
+      "start": 96.095,
+      "end": 97.43,
+      "hot": [
+        {
+          "word": "也不怎",
+          "color": "#42D6CE"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "他说得很直接因为他",
+      "start": 97.51,
+      "end": 98.927,
+      "hot": [
+        {
+          "word": "很直接",
+          "color": "#4DA3FF"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "老实人好还特别要",
+      "start": 98.927,
+      "end": 100.493,
+      "hot": [
+        {
+          "word": "人好还",
+          "color": "#7CFC98"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "面子我开口他肯定",
+      "start": 100.493,
+      "end": 102.092,
+      "hot": [
+        {
+          "word": "面子",
+          "color": "#FF9F43"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "不好意思拒绝就算",
+      "start": 102.092,
+      "end": 103.409,
+      "hot": [
+        {
+          "word": "拒绝",
+          "color": "#C792EA"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "我拖一段时间他那么要",
+      "start": 103.409,
+      "end": 105.051,
+      "hot": [
+        {
+          "word": "时间他",
+          "color": "#FF6B6B"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "面子也拉不下脸来",
+      "start": 105.051,
+      "end": 106.328,
+      "hot": [
+        {
+          "word": "面子",
+          "color": "#FF9F43"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "催我你明白了吗",
+      "start": 106.328,
+      "end": 107.404,
+      "hot": [
+        {
+          "word": "你明白",
+          "color": "#FF7EB6"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "在借钱的人眼里",
+      "start": 107.484,
+      "end": 108.619,
+      "hot": [
+        {
+          "word": "借钱",
+          "color": "#42D6CE"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "你不一定是他最好的朋友",
+      "start": 108.699,
+      "end": 110.4,
+      "hot": [
+        {
+          "word": "朋友",
+          "color": "#7CFC98"
+        },
+        {
+          "word": "定是他",
+          "color": "#FF9F43"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "但很可能是他觉得",
+      "start": 110.48,
+      "end": 111.68,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "最安全代价最小的选择",
+      "start": 111.68,
+      "end": 113.41,
+      "hot": [
+        {
+          "word": "代价",
+          "color": "#FFD23F"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "所以这能叫信任吗",
+      "start": 113.49,
+      "end": 114.997,
+      "hot": [
+        {
+          "word": "以这能",
+          "color": "#42D6CE"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "真正在乎你信任你的人",
+      "start": 115.077,
+      "end": 116.957,
+      "hot": [
+        {
+          "word": "你信任",
+          "color": "#4DA3FF"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "会想办法不给你添",
+      "start": 117.037,
+      "end": 118.305,
+      "hot": [
+        {
+          "word": "办法不",
+          "color": "#7CFC98"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "麻烦只有把你当成",
+      "start": 118.305,
+      "end": 119.554,
+      "hot": [
+        {
+          "word": "只有把",
+          "color": "#C792EA"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "提款机的人才会毫",
+      "start": 119.554,
+      "end": 120.818,
+      "hot": [
+        {
+          "word": "的人才",
+          "color": "#FF6B6B"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "无心理负担地来麻烦你",
+      "start": 120.818,
+      "end": 122.4,
+      "hot": [
+        {
+          "word": "担地来",
+          "color": "#FF7EB6"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "说完心理层面再说现实",
+      "start": 122.48,
+      "end": 124.308,
+      "hot": [
+        {
+          "word": "面再说",
+          "color": "#FF9F43"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "层面现在是信用社会",
+      "start": 124.308,
+      "end": 125.875,
+      "hot": [
+        {
+          "word": "信用",
+          "color": "#FFD23F"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "只要你是个成年人",
+      "start": 125.955,
+      "end": 127.175,
+      "hot": [
+        {
+          "word": "是个成",
+          "color": "#42D6CE"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "真遇到急用钱的情况",
+      "start": 127.255,
+      "end": 128.732,
+      "hot": [
+        {
+          "word": "急用钱",
+          "color": "#4DA3FF"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "随便找个正规平台都能",
+      "start": 128.812,
+      "end": 130.649,
+      "hot": [
+        {
+          "word": "正规平",
+          "color": "#7CFC98"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "想办法凑个几万块应急",
+      "start": 130.649,
+      "end": 132.366,
+      "hot": [
+        {
+          "word": "个几万",
+          "color": "#C792EA"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "根本没必要找身边人借",
+      "start": 132.446,
+      "end": 134.015,
+      "hot": [
+        {
+          "word": "要找身",
+          "color": "#FF6B6B"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "这些正规平台手续简单",
+      "start": 134.095,
+      "end": 135.867,
+      "hot": [
+        {
+          "word": "正规平",
+          "color": "#7CFC98"
+        },
+        {
+          "word": "平台手",
+          "color": "#FF7EB6"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "到账也快一个真正只是",
+      "start": 135.947,
+      "end": 137.726,
+      "hot": [
+        {
+          "word": "快一个",
+          "color": "#FF9F43"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "临时周转有偿还能力的",
+      "start": 137.726,
+      "end": 139.436,
+      "hot": [
+        {
+          "word": "周转",
+          "color": "#C792EA"
+        },
+        {
+          "word": "还能力",
+          "color": "#FFD23F"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "人肯定会优先选择这些",
+      "start": 139.436,
+      "end": 141.234,
+      "hot": [
+        {
+          "word": "会优先",
+          "color": "#42D6CE"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "正规渠道因为利息透明",
+      "start": 141.234,
+      "end": 143.038,
+      "hot": [
+        {
+          "word": "利息",
+          "color": "#4DA3FF"
+        },
+        {
+          "word": "规渠道",
+          "color": "#FF9F43"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "流程规范还能积累信用",
+      "start": 143.118,
+      "end": 144.832,
+      "hot": [
+        {
+          "word": "信用",
+          "color": "#FFD23F"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "所以一个人放",
+      "start": 144.912,
+      "end": 145.876,
+      "hot": [
+        {
+          "word": "个人放",
+          "color": "#7CFC98"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "着这些方便快捷的渠道",
+      "start": 145.876,
+      "end": 147.483,
+      "hot": [
+        {
+          "word": "捷的渠",
+          "color": "#C792EA"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "不用非要厚着脸皮",
+      "start": 147.483,
+      "end": 148.885,
+      "hot": [
+        {
+          "word": "着脸皮",
+          "color": "#FF6B6B"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "找身边人开口只有一种",
+      "start": 148.885,
+      "end": 150.569,
+      "hot": [
+        {
+          "word": "只有一",
+          "color": "#FF7EB6"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "可能他在正规渠道",
+      "start": 150.569,
+      "end": 152.014,
+      "hot": [
+        {
+          "word": "规渠道",
+          "color": "#FF9F43"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "借不到钱了已经入不敷出",
+      "start": 152.014,
+      "end": 153.839,
+      "hot": [
+        {
+          "word": "经入不",
+          "color": "#FFD23F"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "了这个时候他向你",
+      "start": 153.839,
+      "end": 155.258,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "借钱就是在利用你们的",
+      "start": 155.258,
+      "end": 156.815,
+      "hot": [
+        {
+          "word": "借钱",
+          "color": "#42D6CE"
+        },
+        {
+          "word": "在利用",
+          "color": "#42D6CE"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "关系做最后的挣扎",
+      "start": 156.815,
+      "end": 158.173,
+      "hot": [
+        {
+          "word": "关系",
+          "color": "#FFD23F"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "你把钱借给他又不能像",
+      "start": 158.253,
+      "end": 160.104,
+      "hot": [
+        {
+          "word": "把钱借",
+          "color": "#7CFC98"
+        },
+        {
+          "word": "借给他",
+          "color": "#4DA3FF"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "平台那样天天催所以他",
+      "start": 160.104,
+      "end": 161.994,
+      "hot": [
+        {
+          "word": "天天催",
+          "color": "#7CFC98"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "还钱的优先级肯定最低",
+      "start": 161.994,
+      "end": 163.781,
+      "hot": [
+        {
+          "word": "先级肯",
+          "color": "#C792EA"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "甚至他压根就没打算还",
+      "start": 163.861,
+      "end": 165.606,
+      "hot": [
+        {
+          "word": "根就没",
+          "color": "#FF6B6B"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "尤其是那些只借几千块的",
+      "start": 165.686,
+      "end": 167.583,
+      "hot": [
+        {
+          "word": "些只借",
+          "color": "#FF7EB6"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "你别抱希望大概率",
+      "start": 167.663,
+      "end": 168.862,
+      "hot": [
+        {
+          "word": "希望大",
+          "color": "#FF9F43"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "还不了所以在这个时代",
+      "start": 168.862,
+      "end": 170.504,
+      "hot": [
+        {
+          "word": "以在这",
+          "color": "#FFD23F"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "有个人性铁律",
+      "start": 170.584,
+      "end": 171.62,
+      "hot": [
+        {
+          "word": "性铁律",
+          "color": "#42D6CE"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "一个人一旦开始借钱",
+      "start": 171.7,
+      "end": 173.157,
+      "hot": [
+        {
+          "word": "借钱",
+          "color": "#42D6CE"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "就不再是原来的他了",
+      "start": 173.237,
+      "end": 174.579,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "钱一旦从你口袋里",
+      "start": 174.659,
+      "end": 176.011,
+      "hot": [
+        {
+          "word": "一旦从",
+          "color": "#4DA3FF"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "出去就再也不是你的了",
+      "start": 176.011,
+      "end": 177.651,
+      "hot": [
+        {
+          "word": "出去就",
+          "color": "#4DA3FF"
+        },
+        {
+          "word": "再也不",
+          "color": "#7CFC98"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "往严重了说你借别人",
+      "start": 177.731,
+      "end": 179.194,
+      "hot": [
+        {
+          "word": "了说你",
+          "color": "#C792EA"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "钱本质上是把自己的一部分",
+      "start": 179.194,
+      "end": 181.016,
+      "hot": [
+        {
+          "word": "本质",
+          "color": "#FF6B6B"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "生命借出去了因为",
+      "start": 181.256,
+      "end": 182.64,
+      "hot": [
+        {
+          "word": "借出去",
+          "color": "#FF7EB6"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "这些钱是你日复一日",
+      "start": 182.64,
+      "end": 184.166,
+      "hot": [
+        {
+          "word": "些钱是",
+          "color": "#FF9F43"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "年复一年辛苦挣",
+      "start": 184.246,
+      "end": 185.568,
+      "hot": [
+        {
+          "word": "复一年",
+          "color": "#FFD23F"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "来的本来这些钱可以",
+      "start": 185.568,
+      "end": 187.049,
+      "hot": [
+        {
+          "word": "的本来",
+          "color": "#42D6CE"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "帮你加速成功抵御",
+      "start": 187.049,
+      "end": 188.315,
+      "hot": [
+        {
+          "word": "帮你加",
+          "color": "#4DA3FF"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "风险甚至可以用来",
+      "start": 188.315,
+      "end": 189.759,
+      "hot": [
+        {
+          "word": "风险",
+          "color": "#7CFC98"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "投资自己学习新技能",
+      "start": 189.759,
+      "end": 191.341,
+      "hot": [
+        {
+          "word": "投资",
+          "color": "#C792EA"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "或者开创事业结果你",
+      "start": 191.421,
+      "end": 192.916,
+      "hot": [
+        {
+          "word": "创事业",
+          "color": "#FF6B6B"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "把钱借出去了相当于",
+      "start": 192.916,
+      "end": 194.384,
+      "hot": [
+        {
+          "word": "把钱借",
+          "color": "#7CFC98"
+        },
+        {
+          "word": "借出去",
+          "color": "#FF7EB6"
+        },
+        {
+          "word": "去了相",
+          "color": "#FF7EB6"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "把自己多年的生命",
+      "start": 194.384,
+      "end": 195.609,
+      "hot": [
+        {
+          "word": "年的生",
+          "color": "#FF9F43"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "成果拱手让人让别人",
+      "start": 195.609,
+      "end": 197.157,
+      "hot": [
+        {
+          "word": "人让别",
+          "color": "#FFD23F"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "挥霍而你自己却在牺牲",
+      "start": 197.157,
+      "end": 198.878,
+      "hot": [
+        {
+          "word": "却在牺",
+          "color": "#42D6CE"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "你自己都不珍惜不重视",
+      "start": 198.958,
+      "end": 200.489,
+      "hot": [
+        {
+          "word": "不重视",
+          "color": "#4DA3FF"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "自己的钱",
+      "start": 200.489,
+      "end": 201.102,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "就别指望别人会当回事",
+      "start": 201.182,
+      "end": 202.808,
+      "hot": [
+        {
+          "word": "指望别",
+          "color": "#7CFC98"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "所以说借钱本身",
+      "start": 202.888,
+      "end": 204.208,
+      "hot": [
+        {
+          "word": "借钱",
+          "color": "#42D6CE"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "就是高风险行为",
+      "start": 204.288,
+      "end": 205.411,
+      "hot": [
+        {
+          "word": "风险",
+          "color": "#7CFC98"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "如果你真的知道自己的",
+      "start": 205.651,
+      "end": 207.326,
+      "hot": [
+        {
+          "word": "知道自",
+          "color": "#C792EA"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "钱很重要那你不仅要会",
+      "start": 207.326,
+      "end": 208.978,
+      "hot": [
+        {
+          "word": "仅要会",
+          "color": "#FF6B6B"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "赚钱省钱更要学会",
+      "start": 208.978,
+      "end": 210.339,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "不轻易借钱给别人",
+      "start": 210.339,
+      "end": 211.7,
+      "hot": [
+        {
+          "word": "借钱",
+          "color": "#42D6CE"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "守住自己的财富",
+      "start": 211.78,
+      "end": 212.973,
+      "hot": [
+        {
+          "word": "财富",
+          "color": "#FF7EB6"
+        },
+        {
+          "word": "住自己",
+          "color": "#FF9F43"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "就是守住自己生命的重量和",
+      "start": 213.053,
+      "end": 214.857,
+      "hot": [
+        {
+          "word": "住自己",
+          "color": "#FF9F43"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "尊严所以别轻易借钱",
+      "start": 214.857,
+      "end": 216.436,
+      "hot": [
+        {
+          "word": "借钱",
+          "color": "#42D6CE"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "不是冷漠而是清醒",
+      "start": 216.676,
+      "end": 218.012,
+      "hot": [
+        {
+          "word": "清醒",
+          "color": "#FFD23F"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "好了这里是财富认知局",
+      "start": 218.312,
+      "end": 219.927,
+      "hot": [
+        {
+          "word": "财富",
+          "color": "#FF7EB6"
+        },
+        {
+          "word": "认知",
+          "color": "#42D6CE"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "如果你觉得这个",
+      "start": 220.167,
+      "end": 221.27,
+      "hot": [
+        {
+          "word": "你觉得",
+          "color": "#4DA3FF"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "视频戳中了你请点赞",
+      "start": 221.27,
+      "end": 222.823,
+      "hot": [
+        {
+          "word": "中了你",
+          "color": "#7CFC98"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "关注我们下期再见",
+      "start": 222.823,
+      "end": 224.156,
+      "hot": [
+        {
+          "word": "们下期",
+          "color": "#C792EA"
+        }
+      ]
+    }
+  ]
+}
