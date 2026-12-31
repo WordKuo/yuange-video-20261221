@@ -7,6 +7,7 @@ import {
 } from "remotion";
 import type { BrushStyle } from "./types";
 import { ease } from "./theme";
+import { availableLineWidth, type Anchor } from "./text-layout";
 
 const family = "CognitionBrush";
 let ready: Promise<void> | undefined;
@@ -171,19 +172,22 @@ export function BrushTitle({
   text,
   style,
   age,
+  anchor = { x: 960, y: style.y ?? 540 },
 }: {
   text: string;
   style: BrushStyle;
   age: number;
+  anchor?: Anchor;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const adjustedSize = anchor.x === 960 && anchor.y >= 500 && anchor.y <= 600 ? style.size : Math.min(style.size ?? 352, availableLineWidth(anchor.x) / (Array.from(text).length + 0.85), (Math.min(anchor.y, 1080-anchor.y)-32) / 0.72);
   useLayoutEffect(() => {
     const handle = delayRender("Load calligraphy");
     let live = true;
     fontReady()
       .then(() => {
         if (!live) return;
-        paint(ref.current!, text, style);
+        paint(ref.current!, text, adjustedSize === style.size ? style : { ...style, size: adjustedSize });
         live = false;
         continueRender(handle);
       })
@@ -193,7 +197,7 @@ export function BrushTitle({
       live = false;
       continueRender(handle);
     };
-  }, [text, style]);
+  }, [text, style, adjustedSize]);
   const progress = style.enter === 0 ? 1 : ease(age / (style.enter ?? 0.14));
   return (
     <>
@@ -202,8 +206,8 @@ export function BrushTitle({
           position: "absolute",
           inset: 0,
           background:
-            "radial-gradient(ellipse 51% 27% at 50% " +
-            (style.y ?? 540) +
+            "radial-gradient(ellipse 51% 27% at " + anchor.x + "px " +
+            anchor.y +
             "px,rgba(0,0,0,.66),transparent)",
           opacity: progress,
         }}
@@ -215,8 +219,8 @@ export function BrushTitle({
         height={660}
         style={{
           position: "absolute",
-          top: (style.y ?? 540) - 330,
-          left: 0,
+          top: anchor.y - 330,
+          left: anchor.x - 960,
           mixBlendMode: "screen",
           clipPath: `inset(0 ${(1 - progress) * 100}% 0 0)`,
           transform: `scale(${1 + 0.055 * (1 - progress)})`,

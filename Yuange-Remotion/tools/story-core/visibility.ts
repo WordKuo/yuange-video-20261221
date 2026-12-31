@@ -6,6 +6,8 @@ import {
   wordGroups,
 } from "../../src/cognition/subtitle-motion";
 import { subtitleFit } from "../../src/cognition/subtitleFit";
+import { BODY_SUBTITLE_CENTER_Y, HOOK_SUBTITLE_CENTER_Y } from "../../src/cognition/theme";
+import { resolveTextPosition, availableLineWidth, availableBodySize } from "../../src/cognition/text-layout";
 import type { Story } from "../../src/cognition/story-types";
 import { frame } from "./validate";
 
@@ -13,7 +15,7 @@ type Sync = {
   source?: string;
   rows?: { cue: number; speech: [number, number] }[];
 };
-type Sample = { from: number; pixels: Uint8Array };
+type Sample = { from: number; pixels: Uint8Array; centerPixels?: Uint8Array; fullFrame?: boolean };
 type Warning = {
   code: string;
   location: string;
@@ -22,7 +24,23 @@ type Warning = {
   severity: "warning";
 };
 const round = (v: number) => Math.round(v * 1000) / 1000;
-const stride = 440 * 96;
+// Preview is downscaled from 1920×1080 to 480×270; follow the actual body anchor.
+export const previewCrop = {
+  width: 440,
+  height: 96,
+  x: 20,
+  y: Math.round(BODY_SUBTITLE_CENTER_Y / 4 - 48),
+};
+export const centerPreviewCrop = {
+  ...previewCrop,
+  y: Math.round(HOOK_SUBTITLE_CENTER_Y / 4 - 48),
+};
+const stride = previewCrop.width * previewCrop.height;
+export const fullPreview = { width: 480, height: 270 };
+export function cropForAnchor(anchor: { x: number; y: number }) {
+  const width = Math.min(440, Math.max(60, Math.round((availableLineWidth(anchor.x) + 80) / 4)));
+  return { width, height: 96, x: Math.max(0, Math.min(fullPreview.width-width, Math.round(anchor.x/4-width/2))), y: Math.max(0, Math.min(fullPreview.height-96, Math.round(anchor.y/4-48))) };
+}
 
 // Bright strokes in a stable cue frame form a local contrast reference. This
 // measures pixels, not recognition, comprehension or the first phoneme.
@@ -30,21 +48,25 @@ export function contrastFrame(
   gray: Uint8Array,
   first: number,
   end: number,
+  crop?: { width: number; height: number; x: number; y: number },
 ): number | null {
-  if (first < 0 || end * stride > gray.length || end - first < 5) return null;
-  const ref = (end - 2) * stride;
+  const frameStride = crop ? fullPreview.width * fullPreview.height : stride;
+  if (first < 0 || end * frameStride > gray.length || end - first < 5) return null;
+  const ref = (end - 2) * frameStride;
+  const w = crop?.width ?? previewCrop.width, h = crop?.height ?? previewCrop.height;
   const mask: number[] = [];
-  for (let j = 0; j < stride; j++) {
-    if (gray[ref + j] >= 165 && gray[ref + j] - gray[first * stride + j] >= 65)
+  for (let i = 0; i < h; i++) for (let k = 0; k < w; k++) {
+    const j = crop ? (crop.y + i) * fullPreview.width + crop.x + k : i * w + k;
+    if (gray[ref + j] >= 165 && gray[ref + j] - gray[first * frameStride + j] >= 65)
       mask.push(j);
   }
-  if (mask.length < 100 || mask.length > stride * 0.38) return null;
+  if (mask.length < 100 || mask.length > w * h * 0.38) return null;
   let sustained = false;
   for (let f = first + 1; f < end; f++) {
     let count = 0;
     for (const j of mask) {
-      const base = gray[first * stride + j];
-      if (gray[f * stride + j] - base >= (gray[ref + j] - base) * 0.6) count++;
+      const base = gray[first * frameStride + j];
+      if (gray[f * frameStride + j] - base >= (gray[ref + j] - base) * 0.6) count++;
     }
     const hit = count >= mask.length * 0.65;
     if (hit && sustained) return f - 1;
@@ -71,7 +93,8 @@ export function visibility(d: Story, sync: Sync, sample?: Sample) {
     if (s.type !== "body")
       return { cue, anim: "brush", measurement: "unsupported" };
     const anim = s.anim ?? "fade";
-    const { text, marks } = subtitleFit({ ...s, anim }, "global");
+    const anchor = resolveTextPosition("body", s.position, d.subtitleLayout);
+    const { text, marks } = subtitleFit({ ...s, anim }, "global", availableLineWidth(anchor.x), availableBodySize(anchor.y));
     let estimate: number;
     if (isEffect(anim)) {
       const requested = s.animFrames ?? effectFrames[anim];
@@ -112,16 +135,23 @@ export function visibility(d: Story, sync: Sync, sample?: Sample) {
       entryBudgetFrames: estimate,
       voiceStart: voice ?? null,
     };
+    const crop = sample?.fullFrame ? cropForAnchor(anchor) : undefined;
+    // Retain the prior two-crop fixture API; arbitrary coordinates require the full frame.
+    const pixels = sample?.fullFrame ? sample.pixels :
+      anchor.x === 960 && anchor.y === HOOK_SUBTITLE_CENTER_Y ? sample?.centerPixels :
+      anchor.x === 960 && anchor.y === BODY_SUBTITLE_CENTER_Y ? sample?.pixels : undefined;
+    const frameStride = crop ? fullPreview.width * fullPreview.height : stride;
     if (
-      !sample ||
+      !sample || !pixels ||
       start < sample.from ||
-      end > sample.from + sample.pixels.length / stride
+      end > sample.from + pixels.length / frameStride
     )
       return { ...result, measurement: "not-sampled" };
     const hit = contrastFrame(
-      sample.pixels,
+      pixels,
       start - sample.from,
       end - sample.from,
+      crop,
     );
     if (hit === null) {
       warn(

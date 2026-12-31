@@ -13,6 +13,8 @@ for (const file of [
   "src/cognition/types.ts",
   "src/cognition/subtitle-motion.ts",
   "src/cognition/subtitleFit.ts",
+  "src/cognition/theme.ts",
+  "src/cognition/text-layout.ts",
   "src/cognition/story-types.ts",
   ...fs
     .readdirSync(path.join(__dirname, "story-core"))

@@ -20,12 +20,18 @@ export interface Cue {
   hot?: HotMark[]; // 本句重点词，可带语义色（可选；不传则用 5.3 的默认词表匹配）
 }
 
+// Coordinates are visual centers on the fixed 1920×1080 composition.
+export type TextAnchor = { x?: number; y?: number };
+export type SubtitlePosition = "center" | "lower" | "upper" | TextAnchor;
+export type SubtitleLayout = Partial<Record<"body" | "hook" | "brush" | "chapter", TextAnchor>>;
+
 export interface SubtitlePage {
   // 分页结果（也可由外部直接喂，见 5.4）
   start: number; // 页首时间，秒，全片绝对时间
   end: number;
   text: string; // 已去标点，4~10 字，一行
   anim: SubtitleAnim;
+  position?: SubtitlePosition;
   animFrames?: number;
   brush?: BrushStyle;
   hot?: HotMark[];

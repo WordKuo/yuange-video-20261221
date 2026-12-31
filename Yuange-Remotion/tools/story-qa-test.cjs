@@ -84,7 +84,7 @@ try {
   execFileSync("ffmpeg", [
     "-v", "error", "-f", "lavfi", "-i",
     "color=black:s=480x270:r=30:d=1",
-    "-vf", "drawbox=x=200:y=110:w=80:h=24:color=white:t=fill:enable='gte(n,8)'",
+    "-vf", "drawbox=x=200:y=183:w=80:h=24:color=white:t=fill:enable='gte(n,8)'",
     "-c:v", "libx264", "-preset", "ultrafast", clip,
   ]);
   const visual = run(base, ["--preview", clip, "--from", "2"]);
@@ -93,6 +93,16 @@ try {
   assert.equal(visual.visual.rows[1].cueDelay, 0.267);
   assert.equal(visual.visual.rows[1].voiceDelta, null);
   has(run(base, ["--preview", clip], 1), "INPUT");
+  // Center hooks use the original center crop, not the lower caption crop.
+  const centered = { ...base, subtitles: base.subtitles.map((s, i) => i === 1 ? { ...s, position: "center" } : s) };
+  const centerClip = temp + "/contrast-center.mp4";
+  execFileSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "color=black:s=480x270:r=30:d=1", "-vf", "drawbox=x=200:y=110:w=80:h=24:color=white:t=fill:enable='gte(n,8)'", "-c:v", "libx264", "-preset", "ultrafast", centerClip]);
+  assert.equal(run(centered, ["--preview", centerClip, "--from", "2"]).visual.rows[1].cueDelay, 0.267);
+  assert.equal(run(centered, ["--preview", clip, "--from", "2"]).visual.rows[1].measurement, "unknown");
+  const custom = { ...base, subtitleLayout: { body: { x: 720, y: 360 } } };
+  const customClip = temp + "/contrast-custom.mp4";
+  execFileSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "color=black:s=480x270:r=30:d=1", "-vf", "drawbox=x=160:y=78:w=36:h=24:color=white:t=fill:enable='gte(n,8)'", "-c:v", "libx264", "-preset", "ultrafast", customClip]);
+  assert.equal(run(custom, ["--preview", customClip, "--from", "2"]).visual.rows[1].cueDelay, 0.267);
   const missing = run(
     { ...base, scenes: [{ ...base.scenes[0], src: dir + "/none.jpg" }] },
     [],

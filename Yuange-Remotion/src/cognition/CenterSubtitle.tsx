@@ -2,8 +2,11 @@ import { bodyEffect } from "./body-effects";
 import { BrushTitle } from "./BrushTitle";
 import type { CSSProperties } from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
-import { COLORS, black, serif, clamp, ease } from "./theme";
-import type { SubtitlePage } from "./types";
+import {
+  COLORS, black, serif, clamp, ease,
+} from "./theme";
+import type { SubtitlePage, SubtitleLayout } from "./types";
+import { resolveTextPosition, availableLineWidth, availableBodySize } from "./text-layout";
 import { subtitleFit } from "./subtitleFit";
 const shadow = "0 5px 18px " + black(0.85);
 export function CenterSubtitle({
@@ -11,11 +14,13 @@ export function CenterSubtitle({
   sceneKey = "",
   isOpening,
   sceneStart = 0,
+  layout,
 }: {
   pages: SubtitlePage[];
   sceneKey?: string;
   isOpening: boolean;
   sceneStart?: number;
+  layout?: SubtitleLayout;
 }) {
   // Sequence supplies a local frame. Restore its rounded global frame before comparing cue times.
   const { fps } = useVideoConfig(),
@@ -25,8 +30,12 @@ export function CenterSubtitle({
     .reverse()
     .find((p) => p.start <= t);
   if (!page) return null;
-  const { text, marks, colors, size } = subtitleFit(page, sceneKey);
-  if (page.brush) return <BrushTitle text={text} style={page.brush} age={t-page.start} />;
+  const anchor = resolveTextPosition(page.brush ? "brush" : "body",
+    page.position ?? (!page.brush && isOpening ? "center" : undefined),
+    layout, page.brush?.y);
+  const { text, marks, colors, size } = subtitleFit(page, sceneKey,
+    availableLineWidth(anchor.x), availableBodySize(anchor.y));
+  if (page.brush) return <BrushTitle text={text} style={page.brush} age={t-page.start} anchor={anchor} />;
   const age = t - page.start,
     anim = page.anim;
   let opacity = 1,
@@ -63,8 +72,8 @@ export function CenterSubtitle({
     <div
       style={{
         position: "absolute",
-        top: 280,
-        left: 0,
+        top: anchor.y - 260,
+        left: anchor.x - 960,
         width: "100%",
         height: 520,
         display: "flex",

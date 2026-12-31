@@ -21,6 +21,9 @@ export const header = "linear-gradient(rgba(3,4,9,.68),transparent)";
 export const clamp = (x: number) => Math.max(0, Math.min(1, x));
 export const ease = (x: number) => 1 - (1 - clamp(x)) ** 3;
 export const fps = 30;
+// 1920×1080 body captions are centered at 76.9% of the frame.
+export const BODY_SUBTITLE_CENTER_Y = 830;
+export const HOOK_SUBTITLE_CENTER_Y = 540;
 // Ken Burns 缓慢缩放：展开动画（2.4~3.3s）结束后开始，整章剩余时长内匀速；
 // 奇数章（sceneIndex 偶数）1.0→1.08 放大，偶数章 1.08→1.0 缩小。
 // 展开前停在起始值不跳变；scale 恒 ≥1，配合 overflow hidden 裁切不露边。

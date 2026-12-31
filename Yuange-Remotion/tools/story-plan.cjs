@@ -16,7 +16,7 @@ function compile(plan, speech) {
   fields(
     plan,
     "plan",
-    "text audioSrc durationInSeconds scenes tail outro chapters brand notice showRec protect hot",
+    "text audioSrc durationInSeconds scenes tail outro chapters brand notice showRec protect hot subtitleLayout",
   );
   const {
     text,

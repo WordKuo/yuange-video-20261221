@@ -2,7 +2,7 @@ const fs = require("node:fs"),
   path = require("node:path"),
   crypto = require("node:crypto");
 const { execFileSync } = require("node:child_process");
-const { visibility } = require("./story-core.cjs").visibility;
+const { visibility, fullPreview } = require("./story-core.cjs").visibility;
 const { sync } = require("./story-sync.cjs");
 const { parseArgs } = require("node:util");
 const { validate, frame } = require("./validate.cjs");
@@ -193,21 +193,19 @@ function decodePreview(file, from) {
       input,
       "-an",
       "-vf",
-      "scale=480:270,crop=440:96:20:87,format=gray",
+      `scale=${fullPreview.width}:${fullPreview.height},format=gray`,
       "-frames:v",
       "900",
       "-f",
       "rawvideo",
       "-",
     ],
-    { maxBuffer: 40 * 1024 * 1024 },
+    { maxBuffer: 128 * 1024 * 1024 },
   );
-  if (
-    !pixels.length ||
-    pixels.length !== frame(Number(info.duration)) * 440 * 96
-  )
+  const size = frame(Number(info.duration)) * fullPreview.width * fullPreview.height;
+  if (!size || pixels.length !== size)
     throw Error("样片解码帧数不符");
-  return { from: frame(Number(from)), pixels };
+  return { from: frame(Number(from)), pixels, fullFrame: true };
 }
 function inspect(d, reference, cuts, tmp, previous, alignment, sample) {
   const result = {

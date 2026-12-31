@@ -139,6 +139,7 @@
     {
       "type": "body",
       "text": "未来十年会诞生一大批富豪",
+      "position": "center",
       "start": 0,
       "end": 1.64,
       "hot": [
@@ -155,6 +156,7 @@
     {
       "type": "body",
       "text": "而你之所以刷到这条视频",
+      "position": "center",
       "start": 1.94,
       "end": 3.34,
       "hot": []
@@ -162,6 +164,7 @@
     {
       "type": "body",
       "text": "不是什么天生自带财运",
+      "position": "center",
       "start": 3.34,
       "end": 4.82,
       "hot": []
@@ -169,6 +172,7 @@
     {
       "type": "body",
       "text": "而是因为你骨子里",
+      "position": "center",
       "start": 4.96,
       "end": 5.96,
       "hot": []
@@ -176,6 +180,7 @@
     {
       "type": "body",
       "text": "对现状的不甘心",
+      "position": "center",
       "start": 5.96,
       "end": 6.82,
       "hot": [
@@ -188,6 +193,7 @@
     {
       "type": "body",
       "text": "已经积压到了极点",
+      "position": "center",
       "start": 6.82,
       "end": 7.86,
       "hot": []

@@ -1,6 +1,12 @@
 {
   "version": 1,
   "durationInSeconds": 5,
+  "subtitleLayout": {
+    "body": {"x": 960, "y": 830},
+    "hook": {"x": 960, "y": 540},
+    "brush": {"x": 960, "y": 540},
+    "chapter": {"x": 960, "y": 98}
+  },
   "scenes": [
     { "start": 0, "type": "image", "src": "cognition/ep07-freeze/01.jpg" },
     { "start": 2, "type": "micro", "src": "cognition/ep04/01-motion.mp4" },
@@ -20,6 +26,7 @@
       "start": 0,
       "end": 1.7,
       "text": "留一点现金",
+      "position": "center",
       "anim": "gold",
       "hot": [{ "word": "现金", "color": "#42D6CE" }]
     },

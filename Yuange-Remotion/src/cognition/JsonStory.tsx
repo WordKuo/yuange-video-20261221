@@ -18,6 +18,7 @@ import { BrandMark } from "./BrandMark";
 import { Notice } from "./Notice";
 import { RecDot } from "./RecDot";
 import { filmShade, serif, COLORS, fps } from "./theme";
+import { resolveTextPosition, availableLineWidth } from "./text-layout";
 
 const at = (s: number) => Math.round(s * fps);
 export function ShotLayer({
@@ -100,6 +101,7 @@ export function JsonStory({ story: d }: { story: Story }) {
   const frame = useCurrentFrame();
   const active = (x: Timed) => at(x.start) <= frame && frame < at(x.end);
   const chapter = d.chapters?.find(active);
+  const chapterAnchor = resolveTextPosition("chapter", chapter?.position, d.subtitleLayout);
   const sub = d.subtitles.find(active);
   const page: SubtitlePage | undefined = sub && {
     text: sub.text,
@@ -109,6 +111,7 @@ export function JsonStory({ story: d }: { story: Story }) {
     ...(sub.type === "body" && sub.animFrames !== undefined
       ? { animFrames: sub.animFrames }
       : {}),
+    position: sub.position,
     ...(sub.type === "brush" ? { brush: sub.brush ?? {} } : { hot: sub.hot }),
   };
   return (
@@ -127,13 +130,13 @@ export function JsonStory({ story: d }: { story: Story }) {
         <div
           style={{
             position: "absolute",
-            top: 62,
+            top: chapterAnchor.y - 36,
             lineHeight: "60px",
-            left: "50%",
+            left: chapterAnchor.x,
             transform: "translateX(-50%)",
             fontFamily: serif,
             fontWeight: 900,
-            fontSize: 52,
+            fontSize: Math.min(52, Math.max(1, Math.floor((availableLineWidth(chapterAnchor.x)-52) / Math.max(1, Array.from(chapter.text).length)))),
             color: COLORS.subtitleHot,
             background: "#0009",
             padding: "6px 26px",
@@ -144,7 +147,7 @@ export function JsonStory({ story: d }: { story: Story }) {
         </div>
       )}
       {page && (
-        <CenterSubtitle pages={[page]} sceneKey="global" isOpening={false} />
+        <CenterSubtitle pages={[page]} sceneKey="global" isOpening={false} layout={d.subtitleLayout} />
       )}
       <Notice text={d.notice} />
       {d.showRec !== false && <RecDot />}

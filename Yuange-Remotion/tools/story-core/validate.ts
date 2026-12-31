@@ -57,11 +57,22 @@ export function asset(
     "需 public 内相对路径并匹配媒体格式",
   );
 }
+function anchor(value: unknown, path: string, role: string) {
+  fields(value, path, "x y");
+  check("x" in value || "y" in value, path, "至少填写 x 或 y");
+  if ("x" in value) range(value.x, path + ".x", 240, 1680);
+  if ("y" in value) range(value.y, path + ".y", role === "chapter" ? 98 : 160, role === "chapter" ? 980 : 880);
+}
+function position(value: unknown, path: string, role: string) {
+  if (typeof value === "string")
+    check(includes(["center", "lower", "upper"], value), path, "支持 center/lower/upper 或坐标对象");
+  else anchor(value, path, role);
+}
 function checkInput(d: unknown): asserts d is StoryInput {
   fields(
     d,
     "root",
-    "version durationInSeconds scenes subtitles chapters audioSrc brand notice showRec outro speechEnd",
+    "version durationInSeconds scenes subtitles chapters audioSrc brand notice showRec outro speechEnd subtitleLayout",
   );
   check(d.version === 1, "version", "仅支持 1");
   range(d.durationInSeconds, "durationInSeconds", 1 / 30, 86400);
@@ -72,6 +83,11 @@ function checkInput(d: unknown): asserts d is StoryInput {
     check(typeof d.showRec === "boolean", "showRec", "需布尔值");
   if ("brand" in d) line(d.brand, "brand", 12);
   if ("notice" in d) line(d.notice, "notice", 40);
+  if ("subtitleLayout" in d) {
+    fields(d.subtitleLayout, "subtitleLayout", "body hook brush chapter");
+    for (const [role, value] of Object.entries(d.subtitleLayout))
+      anchor(value, "subtitleLayout." + role, role);
+  }
   for (const key of ["scenes", "subtitles", "chapters"]) {
     const a = key === "chapters" && d.chapters === undefined ? [] : d[key];
     check(list(a) && (key !== "scenes" || a.length), key, "需数组，场景不可空");
@@ -86,10 +102,10 @@ function checkInput(d: unknown): asserts d is StoryInput {
         scene
           ? "start type src motion fx volume playbackRate"
           : chapter
-            ? "start end type text"
+            ? "start end type text position"
             : x && typeof x === "object" && "type" in x && x.type === "brush"
-              ? "start end type text brush"
-              : "start end type text anim animFrames hot",
+              ? "start end type text brush position"
+              : "start end type text anim animFrames hot position",
       );
       range(x.start, p + ".start", 0, duration);
       const f = frame(x.start);
@@ -137,6 +153,7 @@ function checkInput(d: unknown): asserts d is StoryInput {
         "角色与轨道不匹配",
       );
       line(x.text, p + ".text", chapter ? 14 : x.type === "brush" ? 6 : 12);
+      if ("position" in x) position(x.position, p + ".position", chapter ? "chapter" : String(x.type));
       if (chapter) return;
       const clean = x.text.replace(
         /[，。！？、；：,.!?;:"'“”‘’《》【】（）()…—·]/g,

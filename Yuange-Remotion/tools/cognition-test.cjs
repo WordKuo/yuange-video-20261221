@@ -73,7 +73,9 @@ console.log("QA checks passed");
     wordGroups,
   } = require("../out/tests/subtitle-motion");
   const { subtitleFit } = require("../out/tests/subtitleFit");
-  const { visibility } = require("./story-core.cjs").visibility;
+  const { visibility, previewCrop, centerPreviewCrop } = require("./story-core.cjs").visibility;
+  assert.deepEqual(previewCrop, { width: 440, height: 96, x: 20, y: 160 });
+  assert.deepEqual(centerPreviewCrop, { width: 440, height: 96, x: 20, y: 87 });
   const { validate } = require("./validate.cjs");
   const demo = validate(require("../story.effects.example.json"));
   const pages = demo.subtitles;
@@ -89,6 +91,12 @@ console.log("QA checks passed");
   });
   for (const patch of [
     { anim: "unknown" },
+    { position: "top" },
+    { position: { x: 10, y: 500 } },
+    { position: { y: 1000 } },
+    { position: {} },
+    { position: { x: 960, z: 10 } },
+    { position: null },
     { anim: "toString" },
     { anim: "fade" },
     { type: "brush" },
@@ -157,6 +165,20 @@ console.log("QA checks passed");
     end: 1,
     text: "一二三四五六七八九十",
   });
+  const centered = variant({ anim: "chars", animFrames: undefined, end: 1, position: "center", text: "一二三四五六七八九十" });
+  delete centered.subtitles[0].animFrames;
+  assert.equal(validate(centered).subtitles[0].position, "center");
+  const custom = variant({ anim: "chars", animFrames: undefined, end: 1, position: { x: 700, y: 700 }, text: "自定义位置" });
+  delete custom.subtitles[0].animFrames;
+  assert.deepEqual(validate(custom).subtitles[0].position, { x: 700, y: 700 });
+  const brush = { type: "brush", start: 0, end: 1, text: "测试", position: { x: 800, y: 500 } };
+  assert.deepEqual(validate({ ...custom, subtitles: [brush] }).subtitles[0], brush);
+  const chapter = { type: "chapter", start: 0, end: 1, text: "小标题", position: { x: 800, y: 180 } };
+  assert.deepEqual(validate({ ...custom, chapters: [chapter] }).chapters[0], chapter);
+  assert.deepEqual(validate({ ...custom, subtitleLayout: { body: { y: 780 }, chapter: { x: 800, y: 180 } } }).subtitleLayout, { body: { y: 780 }, chapter: { x: 800, y: 180 } });
+  assert.throws(() => validate({ ...custom, subtitleLayout: { unknown: { y: 500 } } }), /subtitleLayout/);
+  assert.equal(visibility(centered, {}, { from: 0, pixels }).rows[0].measurement, "not-sampled");
+  assert.equal(visibility(centered, {}, { from: 0, pixels: Buffer.alloc(pixels.length), centerPixels: pixels }).rows[0].cueDelay, 0.267);
   const unknown = visibility(d, {}, { from: 0, pixels });
   assert.equal(unknown.rows[0].voiceDelta, null);
   assert.deepEqual(
