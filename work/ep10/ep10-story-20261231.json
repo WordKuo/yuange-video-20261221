@@ -1,0 +1,1643 @@
+{
+  "version": 1,
+  "durationInSeconds": 258.79,
+  "audioSrc": "episodes/ep10/ep10-voice-huan.mp3",
+  "chapters": [],
+  "brand": "财富认知局",
+  "notice": "内容仅供参考，不构成投资建议",
+  "showRec": true,
+  "scenes": [
+    {
+      "type": "micro",
+      "fx": 1,
+      "src": "episodes/ep10/01-loop.mp4",
+      "start": 0
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep10/02-loop.mp4",
+      "start": 15.659
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep10/03-loop.mp4",
+      "start": 32.349
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep10/04-loop.mp4",
+      "start": 45.742
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep10/05-loop.mp4",
+      "start": 60.371
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep10/06-loop.mp4",
+      "start": 73.557
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep10/07-loop.mp4",
+      "start": 83.653
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep10/08-loop.mp4",
+      "start": 97.87
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep10/09-loop.mp4",
+      "start": 110.851
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep10/10-loop.mp4",
+      "start": 124.038
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep10/11-loop.mp4",
+      "start": 137.225
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep10/12-loop.mp4",
+      "start": 148.351
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep10/13-loop.mp4",
+      "start": 161.538
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep10/14-loop.mp4",
+      "start": 173.694
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep10/15-loop.mp4",
+      "start": 186.263
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep10/16-loop.mp4",
+      "start": 199.244
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep10/17-loop.mp4",
+      "start": 213.254
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep10/18-loop.mp4",
+      "start": 224.587
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep10/19-loop.mp4",
+      "start": 235.507
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep10/20-loop.mp4",
+      "start": 246.427
+    },
+    {
+      "start": 256.73,
+      "type": "micro",
+      "src": "cognition/ep08-motion/closing-water.mp4",
+      "volume": 0.25,
+      "playbackRate": 1
+    }
+  ],
+  "subtitles": [
+    {
+      "type": "body",
+      "text": "未来十年会诞生一大批富豪",
+      "start": 0,
+      "end": 2.06,
+      "hot": [
+        {
+          "word": "未来十年",
+          "color": "#FFD166"
+        },
+        {
+          "word": "一大批富豪",
+          "color": "#7BDFF2"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "而你之所以刷到这条视频",
+      "start": 2.06,
+      "end": 3.709,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "不是什么天生自带财运",
+      "start": 3.709,
+      "end": 5.151,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "而是因为你骨子里",
+      "start": 5.151,
+      "end": 6.36,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "对现状的不甘心",
+      "start": 6.36,
+      "end": 7.418,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "已经积压到了极点",
+      "start": 7.418,
+      "end": 8.654,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "老天爷实在看不下去了",
+      "start": 8.654,
+      "end": 10.302,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "才把这段文字推",
+      "start": 10.302,
+      "end": 11.332,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "送到了你的眼前",
+      "start": 11.332,
+      "end": 12.363,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "我今天要讲的是",
+      "start": 12.363,
+      "end": 13.393,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "如果你想在两到",
+      "start": 13.393,
+      "end": 14.384,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "三年内实现财务自由",
+      "start": 14.384,
+      "end": 15.659,
+      "hot": [
+        {
+          "word": "财务自由",
+          "color": "#F7A8B8"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "变得超乎常人强大",
+      "start": 15.659,
+      "end": 17.102,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "是可以实现的",
+      "start": 17.102,
+      "end": 18.132,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "这条视频我建议",
+      "start": 18.132,
+      "end": 19.214,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "你反复观看三遍以上",
+      "start": 19.214,
+      "end": 20.604,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "因为它会彻底击",
+      "start": 20.604,
+      "end": 21.635,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "碎你过去三十年",
+      "start": 21.635,
+      "end": 22.665,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "对赚钱这件事的",
+      "start": 22.665,
+      "end": 23.845,
+      "hot": [
+        {
+          "word": "赚钱",
+          "color": "#FFD166"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "所有误解并且给你一套足",
+      "start": 23.845,
+      "end": 25.577,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "够清晰的执行地图",
+      "start": 25.577,
+      "end": 26.786,
+      "hot": [
+        {
+          "word": "执行地图",
+          "color": "#FFB703"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "为了防止丢失可",
+      "start": 26.786,
+      "end": 28.022,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "以先点个赞收藏",
+      "start": 28.022,
+      "end": 29.258,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "我们直接上硬核内容",
+      "start": 29.258,
+      "end": 30.7,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "先别急着想怎么年入千万",
+      "start": 30.7,
+      "end": 32.349,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "你先回忆一下",
+      "start": 32.349,
+      "end": 33.214,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "现在的你每天一睁眼就",
+      "start": 33.214,
+      "end": 34.647,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "是还不完的账单",
+      "start": 34.647,
+      "end": 35.645,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "和不得不做的工作",
+      "start": 35.645,
+      "end": 36.882,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "想停下来喘口气",
+      "start": 36.882,
+      "end": 38.118,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "却发现身后根本",
+      "start": 38.118,
+      "end": 39.176,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "没有可以依靠的人",
+      "start": 39.176,
+      "end": 40.384,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "这种感觉很痛苦",
+      "start": 40.384,
+      "end": 41.621,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "但我要恭喜你",
+      "start": 41.621,
+      "end": 42.445,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "这种极致的痛苦",
+      "start": 42.445,
+      "end": 43.681,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "恰恰是老天爷",
+      "start": 43.681,
+      "end": 44.632,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "塞给你的入场券",
+      "start": 44.632,
+      "end": 45.742,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "所有能在短期",
+      "start": 45.742,
+      "end": 46.693,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "内逆天改命的人",
+      "start": 46.693,
+      "end": 47.802,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "在觉醒前夜都经历了",
+      "start": 47.802,
+      "end": 49.038,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "被生活按在地",
+      "start": 49.038,
+      "end": 49.989,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "上摩擦的窒息感",
+      "start": 49.989,
+      "end": 51.099,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "因为人只有在",
+      "start": 51.099,
+      "end": 51.955,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "极度匮乏的时候",
+      "start": 51.955,
+      "end": 52.953,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "才愿意主动敲",
+      "start": 52.953,
+      "end": 53.904,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "碎自己的玻璃心",
+      "start": 53.904,
+      "end": 55.013,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "去链接那个被隐藏起来的",
+      "start": 55.013,
+      "end": 56.456,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "杀伐果断的高位自我",
+      "start": 56.456,
+      "end": 57.898,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "很多人问我",
+      "start": 57.898,
+      "end": 58.722,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "现在各行各业都在内卷",
+      "start": 58.722,
+      "end": 60.371,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "普通人到底还有没有机会",
+      "start": 60.371,
+      "end": 62.019,
+      "hot": [
+        {
+          "word": "普通人",
+          "color": "#90E0EF"
+        },
+        {
+          "word": "机会",
+          "color": "#90E0EF"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "我的回答很扎心",
+      "start": 62.019,
+      "end": 63.255,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "你的肉体活在2026年",
+      "start": 63.255,
+      "end": 64.904,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "但你的脑子还停",
+      "start": 64.904,
+      "end": 65.831,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "留在2006年",
+      "start": 65.831,
+      "end": 66.758,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "你之所以觉得难",
+      "start": 66.758,
+      "end": 67.788,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "是因为你总想用过去的方法",
+      "start": 67.788,
+      "end": 69.436,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "去赚现代的钱",
+      "start": 69.436,
+      "end": 70.467,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "今天我必须点破一个真相",
+      "start": 70.467,
+      "end": 72.115,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "未来10年的财富逻辑",
+      "start": 72.115,
+      "end": 73.557,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "已经彻底变了",
+      "start": 73.557,
+      "end": 74.588,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "过去的财富是增",
+      "start": 74.588,
+      "end": 75.597,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "量逻辑靠胆子大",
+      "start": 75.597,
+      "end": 76.854,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "吃红利建工厂",
+      "start": 76.854,
+      "end": 78.09,
+      "hot": [
+        {
+          "word": "红利",
+          "color": "#7BDFF2"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "囤房子而未来的",
+      "start": 78.09,
+      "end": 79.514,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "财富是存量博弈",
+      "start": 79.514,
+      "end": 80.563,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "加技术赋能的逻辑",
+      "start": 80.563,
+      "end": 82.005,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "以前的富豪是占有资源的人",
+      "start": 82.005,
+      "end": 83.653,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "未来的富豪是",
+      "start": 83.653,
+      "end": 84.581,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "调配资源的人你不需要拥有",
+      "start": 84.581,
+      "end": 86.364,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "一个庞大的公司",
+      "start": 86.364,
+      "end": 87.362,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "你只需要成为一个超级个体",
+      "start": 87.362,
+      "end": 89.011,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "什么是超级个体",
+      "start": 89.011,
+      "end": 90.247,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "就是你一个人加",
+      "start": 90.247,
+      "end": 91.277,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "上AI这个杠杆",
+      "start": 91.277,
+      "end": 92.307,
+      "hot": [
+        {
+          "word": "杠杆",
+          "color": "#F7A8B8"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "就能干翻过去一",
+      "start": 92.307,
+      "end": 93.365,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "个百人团队的产值",
+      "start": 93.365,
+      "end": 94.574,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "我身边有一个真实的案例",
+      "start": 94.574,
+      "end": 96.016,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "一个95后的男生没有团队",
+      "start": 96.016,
+      "end": 97.87,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "就他自己他用AI工具",
+      "start": 97.87,
+      "end": 99.455,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "做短视频内容的",
+      "start": 99.455,
+      "end": 100.343,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "批量生成和分发",
+      "start": 100.343,
+      "end": 101.579,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "切入的是海外华人市场的",
+      "start": 101.579,
+      "end": 103.021,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "知识付费赛道从第一个月赚",
+      "start": 103.021,
+      "end": 104.812,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "不到3000块",
+      "start": 104.812,
+      "end": 105.7,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "到第三个月利润破10万",
+      "start": 105.7,
+      "end": 107.348,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "现在他一个人加三台电脑",
+      "start": 107.348,
+      "end": 108.997,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "月净利润稳定在40万以上",
+      "start": 108.997,
+      "end": 110.851,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "这不是天方夜谈",
+      "start": 110.851,
+      "end": 112.087,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "这就是正在发生的阶层流动",
+      "start": 112.087,
+      "end": 113.942,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "AI已经把创业的门槛",
+      "start": 113.942,
+      "end": 115.178,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "从100万降到了1万块",
+      "start": 115.178,
+      "end": 116.826,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "甚至一部手机就够了",
+      "start": 116.826,
+      "end": 118.269,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "如果你现在还没意识到",
+      "start": 118.269,
+      "end": 119.505,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "AI是你最后的那根绳子",
+      "start": 119.505,
+      "end": 121.153,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "那你真的会被时",
+      "start": 121.153,
+      "end": 122.211,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "代的列车无情碾过",
+      "start": 122.211,
+      "end": 123.42,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "具体怎么做",
+      "start": 123.42,
+      "end": 124.038,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "才能在两到三年内拿到结果",
+      "start": 124.038,
+      "end": 125.892,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "接下来的内容",
+      "start": 125.892,
+      "end": 126.716,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "请务必打起精神",
+      "start": 126.716,
+      "end": 127.953,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "我要给你一个粗暴",
+      "start": 127.953,
+      "end": 128.983,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "但极其有效的",
+      "start": 128.983,
+      "end": 129.934,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "三段式进化路径",
+      "start": 129.934,
+      "end": 131.043,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "第一阶段叫摧毁与",
+      "start": 131.043,
+      "end": 132.362,
+      "hot": [
+        {
+          "word": "第一阶段",
+          "color": "#90E0EF"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "重组在这个阶段",
+      "start": 132.362,
+      "end": 133.464,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "你什么都不用做",
+      "start": 133.464,
+      "end": 134.546,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "只需要做一件事",
+      "start": 134.546,
+      "end": 135.576,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "杀死那个喜欢谈感情",
+      "start": 135.576,
+      "end": 137.225,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "讲面子玻璃心的",
+      "start": 137.225,
+      "end": 138.53,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "自己你现在要像",
+      "start": 138.53,
+      "end": 139.646,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "特种兵一样生活",
+      "start": 139.646,
+      "end": 140.727,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "把你所有追剧无效社交",
+      "start": 140.727,
+      "end": 142.582,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "刷无聊短视频的",
+      "start": 142.582,
+      "end": 143.802,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "时间全部清零",
+      "start": 143.802,
+      "end": 144.848,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "这不是鸡汤这是数学题",
+      "start": 144.848,
+      "end": 146.497,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "别人一天有效工作4小时",
+      "start": 146.497,
+      "end": 148.351,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "你一天有效工作14小时",
+      "start": 148.351,
+      "end": 149.999,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "哪怕你的能力相同",
+      "start": 149.999,
+      "end": 151.442,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "你的一年就等",
+      "start": 151.442,
+      "end": 152.297,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "于别人的三年半",
+      "start": 152.297,
+      "end": 153.296,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "你现在的窘迫",
+      "start": 153.296,
+      "end": 154.326,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "就是因为过去的",
+      "start": 154.326,
+      "end": 155.15,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "你太放纵那个懒惰的自己",
+      "start": 155.15,
+      "end": 156.799,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "用极度自律的戒律",
+      "start": 156.799,
+      "end": 158.035,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "去夺回身体的掌控权",
+      "start": 158.035,
+      "end": 159.477,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "当你意志力能",
+      "start": 159.477,
+      "end": 160.428,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "穿透钢铁的时候",
+      "start": 160.428,
+      "end": 161.538,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "就没有人能阻挡你拿到结果",
+      "start": 161.538,
+      "end": 163.186,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "第二阶段寻找并",
+      "start": 163.186,
+      "end": 164.46,
+      "hot": [
+        {
+          "word": "第二阶段",
+          "color": "#FFD166"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "绑定一个绝对趋势",
+      "start": 164.46,
+      "end": 165.659,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "不要逆天改命要顺势而为",
+      "start": 165.659,
+      "end": 167.719,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "未来三年最大的趋势",
+      "start": 167.719,
+      "end": 168.955,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "就是AI应用落地",
+      "start": 168.955,
+      "end": 170.192,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "和银发经济带来的服务升级",
+      "start": 170.192,
+      "end": 171.84,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "你不要去搞什么大模型研发",
+      "start": 171.84,
+      "end": 173.694,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "那是神仙打架",
+      "start": 173.694,
+      "end": 174.724,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "你要做的是下游应用",
+      "start": 174.724,
+      "end": 175.961,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "做那个卖水的人",
+      "start": 175.961,
+      "end": 176.991,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "比如用AI帮传统工厂老板",
+      "start": 176.991,
+      "end": 178.845,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "做数字人短视频获客",
+      "start": 178.845,
+      "end": 180.288,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "或者针对老龄化社会",
+      "start": 180.288,
+      "end": 181.73,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "做陪伴式智能服务",
+      "start": 181.73,
+      "end": 182.966,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "找到一个狭窄的切口",
+      "start": 182.966,
+      "end": 184.408,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "用AI十倍放",
+      "start": 184.408,
+      "end": 185.264,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "大你的服务效率",
+      "start": 185.264,
+      "end": 186.263,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "然后像疯子一样",
+      "start": 186.263,
+      "end": 187.293,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "在这个点上死磕一万个小时",
+      "start": 187.293,
+      "end": 189.147,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "这个时代不需要你什么都懂",
+      "start": 189.147,
+      "end": 190.59,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "只需要你在一个",
+      "start": 190.59,
+      "end": 191.517,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "针尖大的领域里",
+      "start": 191.517,
+      "end": 192.444,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "成为那个最会使用工具的人",
+      "start": 192.444,
+      "end": 194.299,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "第三阶段构建被",
+      "start": 194.299,
+      "end": 195.555,
+      "hot": [
+        {
+          "word": "第三阶段",
+          "color": "#7BDFF2"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "动收入的护城河",
+      "start": 195.555,
+      "end": 196.565,
+      "hot": [
+        {
+          "word": "收入",
+          "color": "#FFB703"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "当你通过高强度执行",
+      "start": 196.565,
+      "end": 198.007,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "赚到第一桶金之后",
+      "start": 198.007,
+      "end": 199.244,
+      "hot": [
+        {
+          "word": "第一桶金",
+          "color": "#B2F7A5"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "千万不要急着去换豪车豪宅",
+      "start": 199.244,
+      "end": 200.892,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "来证明自己那是",
+      "start": 200.892,
+      "end": 202.046,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "最愚蠢的穷人思维",
+      "start": 202.046,
+      "end": 203.364,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "你要把赚来的",
+      "start": 203.364,
+      "end": 204.22,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "钱砸向两个地方",
+      "start": 204.22,
+      "end": 205.219,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "一个是能够自动",
+      "start": 205.219,
+      "end": 206.277,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "运转的AI工作流",
+      "start": 206.277,
+      "end": 207.485,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "另一个是高股息的优质资产",
+      "start": 207.485,
+      "end": 209.34,
+      "hot": [
+        {
+          "word": "资产",
+          "color": "#B2F7A5"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "你要让AI在",
+      "start": 209.34,
+      "end": 210.061,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "你睡觉的时候替你干活",
+      "start": 210.061,
+      "end": 211.606,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "让优质公司在时间的复利下",
+      "start": 211.606,
+      "end": 213.254,
+      "hot": [
+        {
+          "word": "复利",
+          "color": "#B2F7A5"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "为你生钱只有当你摆脱了",
+      "start": 213.254,
+      "end": 215.04,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "用时间换钱这个死循环",
+      "start": 215.04,
+      "end": 216.551,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "你的财富量级",
+      "start": 216.551,
+      "end": 217.375,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "才会迎来指数级的爆发",
+      "start": 217.375,
+      "end": 219.024,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "最后我想对正在看视频的",
+      "start": 219.024,
+      "end": 220.672,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "你说几句特别私密的话",
+      "start": 220.672,
+      "end": 222.32,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "你可能觉得自己很普通",
+      "start": 222.32,
+      "end": 223.763,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "没有背景",
+      "start": 223.763,
+      "end": 224.587,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "没有学历没有启动资金",
+      "start": 224.587,
+      "end": 226.235,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "但请听好在这个",
+      "start": 226.235,
+      "end": 227.554,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "信息平权的时代",
+      "start": 227.554,
+      "end": 228.708,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "最大的壁垒不是资源",
+      "start": 228.708,
+      "end": 229.944,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "而是认知和执行力",
+      "start": 229.944,
+      "end": 231.386,
+      "hot": [
+        {
+          "word": "执行力",
+          "color": "#FFB703"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "如果你能看到这里",
+      "start": 231.386,
+      "end": 232.623,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "说明你的内心深处",
+      "start": 232.623,
+      "end": 233.859,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "有一股被封印了很久的力量",
+      "start": 233.859,
+      "end": 235.507,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "正在苏醒财富的本质从来都",
+      "start": 235.507,
+      "end": 237.382,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "不是你手里的钱",
+      "start": 237.382,
+      "end": 238.392,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "而是你对这个世界的理解",
+      "start": 238.392,
+      "end": 239.834,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "在现实中的变现",
+      "start": 239.834,
+      "end": 241.07,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "请在评论区打出",
+      "start": 241.07,
+      "end": 242.08,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "四个字觉醒自己",
+      "start": 242.08,
+      "end": 243.337,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "给自己一个承诺",
+      "start": 243.337,
+      "end": 244.367,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "从明天太阳升",
+      "start": 244.367,
+      "end": 245.318,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "起的那一刻开始",
+      "start": 245.318,
+      "end": 246.427,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "去成为一个像狼一样冷静",
+      "start": 246.427,
+      "end": 248.076,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "像傻子一样坚持的人",
+      "start": 248.076,
+      "end": 249.518,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "三年后你再回",
+      "start": 249.518,
+      "end": 250.374,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "头来看这个视频",
+      "start": 250.374,
+      "end": 251.372,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "你会感谢那个",
+      "start": 251.372,
+      "end": 252.197,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "在二零二六年深",
+      "start": 252.197,
+      "end": 253.278,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "夜没有滑走而是",
+      "start": 253.278,
+      "end": 254.326,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "选择了相信自己",
+      "start": 254.326,
+      "end": 255.287,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "选择死磕到底的自己",
+      "start": 255.287,
+      "end": 256.73,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "好了这里是财富认知局",
+      "start": 256.73,
+      "end": 258.79,
+      "hot": [
+        {
+          "word": "财富认知局",
+          "color": "#F7A8B8"
+        }
+      ]
+    }
+  ],
+  "speechEnd": 258.197
+}
