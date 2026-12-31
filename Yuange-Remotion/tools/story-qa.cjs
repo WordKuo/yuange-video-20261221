@@ -6,7 +6,7 @@ const { visibility, fullPreview } = require("./story-core.cjs").visibility;
 const { sync } = require("./story-sync.cjs");
 const { parseArgs } = require("node:util");
 const { validate, frame } = require("./validate.cjs");
-const { prepare, probe } = require("./story.cjs");
+const { prepare, probe, checkAudio } = require("./story.cjs");
 const { issue, compare, captions, restore } = require("./story-compare.cjs");
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const save = (file, obj) =>
@@ -20,6 +20,7 @@ for (const file of [
   require.resolve("./water-outro.cjs"),
   require.resolve("./story-compare.cjs"),
   require.resolve("./story-sync.cjs"),
+  require.resolve("./story-quality.cjs"),
 ])
   fingerprint.update(fs.readFileSync(file));
 fingerprint.update(require("./story-core.cjs").version);
@@ -130,14 +131,14 @@ function media(d, tmp, previous) {
       p.playSeconds = result.playSeconds;
       p.freezeSeconds = result.freezeSeconds;
       p.status = "measured";
-      if (p.freezeSeconds > 3)
+      if (p.freezeSeconds > (d.quality?.maxHoldSeconds??3)+1e-6)
         issues.push(
           issue(
             "LONG_HOLD",
             loc,
             p.freezeSeconds.toFixed(2) + "s 尾帧",
             "确认是否需要补镜或延长素材",
-            "warning",
+            d.quality ? "error" : "warning",
           ),
         );
     } catch (e) {
@@ -271,6 +272,14 @@ function inspect(d, reference, cuts, tmp, previous, alignment, sample) {
   result.issues.push(...measured.issues);
   result.plan = measured.plan;
   result.audio = measured.audio;
+  if (d.quality || d.audioMix?.background || [...d.subtitles,...(d.chapters??[])].some(x=>x.sfx?.length)) {
+    try {
+      result.quality=checkAudio(d);
+      if (d.quality && alignment===undefined) alignment=read(path.join(publicDir,d.quality.alignmentSrc));
+    } catch(e) {
+      result.issues.push(issue("QUALITY_AUDIO","quality",e.message,"由配音/复核 Agent 修正真实证据及音效素材"));
+    }
+  }
   result.syncKey = digest(
     JSON.stringify([
       result.captionKey,

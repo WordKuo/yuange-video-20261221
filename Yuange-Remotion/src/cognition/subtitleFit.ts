@@ -4,7 +4,7 @@ const defaults =
     " ",
   );
 
-export function subtitleFit(page: SubtitlePage, sceneKey = "", maxWidth = 1680, maxSize = Infinity) {
+export function subtitleFit(page: SubtitlePage, sceneKey = "", maxWidth = 1680, maxSize = Infinity, requestedSize?: number, tracking = 2) {
   const text = page.text.replace(
     /[，。！？、；：,.!?;:"'“”‘’《》【】（）()…—·]/g,
     "",
@@ -32,6 +32,6 @@ export function subtitleFit(page: SubtitlePage, sceneKey = "", maxWidth = 1680, 
     offset += char.length;
   }
   // Reserve 120px on each side and account for highlighted margins and tracking.
-  const size = Math.min(base, maxSize, Math.max(1, Math.floor((maxWidth - 2 * L) / Math.max(1, units))));
+  const size = Math.min(requestedSize ?? base, maxSize, Math.max(1, Math.floor((maxWidth - tracking * L) / Math.max(1, units))));
   return { text, marks, colors, size, base };
 }

@@ -1,3 +1,4 @@
+import { soundKinds } from "../../src/cognition/customization";
 import { isAnim, isEffect } from "../../src/cognition/subtitle-motion";
 import { waterAnchor, waterShot } from "./water-outro";
 import type { Story, StoryInput } from "../../src/cognition/story-types";
@@ -68,13 +69,42 @@ function position(value: unknown, path: string, role: string) {
     check(includes(["center", "lower", "upper"], value), path, "支持 center/lower/upper 或坐标对象");
   else anchor(value, path, role);
 }
+function optionalRange(v: JsonObject, p: string, k: string, min: number, max: number) {
+  if (k in v) range(v[k],p+"."+k,min,max);
+}
+function color(v: JsonObject,p:string,k:string) {
+  if (k in v) check(typeof v[k]==="string" && /^#(?:[\da-f]{3}|[\da-f]{4}|[\da-f]{6}|[\da-f]{8})$/i.test(v[k] as string),p+"."+k,"需 HEX 颜色");
+}
+function textStyle(v: unknown, p:string, role:string) {
+  fields(v,p,role==="chapter" ? "font size color strokeColor strokeWidth shadowOpacity weight letterSpacing" : "font size color highlightColor strokeColor strokeWidth shadowOpacity weight letterSpacing");
+  if ("font" in v) check(includes(["serif","sans"],v.font),p+".font","需 serif/sans");
+  optionalRange(v,p,"size",20,role==="chapter"?72:200); optionalRange(v,p,"strokeWidth",0,5);
+  optionalRange(v,p,"shadowOpacity",0,1); optionalRange(v,p,"weight",400,900);
+  optionalRange(v,p,"letterSpacing",0,5);
+  for (const k of ["color","highlightColor","strokeColor"]) color(v,p,k);
+}
+function effects(v: unknown,p:string,start:number,end:number,duration:number) {
+  check(list(v)&&v.length<=3,p,"音效数组，每句最多3个");
+  v.forEach((e,i)=>{
+    const q=p+"["+i+"]"; fields(e,q,"id description src offset volume duration");
+    check(typeof e.id==="string"&&/^[a-z][a-z0-9_-]{0,47}$/.test(e.id),q+".id","需标准标签或自定义英文 ID");
+    if ("description" in e) line(e.description,q+".description",120);
+    if (!includes(soundKinds,e.id)) check(typeof e.description==="string"&&e.description.trim(),q+".description","自定义音效必须说明用途");
+    if ("src" in e) asset(e.src,q+".src",/\.(wav|mp3|m4a|ogg)$/i);
+    optionalRange(e,q,"offset",0,end-start);
+    const t=start+((e.offset as number|undefined)??0);
+    check(frame(t)<frame(end),q+".offset","触发必须落在字幕内");
+    optionalRange(e,q,"volume",0,.5); optionalRange(e,q,"duration",1/30,8);
+    if ("duration" in e) check(frame(t+Number(e.duration))<=frame(duration),q+".duration","音效不得超出片尾");
+  });
+}
 function checkInput(d: unknown): asserts d is StoryInput {
   fields(
     d,
     "root",
-    "version durationInSeconds scenes subtitles chapters audioSrc brand notice showRec outro speechEnd subtitleLayout",
+    "version durationInSeconds scenes subtitles chapters audioSrc brand notice showRec outro speechEnd subtitleLayout subtitleStyle audioMix branding overlays quality",
   );
-  check(d.version === 1, "version", "仅支持 1");
+  check(d.version === 1 || d.version === 2, "version", "支持旧版1与新版2");
   range(d.durationInSeconds, "durationInSeconds", 1 / 30, 86400);
   const duration = d.durationInSeconds;
   const end = frame(duration);
@@ -88,6 +118,49 @@ function checkInput(d: unknown): asserts d is StoryInput {
     for (const [role, value] of Object.entries(d.subtitleLayout))
       anchor(value, "subtitleLayout." + role, role);
   }
+  if (d.version===2) check("quality" in d && "audioSrc" in d,"quality","新版必须提供最终旁白及两份真实对齐证据");
+  if ("quality" in d) {
+    fields(d.quality,"quality","alignmentSrc independentAlignmentSrc maxHoldSeconds reviewedBoundaries");
+    asset(d.quality.alignmentSrc,"quality.alignmentSrc",/\.json$/i);
+    asset(d.quality.independentAlignmentSrc,"quality.independentAlignmentSrc",/\.json$/i);
+    check(d.quality.alignmentSrc!==d.quality.independentAlignmentSrc,"quality","需独立证据文件");
+    optionalRange(d.quality,"quality","maxHoldSeconds",0,15);
+    check("audioSrc" in d,"quality","需要最终旁白");
+    if ("reviewedBoundaries" in d.quality) {
+      check(list(d.quality.reviewedBoundaries)&&d.quality.reviewedBoundaries.length<=200,"quality.reviewedBoundaries","需数组");
+      d.quality.reviewedBoundaries.forEach((b,i)=>{
+        const p="quality.reviewedBoundaries["+i+"]"; fields(b,p,"cue kind word reason");
+        check(Number.isInteger(b.cue)&&Number(b.cue)>=0&&list(d.subtitles)&&Number(b.cue)<d.subtitles.length,p+".cue","字幕下标无效");
+        check(includes(["split","highlight"],b.kind),p+".kind","需 split/highlight");
+        if(b.kind==="highlight") line(b.word,p+".word",12);else check(!("word" in b),p+".word","仅 highlight 可带 word");
+        line(b.reason,p+".reason",120);
+      });
+    }
+  }
+  if ("subtitleStyle" in d) {
+    fields(d.subtitleStyle,"subtitleStyle","body hook chapter");
+    for(const [role,v] of Object.entries(d.subtitleStyle)) textStyle(v,"subtitleStyle."+role,role);
+  }
+  if ("audioMix" in d) {
+    const a=d.audioMix; fields(a,"audioMix","voice scene sfx background");
+    for(const k of ["voice","scene","sfx"]) optionalRange(a,"audioMix",k,0,1);
+    if ("background" in a) { fields(a.background,"audioMix.background","src volume"); asset(a.background.src,"audioMix.background.src",/\.(wav|mp3|m4a|ogg)$/i); optionalRange(a.background,"audioMix.background","volume",0,.35); }
+  }
+  if ("branding" in d) {
+    const b=d.branding;fields(b,"branding","showBrand showNotice watermarkOpacity watermarkSize watermarkTravel");
+    for(const k of ["showBrand","showNotice"]) if(k in b) check(typeof b[k]==="boolean","branding."+k,"需布尔值");
+    optionalRange(b,"branding","watermarkOpacity",0,1);optionalRange(b,"branding","watermarkSize",16,64);optionalRange(b,"branding","watermarkTravel",5,120);
+  }
+  if ("overlays" in d) {
+    check(list(d.overlays)&&d.overlays.length<=500,"overlays","最多500个叠加项");
+    d.overlays.forEach((o,i)=>{const p="overlays["+i+"]";fields(o,p,"start end type text x y color background size value");
+      check(includes(["text","badge","number","bar"],o.type),p+".type","支持 text/badge/number/bar");
+      range(o.start,p+".start",0,duration);range(o.end,p+".end",o.start,duration);check(frame(o.end)>frame(o.start),p,"至少一帧");
+      line(o.text,p+".text",32);optionalRange(o,p,"x",160,1760);optionalRange(o,p,"y",160,880);optionalRange(o,p,"size",24,110);
+      color(o,p,"color");color(o,p,"background");
+      if(o.type==="bar") range(o.value,p+".value",0,100);else check(!("value" in o),p+".value","仅 bar 支持 value");
+    });
+  }
   for (const key of ["scenes", "subtitles", "chapters"]) {
     const a = key === "chapters" && d.chapters === undefined ? [] : d[key];
     check(list(a) && (key !== "scenes" || a.length), key, "需数组，场景不可空");
@@ -100,12 +173,12 @@ function checkInput(d: unknown): asserts d is StoryInput {
         x,
         p,
         scene
-          ? "start type src motion fx volume playbackRate"
+          ? "start type src motion fx volume playbackRate camera transition"
           : chapter
-            ? "start end type text position"
+            ? "start end type text position style sfx"
             : x && typeof x === "object" && "type" in x && x.type === "brush"
-              ? "start end type text brush position"
-              : "start end type text anim animFrames hot position",
+              ? "start end type text brush position sfx"
+              : "start end type text anim animFrames hot position style sfx",
       );
       range(x.start, p + ".start", 0, duration);
       const f = frame(x.start);
@@ -142,6 +215,17 @@ function checkInput(d: unknown): asserts d is StoryInput {
             p + ".motion",
             "需 auto/off/in/out/pan，非零 fx 自带运镜",
           );
+        if ("camera" in x) {
+          fields(x.camera,p+".camera","zoom cycleSeconds panX panY focusX focusY");
+          check(!x.fx && x.motion!=="off",p+".camera","自定义运镜仅支持 fx=0 且 motion 非 off");
+          optionalRange(x.camera,p+".camera","zoom",1,1.35);optionalRange(x.camera,p+".camera","cycleSeconds",1,90);
+          for(const k of ["panX","panY"]) optionalRange(x.camera,p+".camera",k,-1,1);
+          for(const k of ["focusX","focusY"]) optionalRange(x.camera,p+".camera",k,0,100);
+        }
+        if ("transition" in x) {
+          fields(x.transition,p+".transition","speed");check(!!x.fx,p+".transition","需非零 fx");
+          optionalRange(x.transition,p+".transition","speed",.5,2);
+        }
         return;
       }
       range(x.end, p + ".end", x.start, duration);
@@ -154,6 +238,8 @@ function checkInput(d: unknown): asserts d is StoryInput {
       );
       line(x.text, p + ".text", chapter ? 14 : x.type === "brush" ? 6 : 12);
       if ("position" in x) position(x.position, p + ".position", chapter ? "chapter" : String(x.type));
+      if ("style" in x) textStyle(x.style,p+".style",chapter?"chapter":"body");
+      if ("sfx" in x) effects(x.sfx,p+".sfx",x.start,x.end,duration);
       if (chapter) return;
       const clean = x.text.replace(
         /[，。！？、；：,.!?;:"'“”‘’《》【】（）()…—·]/g,

@@ -16,6 +16,7 @@ for (const file of [
   "src/cognition/theme.ts",
   "src/cognition/text-layout.ts",
   "src/cognition/story-types.ts",
+  "src/cognition/customization.ts",
   ...fs
     .readdirSync(path.join(__dirname, "story-core"))
     .filter((f) => f.endsWith(".ts"))
@@ -58,4 +59,5 @@ module.exports = {
   water: require(path.join(core, "water-outro.js")),
   visibility: require(path.join(core, "visibility.js")),
   planning: require(path.join(core, "planning.js")),
+  customization: require(path.join(dir, "src", "cognition", "customization.js")),
 };

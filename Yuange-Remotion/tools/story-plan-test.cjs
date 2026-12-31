@@ -157,6 +157,10 @@ try {
   const plan = JSON.parse(fs.readFileSync(dir + "/plan.json"));
   assert.equal(plan.scenes[0].fx, 1);
   assert.equal(plan.outro, "water");
+  assert.match(plan.quality.alignmentSrc,/alignment-primary.json$/);
+  assert.match(plan.quality.independentAlignmentSrc,/alignment-independent.json$/);
+  assert.deepEqual(plan.hot,[]);
+  delete plan.quality; // This fixture tests the original v1 build and QA.
   delete plan.outro; // Legacy standalone tail remains available.
   run("ffmpeg", [
     "-v",

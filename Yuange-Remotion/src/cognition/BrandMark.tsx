@@ -34,13 +34,13 @@ function parabola(
     q * q * from[1] + 2 * q * p * ctrl[1] + p * p * to[1],
   ];
 }
-export function BrandMark({ brand = "财富认知局" }: { brand?: string }) {
+export function BrandMark({ brand = "财富认知局", opacity = .55, size = 36, travel = TRAVEL }: { brand?: string; opacity?: number; size?: number; travel?: number }) {
   const { fps, width, height } = useVideoConfig();
   const t = useCurrentFrame() / fps;
-  const cycle = TRAVEL * ANCHORS.length;
+  const cycle = travel * ANCHORS.length;
   const ct = t % cycle;
-  const i = Math.floor(ct / TRAVEL);
-  const p = ease((ct - i * TRAVEL) / TRAVEL);
+  const i = Math.floor(ct / travel);
+  const p = ease((ct - i * travel) / travel);
   const [x, y] = parabola(
     ANCHORS[i],
     CONTROLS[i],
@@ -57,11 +57,11 @@ export function BrandMark({ brand = "财富认知局" }: { brand?: string }) {
         whiteSpace: "nowrap",
         fontFamily: sans,
         fontWeight: 700,
-        fontSize: 36,
+        fontSize: size,
         letterSpacing: 2,
         color: COLORS.watermark,
         // 白色带一点透明：看得清防盗用，又不像实白字抢眼
-        opacity: 0.55,
+        opacity,
         textShadow: `0 2px 8px ${black(0.8)},0 1px 3px ${black()}`,
       }}
     >

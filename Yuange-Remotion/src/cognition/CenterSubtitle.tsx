@@ -3,7 +3,7 @@ import { BrushTitle } from "./BrushTitle";
 import type { CSSProperties } from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import {
-  COLORS, black, serif, clamp, ease,
+  COLORS, black, serif, sans, clamp, ease,
 } from "./theme";
 import type { SubtitlePage, SubtitleLayout } from "./types";
 import { resolveTextPosition, availableLineWidth, availableBodySize } from "./text-layout";
@@ -34,8 +34,10 @@ export function CenterSubtitle({
     page.position ?? (!page.brush && isOpening ? "center" : undefined),
     layout, page.brush?.y);
   const { text, marks, colors, size } = subtitleFit(page, sceneKey,
-    availableLineWidth(anchor.x), availableBodySize(anchor.y));
+    availableLineWidth(anchor.x), availableBodySize(anchor.y), page.style?.size, page.style?.letterSpacing);
   if (page.brush) return <BrushTitle text={text} style={page.brush} age={t-page.start} anchor={anchor} />;
+  const custom = page.style;
+  const shade = custom?.shadowOpacity === undefined ? shadow : "0 5px 18px " + black(custom.shadowOpacity);
   const age = t - page.start,
     anim = page.anim;
   let opacity = 1,
@@ -82,15 +84,15 @@ export function CenterSubtitle({
         justifyContent: "center",
         flexWrap: "nowrap",
         textAlign: "center",
-        fontFamily: serif,
-        fontWeight: 900,
-        letterSpacing: 2,
+        fontFamily: custom?.font === "sans" ? '"Noto Sans SC Variable",'+sans : serif,
+        fontWeight: custom?.weight ?? 900,
+        letterSpacing: custom?.letterSpacing ?? 2,
         lineHeight: 1.3,
         padding: "0 120px",
         boxSizing: "border-box",
-        textShadow: shadow + ",0 2px 4px " + black(0.69),
-        WebkitTextStroke: "2px " + COLORS.subtitleStroke,
-        color: COLORS.subtitleText,
+        textShadow: shade + ",0 2px 4px " + black(custom?.shadowOpacity === undefined ? 0.69 : custom.shadowOpacity * .81),
+        WebkitTextStroke: (custom?.strokeWidth ?? 2) + "px " + (custom?.strokeColor ?? COLORS.subtitleStroke),
+        color: custom?.color ?? COLORS.subtitleText,
         fontSize: size,
         whiteSpace: "pre",
         opacity,
@@ -109,7 +111,7 @@ export function CenterSubtitle({
               ? COLORS.hotCyan
               : colors.get(offset) === "green"
                 ? COLORS.hotGreen
-                : COLORS.subtitleHot;
+                : (custom?.highlightColor ?? COLORS.subtitleHot);
         offset += c.length;
         const style: CSSProperties = hot
           ? { color: hotColor, fontSize: "1.42em", margin: "0 .07em" }
@@ -125,7 +127,7 @@ export function CenterSubtitle({
         } else if (anim === "gold" && hot) {
           const b = Math.sin(clamp(age / 0.5) * Math.PI);
           style.transform = `translateY(${-8 * b}px) scale(${1 + 0.07 * b})`;
-          style.textShadow = `0 0 ${16 * b}px ${hotColor}, ${shadow}`;
+          style.textShadow = `0 0 ${16 * b}px ${hotColor}, ${shade}`;
         }
         if (motion?.glyph)
           Object.assign(style, motion.glyph(j, hot, hotColor ?? COLORS.subtitleHot));

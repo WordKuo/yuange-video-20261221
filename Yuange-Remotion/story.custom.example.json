@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "durationInSeconds": 5,
+  "audioSrc": "episodes/demo/voice-final.wav",
+  "quality": {
+    "alignmentSrc": "episodes/demo/voice-alignment.json",
+    "independentAlignmentSrc": "episodes/demo/voice-review.json",
+    "maxHoldSeconds": 3
+  },
+  "subtitleStyle": {
+    "body": {"size": 112, "font": "serif"},
+    "hook": {"color": "#fffdf6", "highlightColor": "#ffda63"},
+    "chapter": {"size": 52}
+  },
+  "audioMix": {"voice": 0.85, "scene": 0.8, "sfx": 1},
+  "branding": {"showBrand": true, "showNotice": true, "watermarkOpacity": 0.55},
+  "scenes": [
+    {"start": 0, "type": "image", "src": "episodes/demo/01.png", "motion": "auto", "camera": {"zoom": 1.10, "focusX": 55, "cycleSeconds": 12}},
+    {"start": 2.5, "type": "image", "src": "episodes/demo/02.png", "fx": 2, "transition": {"speed": 1.2}}
+  ],
+  "chapters": [
+    {"start": 0, "end": 2, "type": "chapter", "text": "财富逻辑", "sfx": [{"id": "whoosh", "description": "短促克制的转场气流", "src": "episodes/demo/sfx/whoosh.wav", "volume": 0.12}]}
+  ],
+  "subtitles": [
+    {"start": 0.2, "end": 2.4, "type": "body", "text": "先看清财富逻辑", "position": "center", "anim": "smash", "hot": ["财富逻辑"], "sfx": [{"id": "impact", "description": "低沉短促的点题音", "src": "episodes/demo/sfx/impact.wav", "offset": 0.07, "volume": 0.15}]},
+    {"start": 3, "end": 4.5, "type": "body", "text": "点赞加关注", "hot": [], "sfx": [{"id": "click", "description": "轻微点击", "src": "episodes/demo/sfx/click.wav", "volume": 0.12}, {"id": "follow", "description": "清脆克制的关注提示，不要卡通感", "src": "episodes/demo/sfx/follow.wav", "offset": 0.6, "volume": 0.15, "duration": 0.4}]}
+  ],
+  "overlays": [
+    {"type": "badge", "start": 3.6, "end": 4.5, "text": "关注", "x": 1450, "y": 380, "color": "#ffda63", "size": 42}
+  ]
+}

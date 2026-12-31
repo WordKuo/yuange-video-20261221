@@ -17,7 +17,9 @@ import { ChapterScene } from "./ChapterScene";
 import { BrandMark } from "./BrandMark";
 import { Notice } from "./Notice";
 import { RecDot } from "./RecDot";
-import { filmShade, serif, COLORS, fps } from "./theme";
+import { SoundEffects } from "./SoundEffects";
+import { StoryOverlays } from "./StoryOverlays";
+import { filmShade, serif, sans, COLORS, fps } from "./theme";
 import { resolveTextPosition, availableLineWidth } from "./text-layout";
 
 const at = (s: number) => Math.round(s * fps);
@@ -25,7 +27,9 @@ export function ShotLayer({
   shot: s,
   index,
   length,
+  sceneGain = 1,
 }: {
+  sceneGain?: number;
   shot: ReadyShot;
   index: number;
   length: number;
@@ -34,30 +38,35 @@ export function ShotLayer({
   if (s.type === "image" && s.fx)
     return (
       <ChapterScene
-        scene={{ image: s.src, start: s.start, fx: s.fx, cues: [] }}
+        scene={{ image: s.src, start: s.start, fx: s.fx, transition: s.transition, cues: [] }}
         sceneIndex={index}
         durationInFrames={length}
       />
     );
   const p = f / Math.max(1, length - 1);
   const m = s.motion ?? "auto";
-  const cycle = (f / fps / 15) % 2;
+  const camera = s.camera;
+  const zoom = camera?.zoom === undefined ? .08 : camera.zoom - 1;
+  const cycle = (f / fps / (camera?.cycleSeconds ?? 15)) % 2;
   const progress = 1 - Math.abs(1 - cycle);
   const scale =
     m === "off"
       ? 1
       : m === "pan"
-        ? 1.04
+        ? (camera?.zoom ?? 1.04)
         : m === "in"
-          ? 1 + 0.08 * p
+          ? 1 + zoom * p
           : m === "out"
-            ? 1.08 - 0.08 * p
-            : 1 + 0.08 * (index % 2 ? 1 - progress : progress);
+            ? 1 + zoom - zoom * p
+            : 1 + zoom * (index % 2 ? 1 - progress : progress);
+  const focusX = camera?.focusX ?? 50, focusY = camera?.focusY ?? 50;
+  const pan = (v: number, focus: number, pixels: number) => v * (2 * progress - 1) * (scale - 1) * pixels * Math.min(focus, 100-focus) / 100;
   const style = {
     width: "100%",
     height: "100%",
     objectFit: "cover",
-    transform:
+    ...(camera ? {transformOrigin: focusX + "% " + focusY + "%"} : {}),
+    transform: camera ? `translate(${pan(camera.panX ?? 0, focusX, 1920)}px,${pan(camera.panY ?? 0, focusY, 1080)}px) scale(${scale})` :
       "translateX(" +
       (m === "pan" ? 32 * p - 16 : 0) +
       "px) scale(" +
@@ -68,7 +77,7 @@ export function ShotLayer({
   const renderLayer = (css: React.CSSProperties, layer: "front" | "back") => {
     if (s.type === "image") return <Img src={staticFile(s.src)} style={css} />;
     // Only one audible layer. The local shot clock keeps running across the tail.
-    const volume = layer === "front" ? (s.volume ?? 0) : 0;
+    const volume = layer === "front" ? (s.volume ?? 0) * sceneGain : 0;
     if (f >= live)
       return s.tail ? <Img src={staticFile(s.tail)} style={css} /> : null;
     return (
@@ -86,7 +95,7 @@ export function ShotLayer({
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
       {s.fx ? (
-        <GlassLayers fx={s.fx} sceneIndex={index} sceneDuration={length / fps}>
+        <GlassLayers fx={s.fx} sceneIndex={index} sceneDuration={length / fps} transition={s.transition}>
           {renderLayer}
         </GlassLayers>
       ) : (
@@ -103,6 +112,9 @@ export function JsonStory({ story: d }: { story: Story }) {
   const chapter = d.chapters?.find(active);
   const chapterAnchor = resolveTextPosition("chapter", chapter?.position, d.subtitleLayout);
   const sub = d.subtitles.find(active);
+  const chStyle = chapter ? {...d.subtitleStyle?.chapter,...chapter.style} : {};
+  const chapterSize = Math.min(chStyle.size??52, Math.max(1,Math.floor((availableLineWidth(chapterAnchor.x)-52)/Math.max(1,Array.from(chapter?.text??"").length))));
+  const chapterLine = chStyle.size === undefined ? 60 : Math.max(60, Math.ceil(chapterSize*1.2));
   const page: SubtitlePage | undefined = sub && {
     text: sub.text,
     start: at(sub.start) / fps,
@@ -112,17 +124,20 @@ export function JsonStory({ story: d }: { story: Story }) {
       ? { animFrames: sub.animFrames }
       : {}),
     position: sub.position,
+    ...(sub.type === "body" && (d.subtitleStyle || sub.style) ? {style: {...d.subtitleStyle?.body,...(sub.position === "center" ? d.subtitleStyle?.hook : {}),...sub.style}} : {}),
     ...(sub.type === "brush" ? { brush: sub.brush ?? {} } : { hot: sub.hot }),
   };
   return (
     <AbsoluteFill style={{ background: COLORS.stageBg, overflow: "hidden" }}>
-      {d.audioSrc && <Audio src={staticFile(d.audioSrc)} />}
+      {d.audioSrc && <Audio src={staticFile(d.audioSrc)} {...(d.audioMix?.voice !== undefined ? {volume:d.audioMix.voice} : {})} />}
+      {d.audioMix?.background && <Audio src={staticFile(d.audioMix.background.src)} volume={d.audioMix.background.volume??.12} />}
+      <SoundEffects story={d} />
       {d.scenes.map((s, i) => {
         const from = at(s.start),
           length = at(d.scenes[i + 1]?.start ?? d.durationInSeconds) - from;
         return (
           <Sequence key={i} from={from} durationInFrames={length}>
-            <ShotLayer shot={s} index={i} length={length} />
+            <ShotLayer shot={s} index={i} length={length} sceneGain={d.audioMix?.scene} />
           </Sequence>
         );
       })}
@@ -130,14 +145,17 @@ export function JsonStory({ story: d }: { story: Story }) {
         <div
           style={{
             position: "absolute",
-            top: chapterAnchor.y - 36,
-            lineHeight: "60px",
+            top: chapterAnchor.y - chapterLine/2 - 6,
+            lineHeight: chapterLine + "px",
             left: chapterAnchor.x,
             transform: "translateX(-50%)",
-            fontFamily: serif,
-            fontWeight: 900,
-            fontSize: Math.min(52, Math.max(1, Math.floor((availableLineWidth(chapterAnchor.x)-52) / Math.max(1, Array.from(chapter.text).length)))),
-            color: COLORS.subtitleHot,
+            fontFamily: chStyle.font === "sans" ? '"Noto Sans SC Variable",'+sans : serif,
+            fontWeight: chStyle.weight??900,
+            fontSize: chapterSize,
+            color: chStyle.color??COLORS.subtitleHot,
+            ...(chStyle.letterSpacing!==undefined?{letterSpacing:chStyle.letterSpacing}:{}),
+            ...(chStyle.shadowOpacity!==undefined?{textShadow:`0 3px 10px rgba(0,0,0,${chStyle.shadowOpacity})`}:{}),
+            ...(chStyle.strokeWidth!==undefined||chStyle.strokeColor!==undefined?{WebkitTextStroke:`${chStyle.strokeWidth??0}px ${chStyle.strokeColor??"#000"}`}:{}),
             background: "#0009",
             padding: "6px 26px",
             whiteSpace: "nowrap",
@@ -146,12 +164,13 @@ export function JsonStory({ story: d }: { story: Story }) {
           {chapter.text}
         </div>
       )}
+      {d.overlays?.length ? <StoryOverlays items={d.overlays}/> : null}
       {page && (
         <CenterSubtitle pages={[page]} sceneKey="global" isOpening={false} layout={d.subtitleLayout} />
       )}
-      <Notice text={d.notice} />
+      {d.branding?.showNotice !== false && <Notice text={d.notice} />}
       {d.showRec !== false && <RecDot />}
-      <BrandMark brand={d.brand} />
+      {d.branding?.showBrand !== false && <BrandMark brand={d.brand} opacity={d.branding?.watermarkOpacity} size={d.branding?.watermarkSize} travel={d.branding?.watermarkTravel} />}
     </AbsoluteFill>
   );
 }

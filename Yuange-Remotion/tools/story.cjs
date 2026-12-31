@@ -2,15 +2,21 @@ const fs = require("node:fs"),
   path = require("node:path"),
   { execFileSync } = require("node:child_process");
 const { validate, frame } = require("./validate.cjs");
+const { verifyQuality, checkRenderedPeak } = require("./story-quality.cjs");
 const root = fs.realpathSync("public");
-function probe(src) {
+function assetPath(src) {
   const full = fs.realpathSync(path.join(root, src));
   if (!full.startsWith(root + path.sep)) throw Error(src + " 超出 public");
-  const { streams } = JSON.parse(
+  return full;
+}
+function probe(src) {
+  const full=assetPath(src);
+  const { streams, format } = JSON.parse(
     execFileSync("ffprobe", [
       "-v",
       "error",
       "-show_streams",
+      "-show_format",
       "-of",
       "json",
       full,
@@ -21,7 +27,7 @@ function probe(src) {
     v: streams.find((s) => s.codec_type === "video"),
     audio: streams.some((s) => s.codec_type === "audio"),
     audioDuration: Number(
-      streams.find((s) => s.codec_type === "audio")?.duration,
+      streams.find((s) => s.codec_type === "audio")?.duration ?? format?.duration,
     ),
   };
 }
@@ -81,18 +87,42 @@ function measure(s, i) {
   const hold = Math.ceil((until * 30) / (s.playbackRate ?? 1) - 1e-5);
   return { full, frames: hold, lastIndex: pts.length - 1 };
 }
+function checkAudio(d) {
+  const voice = d.audioSrc ? probe(d.audioSrc) : null;
+  if (voice && !voice.audio) throw Error(d.audioSrc + " 没有音轨");
+  let quality;
+  if (d.quality) {
+    quality=verifyQuality(d,voice,assetPath(d.quality.alignmentSrc),assetPath(d.quality.independentAlignmentSrc));
+  }
+  if (d.audioMix?.background && !probe(d.audioMix.background.src).audio) throw Error("audioMix.background 无声轨");
+  for (const key of ["subtitles","chapters"]) {
+    for (const [i,cue] of (d[key]??[]).entries()) for (const [j,sfx] of (cue.sfx??[]).entries()) {
+      const where=key+"["+i+"].sfx["+j+"]";
+      if(!sfx.src) throw Error(where+" 未回填音效 src（请配音 Agent 补齐）");
+      const a=probe(sfx.src);
+      if(!a.audio||!Number.isFinite(a.audioDuration)||a.audioDuration<=0) throw Error(where+" 无可读音轨");
+      const length=sfx.duration??a.audioDuration;
+      if(length>8||length>a.audioDuration+1/30 || frame(cue.start+(sfx.offset??0)+length)>frame(d.durationInSeconds))
+        throw Error(where+" 音效长度超限/超出素材或片尾，请明确裁剪 duration");
+    }
+  }
+  return quality;
+}
 function prepare(d, tmp, range) {
   d = validate(d);
-  if (d.audioSrc && !probe(d.audioSrc).audio)
-    throw Error(d.audioSrc + " 没有音轨");
+  const quality=checkAudio(d);
+  if(quality) console.log("QUALITY 对齐证据通过",quality.cues,quality.engines);
   probeFont("NotoSerifSC-Black.ttf");
   if (d.subtitles.some((x) => x.type === "brush"))
     probeFont("brush/ZhiMangXing-Regular.ttf");
   const scenes = d.scenes.map((s, i) => {
     const from = frame(s.start);
     const to = frame(d.scenes[i + 1]?.start ?? d.durationInSeconds);
-    if (range && (from >= range.to || to <= range.from)) return s;
+    if (range && !d.quality && (from >= range.to || to <= range.from)) return s;
     const { full, frames: hold, lastIndex } = measure(s, i);
+    if (d.quality && hold!==null && Math.max(0,to-from-hold)/30 > (d.quality.maxHoldSeconds??3)+1e-6)
+      throw Error("QUALITY scenes["+i+"] 长时间冻结 "+Math.max(0,to-from-hold)/30+" 秒，请补镜或显式设允许时长");
+    if (range && (from>=range.to||to<=range.from)) return s;
     if (hold === null || hold >= Math.min(to, range?.to ?? to) - from) return s;
     const file = path.join(tmp, i + ".png");
     execFileSync("ffmpeg", [
@@ -190,6 +220,7 @@ function main() {
         ],
         { stdio: "inherit" },
       );
+      if (!preview && story.quality) console.log("QUALITY decoded mix peak",checkRenderedPeak(path.resolve(out)),"dBFS");
       if (range) {
         const sheet = out.slice(0, -4) + ".jpg";
         const stride = Math.max(1, Math.ceil((range.to - range.from) / 12));
@@ -229,4 +260,4 @@ if (require.main === module)
     console.error(e.message);
     process.exitCode = 1;
   }
-module.exports = { prepare, probe, measure, previewRange };
+module.exports = { prepare, probe, measure, previewRange, checkAudio };

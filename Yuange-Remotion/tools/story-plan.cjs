@@ -16,7 +16,7 @@ function compile(plan, speech) {
   fields(
     plan,
     "plan",
-    "text audioSrc durationInSeconds scenes tail outro chapters brand notice showRec protect hot subtitleLayout",
+    "text audioSrc durationInSeconds scenes tail outro chapters brand notice showRec protect hot subtitleLayout subtitleStyle audioMix branding overlays quality",
   );
   const {
     text,
@@ -98,7 +98,7 @@ function compile(plan, speech) {
   );
   assert(Array.isArray(bodyShots) && bodyShots.length, "至少需要一幕");
   for (const s of bodyShots)
-    fields(s, "scene", "src type fx motion volume unit");
+    fields(s, "scene", "src type fx motion volume unit camera transition");
   const shots = bodyShots.slice();
   if (outro) {
     const unit = waterAnchor(units, bodyShots);
@@ -112,7 +112,7 @@ function compile(plan, speech) {
   const anchors = new Set(
     shots.map((s) => s.unit).filter((i) => i !== undefined),
   );
-  const groups = paginate(units, protect, hot, anchors);
+  const groups = paginate(units, protect, hot ?? (plan.quality ? [] : undefined), anchors);
   const subtitles = groups.map((g) => g.subtitle);
   for (const h of hot ?? [])
     assert(
@@ -121,6 +121,7 @@ function compile(plan, speech) {
     );
   const alignment = {
     source: speech.source,
+    ...(speech.provenance ? {provenance:speech.provenance}:{}),
     audioSha256: audio.sha256,
     units: groups.flatMap(({ first, until }, cue) =>
       units
@@ -141,7 +142,7 @@ function compile(plan, speech) {
   const scenes = schedule(shots, groups, end, capacities);
   if (tail) scenes.push(tail);
   const story = validate({
-    version: 1,
+    version: plan.quality ? 2 : 1,
     durationInSeconds: duration,
     audioSrc,
     ...style,
@@ -194,6 +195,8 @@ function main() {
       text: "",
       outro: "water",
       audioSrc: dir + "/voice.wav",
+      quality: {alignmentSrc: dir + "/alignment-primary.json", independentAlignmentSrc: dir + "/alignment-independent.json"},
+      hot: [],
       scenes: [{ type: "micro", src: dir + "/01.mp4", fx: 1 }],
       chapters: [],
     });

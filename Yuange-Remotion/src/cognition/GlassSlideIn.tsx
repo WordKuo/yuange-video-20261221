@@ -7,6 +7,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import { COLORS, black, ease, clamp, kenBurns } from "./theme";
+import type { TransitionStyle } from "./customization";
 import type { FxKind } from "./types";
 export function Media({
   src,
@@ -33,7 +34,9 @@ export function GlassSlideIn({
   sceneIndex,
   sceneDuration,
   motionFrames,
+  transition,
 }: {
+  transition?: TransitionStyle;
   image: string;
   fx: FxKind;
   sceneIndex: number;
@@ -42,7 +45,7 @@ export function GlassSlideIn({
 }) {
   const src = staticFile(image);
   return (
-    <GlassLayers fx={fx} sceneIndex={sceneIndex} sceneDuration={sceneDuration}>
+    <GlassLayers fx={fx} sceneIndex={sceneIndex} sceneDuration={sceneDuration} transition={transition}>
       {(style, layer) => (
         <Media
           motionFrames={motionFrames}
@@ -64,7 +67,9 @@ export function GlassLayers({
   sceneIndex,
   sceneDuration,
   children,
+  transition,
 }: {
+  transition?: TransitionStyle;
   fx: FxKind;
   sceneIndex: number;
   sceneDuration: number;
@@ -73,12 +78,14 @@ export function GlassLayers({
     layer: "back" | "front",
   ) => React.ReactNode;
 }) {
-  const u = useCurrentFrame() / useVideoConfig().fps;
-  const kb = kenBurns(u, sceneIndex, sceneDuration);
+  const seconds = useCurrentFrame() / useVideoConfig().fps;
+  const speed = transition?.speed ?? 1;
+  const u = seconds * speed;
+  const kb = kenBurns(seconds, sceneIndex, sceneDuration);
   const ee = ease(u / 0.9),
     r = 1 - ee,
     // 展开必须在本幕结束前完成：短幕（如钩子2.74s）提前展开，避免切幕时一下跳满屏
-    expandStart = Math.max(0.9, Math.min(2.4, sceneDuration - 1.1)),
+    expandStart = Math.max(0.9, Math.min(2.4, sceneDuration * speed - 1.1)),
     x = clamp((u - expandStart) / 0.9);
   const ex = x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2,
     h = 1 - ex;

@@ -1,5 +1,6 @@
 import { Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { COLORS, black, ease, clamp, kenBurns } from "./theme";
+import type { TransitionStyle } from "./customization";
 import type { FxKind } from "./types";
 
 // fx6 分裂合并 / fx7 四象限拼图 / fx8 百叶窗
@@ -10,14 +11,17 @@ export function GlassSplitIn({
   fx,
   sceneIndex,
   sceneDuration,
+  transition,
 }: {
+  transition?: TransitionStyle;
   image: string;
   fx: Extract<FxKind, 6 | 7 | 8>;
   sceneIndex: number;
   sceneDuration: number;
 }) {
-  const u = useCurrentFrame() / useVideoConfig().fps;
-  const kb = kenBurns(u, sceneIndex, sceneDuration);
+  const seconds = useCurrentFrame() / useVideoConfig().fps;
+  const u = seconds * (transition?.speed ?? 1);
+  const kb = kenBurns(seconds, sceneIndex, sceneDuration);
   const x = clamp((u - 2.4) / 0.9);
   const ex = x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2,
     h = 1 - ex;

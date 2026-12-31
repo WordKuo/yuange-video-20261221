@@ -59,6 +59,7 @@ export function ChapterScene({
             motionFrames: scene.motionFrames,
             sceneIndex,
             sceneDuration: durationInFrames / fps,
+            transition: scene.transition,
           };
           return fx === 0 ? (
             <StaticFull image={scene.image} {...kb} />
