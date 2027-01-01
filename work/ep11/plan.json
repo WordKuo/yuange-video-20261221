@@ -93,5 +93,15 @@
   "sceneStyle": {
     "shadeOpacity": 0,
     "continuousBackground": true
+  },
+  "subtitleLayout": {
+    "body": {
+      "x": 960,
+      "y": 540
+    },
+    "hook": {
+      "x": 960,
+      "y": 540
+    }
   }
 }

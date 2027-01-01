@@ -105,28 +105,32 @@
           "word": "凑热闹",
           "color": "#FFD23F"
         }
-      ]
+      ],
+      "position": "center"
     },
     {
       "type": "body",
       "text": "一句就差你了",
       "start": 7.5,
       "end": 8.76,
-      "hot": []
+      "hot": [],
+      "position": "center"
     },
     {
       "type": "body",
       "text": "你连自己的计划都推了",
       "start": 8.76,
       "end": 10.34,
-      "hot": []
+      "hot": [],
+      "position": "center"
     },
     {
       "type": "body",
       "text": "第二种总把你当",
       "start": 10.34,
       "end": 11.66,
-      "hot": []
+      "hot": [],
+      "position": "center"
     },
     {
       "type": "body",
@@ -138,14 +142,16 @@
           "word": "免费劳动力",
           "color": "#FFD23F"
         }
-      ]
+      ],
+      "position": "center"
     },
     {
       "type": "body",
       "text": "第三种半夜还找你",
       "start": 12.48,
       "end": 13.98,
-      "hot": []
+      "hot": [],
+      "position": "center"
     },
     {
       "type": "body",
@@ -157,14 +163,16 @@
           "word": "倒苦水",
           "color": "#FFD23F"
         }
-      ]
+      ],
+      "position": "center"
     },
     {
       "type": "body",
       "text": "你以为积累人脉",
       "start": 14.64,
       "end": 16.16,
-      "hot": []
+      "hot": [],
+      "position": "center"
     },
     {
       "type": "body",
@@ -176,42 +184,48 @@
           "word": "透支自己",
           "color": "#FFD23F"
         }
-      ]
+      ],
+      "position": "center"
     },
     {
       "type": "body",
       "text": "真正聪明的人",
       "start": 17.08,
       "end": 18.5,
-      "hot": []
+      "hot": [],
+      "position": "center"
     },
     {
       "type": "body",
       "text": "不是认识的人多",
       "start": 18.5,
       "end": 19.16,
-      "hot": []
+      "hot": [],
+      "position": "center"
     },
     {
       "type": "body",
       "text": "而是知道谁值得交往",
       "start": 19.16,
       "end": 20.66,
-      "hot": []
+      "hot": [],
+      "position": "center"
     },
     {
       "type": "body",
       "text": "不是所有人",
       "start": 20.66,
       "end": 21.86,
-      "hot": []
+      "hot": [],
+      "position": "center"
     },
     {
       "type": "body",
       "text": "都值得走近你的生活",
       "start": 21.86,
       "end": 22.76,
-      "hot": []
+      "hot": [],
+      "position": "center"
     },
     {
       "type": "body",
@@ -223,7 +237,8 @@
           "word": "圈子越干净",
           "color": "#FFD23F"
         }
-      ]
+      ],
+      "position": "center"
     },
     {
       "type": "body",
@@ -235,21 +250,24 @@
           "word": "凑热闹",
           "color": "#FFD23F"
         }
-      ]
+      ],
+      "position": "center"
     },
     {
       "type": "body",
       "text": "把剩下的时间",
       "start": 26.88,
       "end": 27.82,
-      "hot": []
+      "hot": [],
+      "position": "center"
     },
     {
       "type": "body",
       "text": "用来赚钱读书锻炼",
       "start": 27.82,
       "end": 29.34,
-      "hot": []
+      "hot": [],
+      "position": "center"
     },
     {
       "type": "body",
@@ -261,32 +279,37 @@
           "word": "最好的投资",
           "color": "#FFD23F"
         }
-      ]
+      ],
+      "position": "center"
     },
     {
       "type": "body",
       "text": "这三种人你最难拒绝哪一种",
       "start": 31,
       "end": 33.08,
-      "hot": []
+      "hot": [],
+      "position": "center"
     },
     {
       "type": "body",
       "text": "这里是财富认知局",
       "start": 33.08,
       "end": 34.46,
-      "hot": []
+      "hot": [],
+      "position": "center"
     },
     {
       "type": "body",
       "text": "我们下期再见",
       "start": 34.46,
       "end": 35.32,
-      "hot": []
+      "hot": [],
+      "position": "center"
     }
   ],
   "sceneStyle": {
     "shadeOpacity": 0,
     "continuousBackground": true
-  }
+  },
+  "subtitleLayout": {"body": {"x": 960, "y": 540}, "hook": {"x": 960, "y": 540}}
 }

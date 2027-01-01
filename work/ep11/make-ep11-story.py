@@ -71,6 +71,7 @@ plan = {
     "notice": "观点分享，仅供参考",
     "showRec": True,
     "sceneStyle": {"shadeOpacity": 0, "continuousBackground": True},
+    "subtitleLayout": {"body": {"x": 960, "y": 540}, "hook": {"x": 960, "y": 540}},  # all ep11 subtitles centered
     "text": "".join(t for _, _, t in UNITS),
     "protect": ["真正会赚钱的人", "不好意思拒绝", "免费劳动力", "倒苦水", "积累人脉", "透支自己", "圈子越干净", "财富认知局"],
     "hot": [
