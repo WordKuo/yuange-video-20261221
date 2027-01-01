@@ -1,5 +1,5 @@
 import type { BrushStyle, HotMark, FxKind, SubtitlePosition, SubtitleLayout } from "./types";
-import type { SoundEffect, TextStyle, CameraStyle, TransitionStyle, AudioMix, BrandingStyle, Overlay, QualitySpec } from "./customization";
+import type { SoundEffect, TextStyle, CameraStyle, TransitionStyle, SceneStyle, AudioMix, BrandingStyle, Overlay, QualitySpec } from "./customization";
 import type { classic, Effect } from "./subtitle-motion";
 
 export type Timed = { start: number; end: number; text: string };
@@ -17,6 +17,7 @@ export type Story = {
   version: 1 | 2;
   quality?: QualitySpec;
   subtitleStyle?: Partial<Record<"body"|"hook"|"chapter", TextStyle>>;
+  sceneStyle?: SceneStyle;
   audioMix?: AudioMix;
   branding?: BrandingStyle;
   overlays?: Overlay[];

@@ -89,5 +89,9 @@
       "src": "episodes/ep11/07-motion-5s.mp4",
       "unit": 23
     }
-  ]
+  ],
+  "sceneStyle": {
+    "shadeOpacity": 0,
+    "continuousBackground": true
+  }
 }

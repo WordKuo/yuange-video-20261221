@@ -70,6 +70,7 @@ plan = {
     "brand": "财富认知局",
     "notice": "观点分享，仅供参考",
     "showRec": True,
+    "sceneStyle": {"shadeOpacity": 0, "continuousBackground": True},
     "text": "".join(t for _, _, t in UNITS),
     "protect": ["真正会赚钱的人", "不好意思拒绝", "免费劳动力", "倒苦水", "积累人脉", "透支自己", "圈子越干净", "财富认知局"],
     "hot": [

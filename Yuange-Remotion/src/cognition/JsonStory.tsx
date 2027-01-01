@@ -8,6 +8,7 @@ import {
   useCurrentFrame,
 } from "remotion";
 import type { SubtitlePage } from "./types";
+import type { SceneStyle } from "./customization";
 import type { Timed, Story, ReadyShot } from "./story-types";
 export type { Story, StoryInput } from "./story-types";
 import { useSerif } from "./CognitionVideo";
@@ -28,8 +29,10 @@ export function ShotLayer({
   index,
   length,
   sceneGain = 1,
+  sceneStyle,
 }: {
   sceneGain?: number;
+  sceneStyle?: SceneStyle;
   shot: ReadyShot;
   index: number;
   length: number;
@@ -41,6 +44,7 @@ export function ShotLayer({
         scene={{ image: s.src, start: s.start, fx: s.fx, transition: s.transition, cues: [] }}
         sceneIndex={index}
         durationInFrames={length}
+        sceneStyle={sceneStyle}
       />
     );
   const p = f / Math.max(1, length - 1);
@@ -95,13 +99,13 @@ export function ShotLayer({
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
       {s.fx ? (
-        <GlassLayers fx={s.fx} sceneIndex={index} sceneDuration={length / fps} transition={s.transition}>
+        <GlassLayers fx={s.fx} sceneIndex={index} sceneDuration={length / fps} transition={s.transition} continuousBackground={sceneStyle?.continuousBackground}>
           {renderLayer}
         </GlassLayers>
       ) : (
         renderLayer(style, "front")
       )}
-      <AbsoluteFill style={{ background: filmShade }} />
+      {(sceneStyle?.shadeOpacity ?? 1) > 0 && <AbsoluteFill style={{ background: filmShade, opacity: sceneStyle?.shadeOpacity }} />}
     </AbsoluteFill>
   );
 }
@@ -137,7 +141,7 @@ export function JsonStory({ story: d }: { story: Story }) {
           length = at(d.scenes[i + 1]?.start ?? d.durationInSeconds) - from;
         return (
           <Sequence key={i} from={from} durationInFrames={length}>
-            <ShotLayer shot={s} index={i} length={length} sceneGain={d.audioMix?.scene} />
+            <ShotLayer shot={s} index={i} length={length} sceneGain={d.audioMix?.scene} sceneStyle={d.sceneStyle} />
           </Sequence>
         );
       })}

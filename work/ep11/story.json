@@ -63,7 +63,8 @@
       "text": "真正会赚钱的人",
       "start": 0.4,
       "end": 1.82,
-      "hot": []
+      "hot": [],
+      "position": "center"
     },
     {
       "type": "body",
@@ -75,21 +76,24 @@
           "word": "敢得罪",
           "color": "#FFD23F"
         }
-      ]
+      ],
+      "position": "center"
     },
     {
       "type": "body",
       "text": "你越不好意思拒绝",
       "start": 2.68,
       "end": 4.46,
-      "hot": []
+      "hot": [],
+      "position": "center"
     },
     {
       "type": "body",
       "text": "越容易把自己的时间赔进去",
       "start": 4.46,
       "end": 5.76,
-      "hot": []
+      "hot": [],
+      "position": "center"
     },
     {
       "type": "body",
@@ -280,5 +284,9 @@
       "end": 35.32,
       "hot": []
     }
-  ]
+  ],
+  "sceneStyle": {
+    "shadeOpacity": 0,
+    "continuousBackground": true
+  }
 }

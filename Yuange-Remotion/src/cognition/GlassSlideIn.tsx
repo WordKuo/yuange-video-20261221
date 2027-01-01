@@ -35,8 +35,10 @@ export function GlassSlideIn({
   sceneDuration,
   motionFrames,
   transition,
+  continuousBackground,
 }: {
   transition?: TransitionStyle;
+  continuousBackground?: boolean;
   image: string;
   fx: FxKind;
   sceneIndex: number;
@@ -45,7 +47,7 @@ export function GlassSlideIn({
 }) {
   const src = staticFile(image);
   return (
-    <GlassLayers fx={fx} sceneIndex={sceneIndex} sceneDuration={sceneDuration} transition={transition}>
+    <GlassLayers fx={fx} sceneIndex={sceneIndex} sceneDuration={sceneDuration} transition={transition} continuousBackground={continuousBackground}>
       {(style, layer) => (
         <Media
           motionFrames={motionFrames}
@@ -68,8 +70,10 @@ export function GlassLayers({
   sceneDuration,
   children,
   transition,
+  continuousBackground,
 }: {
   transition?: TransitionStyle;
+  continuousBackground?: boolean;
   fx: FxKind;
   sceneIndex: number;
   sceneDuration: number;
@@ -91,7 +95,7 @@ export function GlassLayers({
     h = 1 - ex;
   const axis = fx === 3 ? "Y" : "X",
     dir = fx === 2 ? -1 : 1;
-  const back = `translate${axis}(${-100 * r * dir}%) scale(1.06)`;
+  const back = continuousBackground ? "scale(1.06)" : `translate${axis}(${-100 * r * dir}%) scale(1.06)`;
   const front =
     fx === 5
       ? `perspective(1400px) translateX(${70 * r}%) rotateY(${38 * r}deg) rotate(${-6 * r}deg) scale(${0.92 + 0.08 * ee})`

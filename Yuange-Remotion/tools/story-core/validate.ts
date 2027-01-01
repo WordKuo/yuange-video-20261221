@@ -102,7 +102,7 @@ function checkInput(d: unknown): asserts d is StoryInput {
   fields(
     d,
     "root",
-    "version durationInSeconds scenes subtitles chapters audioSrc brand notice showRec outro speechEnd subtitleLayout subtitleStyle audioMix branding overlays quality",
+    "version durationInSeconds scenes subtitles chapters audioSrc brand notice showRec outro speechEnd subtitleLayout subtitleStyle sceneStyle audioMix branding overlays quality",
   );
   check(d.version === 1 || d.version === 2, "version", "支持旧版1与新版2");
   range(d.durationInSeconds, "durationInSeconds", 1 / 30, 86400);
@@ -140,6 +140,11 @@ function checkInput(d: unknown): asserts d is StoryInput {
   if ("subtitleStyle" in d) {
     fields(d.subtitleStyle,"subtitleStyle","body hook chapter");
     for(const [role,v] of Object.entries(d.subtitleStyle)) textStyle(v,"subtitleStyle."+role,role);
+  }
+  if ("sceneStyle" in d) {
+    fields(d.sceneStyle, "sceneStyle", "shadeOpacity continuousBackground");
+    optionalRange(d.sceneStyle, "sceneStyle", "shadeOpacity", 0, 1);
+    if ("continuousBackground" in d.sceneStyle) check(typeof d.sceneStyle.continuousBackground === "boolean", "sceneStyle.continuousBackground", "需布尔值");
   }
   if ("audioMix" in d) {
     const a=d.audioMix; fields(a,"audioMix","voice scene sfx background");

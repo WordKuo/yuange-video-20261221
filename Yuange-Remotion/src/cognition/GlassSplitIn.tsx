@@ -12,8 +12,10 @@ export function GlassSplitIn({
   sceneIndex,
   sceneDuration,
   transition,
+  continuousBackground,
 }: {
   transition?: TransitionStyle;
+  continuousBackground?: boolean;
   image: string;
   fx: Extract<FxKind, 6 | 7 | 8>;
   sceneIndex: number;
@@ -106,7 +108,7 @@ export function GlassSplitIn({
           objectFit: "cover",
           display: "block",
           position: "absolute",
-          opacity: ease(u / 0.9),
+          opacity: continuousBackground ? 1 : ease(u / 0.9),
           transform: "scale(1.06)",
           filter: `blur(${20 * h}px) grayscale(${0.6 * h}) brightness(${0.72 + 0.28 * ex})`,
         }}

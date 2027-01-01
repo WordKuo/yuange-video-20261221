@@ -34,7 +34,8 @@
     "cognition:ep07": "node -e \"require('./tools/ep07.cjs').sync()\" && node tools/ep07.cjs",
     "ep07:check": "node tools/ep07.cjs --check",
     "ep07:test": "node tools/ep07-test.cjs",
-    "story:custom:test": "node tools/story-custom-test.cjs"
+    "story:custom:test": "node tools/story-custom-test.cjs",
+    "story:visual:test": "node tools/story-visual-test.cjs"
   },
   "keywords": [],
   "author": "",

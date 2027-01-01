@@ -1,6 +1,7 @@
 import { Freeze, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { GlassSlideIn, Media } from "./GlassSlideIn";
 import { GlassSplitIn } from "./GlassSplitIn";
+import type { SceneStyle } from "./customization";
 import type { Scene } from "./types";
 import { fps, filmShade } from "./theme";
 export const rotation = [1, 2, 3, 5] as const; // 默认轮换不变；fx6/7/8 开头特效需在 scene.fx 显式指定
@@ -43,10 +44,12 @@ export function ChapterScene({
   scene,
   sceneIndex,
   durationInFrames,
+  sceneStyle,
 }: {
   scene: Scene;
   sceneIndex: number;
   durationInFrames: number;
+  sceneStyle?: SceneStyle;
 }) {
   const frame = useCurrentFrame();
   const last = (scene.motionFrames ?? durationInFrames) - 1;
@@ -60,6 +63,7 @@ export function ChapterScene({
             sceneIndex,
             sceneDuration: durationInFrames / fps,
             transition: scene.transition,
+            continuousBackground: sceneStyle?.continuousBackground,
           };
           return fx === 0 ? (
             <StaticFull image={scene.image} {...kb} />
@@ -70,7 +74,7 @@ export function ChapterScene({
           );
         })()}
       </Freeze>
-      <div style={{ position: "absolute", inset: 0, background: filmShade }} />
+      {(sceneStyle?.shadeOpacity ?? 1) > 0 && <div style={{ position: "absolute", inset: 0, background: filmShade, opacity: sceneStyle?.shadeOpacity }} />}
     </>
   );
 }

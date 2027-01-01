@@ -32,6 +32,10 @@ try {
     overlays:[{type:"badge",text:"关注",start:1,end:1.6,x:1450,y:350}]
   };
   assert.equal(prepare(data,dir).subtitles[0].sfx[0].src,src("click.wav"));
+  const visual = {...data, sceneStyle:{shadeOpacity:0, continuousBackground:true}};
+  assert.deepEqual(validate(visual).sceneStyle, visual.sceneStyle);
+  assert.throws(()=>validate({...visual,sceneStyle:{shadeOpacity:1.1}}),/shadeOpacity/);
+  assert.throws(()=>validate({...visual,sceneStyle:{continuousBackground:1}}),/continuousBackground/);
   assert.deepEqual(soundEvents(data).map(x=>[x.startFrame,x.durationFrames,x.volume]),[[30,60,.2]]);
   const double=clone(data); double.subtitles[0].sfx.push({id:"custom",description:"自定义提示",src:src("click.wav"),offset:.8,duration:.2});
   assert.deepEqual(soundEvents(double).map(x=>[x.startFrame,x.durationFrames]),[[30,60],[39,6]]);
