@@ -1,0 +1,93 @@
+{
+  "audioSrc": "episodes/ep11/ep11-sample.mp3",
+  "outro": "water",
+  "chapters": [],
+  "brand": "财富认知局",
+  "notice": "观点分享，仅供参考",
+  "showRec": true,
+  "text": "真正会赚钱的人敢得罪这三种人你越不好意思拒绝越容易把自己的时间赔进去第一种拉你凑热闹的人一句就差你了你连自己的计划都推了第二种总把你当免费劳动力的人第三种半夜还找你倒苦水的人你以为积累人脉其实是在透支自己真正聪明的人不是认识的人多而是知道谁值得交往不是所有人都值得走近你的生活圈子越干净脑子越清醒少凑热闹少掺烂摊子把剩下的时间用来赚钱读书锻炼才是对自己最好的投资这三种人你最难拒绝哪一种这里是财富认知局我们下期再见",
+  "protect": [
+    "真正会赚钱的人",
+    "不好意思拒绝",
+    "免费劳动力",
+    "倒苦水",
+    "积累人脉",
+    "透支自己",
+    "圈子越干净",
+    "财富认知局"
+  ],
+  "hot": [
+    {
+      "word": "敢得罪",
+      "color": "#FFD23F"
+    },
+    {
+      "word": "凑热闹",
+      "color": "#FFD23F"
+    },
+    {
+      "word": "免费劳动力",
+      "color": "#FFD23F"
+    },
+    {
+      "word": "倒苦水",
+      "color": "#FFD23F"
+    },
+    {
+      "word": "透支自己",
+      "color": "#FFD23F"
+    },
+    {
+      "word": "圈子越干净",
+      "color": "#FFD23F"
+    },
+    {
+      "word": "最好的投资",
+      "color": "#FFD23F"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep11/01-motion-5s.mp4",
+      "unit": 0
+    },
+    {
+      "type": "micro",
+      "fx": 1,
+      "src": "episodes/ep11/02-motion-5s.mp4",
+      "unit": 4
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep11/03-motion-5s.mp4",
+      "unit": 7
+    },
+    {
+      "type": "micro",
+      "fx": 1,
+      "src": "episodes/ep11/04-motion-5s.mp4",
+      "unit": 11
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep11/05-motion-5s.mp4",
+      "unit": 16
+    },
+    {
+      "type": "micro",
+      "fx": 1,
+      "src": "episodes/ep11/06-motion-5s.mp4",
+      "unit": 19
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep11/07-motion-5s.mp4",
+      "unit": 23
+    }
+  ]
+}
