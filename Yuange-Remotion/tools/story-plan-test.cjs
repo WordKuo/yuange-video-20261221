@@ -157,6 +157,7 @@ try {
   const plan = JSON.parse(fs.readFileSync(dir + "/plan.json"));
   assert.equal(plan.scenes[0].fx, 1);
   assert.equal(plan.outro, "water");
+  assert.deepEqual(plan.sceneStyle, {shadeOpacity: 0.65, continuousBackground: true});
   assert.match(plan.quality.alignmentSrc,/alignment-primary.json$/);
   assert.match(plan.quality.independentAlignmentSrc,/alignment-independent.json$/);
   assert.deepEqual(plan.hot,[]);
@@ -215,6 +216,7 @@ try {
   const story = read("story"),
     alignment = read("alignment");
   assert.equal(story.scenes[0].fx, 1);
+  assert.deepEqual(story.sceneStyle, plan.sceneStyle);
   assert.equal(story.scenes[1].start, 4);
   assert.deepEqual(story.scenes[2], plan.tail);
   assert.deepEqual(

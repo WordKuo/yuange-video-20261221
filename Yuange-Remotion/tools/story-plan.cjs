@@ -197,7 +197,7 @@ function main() {
       audioSrc: dir + "/voice.wav",
       quality: {alignmentSrc: dir + "/alignment-primary.json", independentAlignmentSrc: dir + "/alignment-independent.json"},
       hot: [],
-      sceneStyle: {shadeOpacity: 0, continuousBackground: true},
+      sceneStyle: {shadeOpacity: 0.65, continuousBackground: true},
       scenes: [{ type: "micro", src: dir + "/01.mp4", fx: 1 }],
       chapters: [],
     });

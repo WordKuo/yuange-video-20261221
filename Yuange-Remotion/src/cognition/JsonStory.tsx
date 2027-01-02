@@ -20,7 +20,7 @@ import { Notice } from "./Notice";
 import { RecDot } from "./RecDot";
 import { SoundEffects } from "./SoundEffects";
 import { StoryOverlays } from "./StoryOverlays";
-import { filmShade, serif, sans, COLORS, fps } from "./theme";
+import { filmShade, serif, sans, COLORS, fps, storyBodyDefaultY, NEW_STORY_SHADE_OPACITY } from "./theme";
 import { resolveTextPosition, availableLineWidth } from "./text-layout";
 
 const at = (s: number) => Math.round(s * fps);
@@ -114,6 +114,7 @@ export function JsonStory({ story: d }: { story: Story }) {
   const frame = useCurrentFrame();
   const active = (x: Timed) => at(x.start) <= frame && frame < at(x.end);
   const chapter = d.chapters?.find(active);
+  const sceneStyle = d.version === 2 ? {shadeOpacity: NEW_STORY_SHADE_OPACITY, ...d.sceneStyle} : d.sceneStyle;
   const chapterAnchor = resolveTextPosition("chapter", chapter?.position, d.subtitleLayout);
   const sub = d.subtitles.find(active);
   const chStyle = chapter ? {...d.subtitleStyle?.chapter,...chapter.style} : {};
@@ -141,7 +142,7 @@ export function JsonStory({ story: d }: { story: Story }) {
           length = at(d.scenes[i + 1]?.start ?? d.durationInSeconds) - from;
         return (
           <Sequence key={i} from={from} durationInFrames={length}>
-            <ShotLayer shot={s} index={i} length={length} sceneGain={d.audioMix?.scene} sceneStyle={d.sceneStyle} />
+            <ShotLayer shot={s} index={i} length={length} sceneGain={d.audioMix?.scene} sceneStyle={sceneStyle} />
           </Sequence>
         );
       })}
@@ -170,7 +171,7 @@ export function JsonStory({ story: d }: { story: Story }) {
       )}
       {d.overlays?.length ? <StoryOverlays items={d.overlays}/> : null}
       {page && (
-        <CenterSubtitle pages={[page]} sceneKey="global" isOpening={false} layout={d.subtitleLayout} />
+        <CenterSubtitle pages={[page]} sceneKey="global" isOpening={false} layout={d.subtitleLayout} defaultBodyY={storyBodyDefaultY(d.version)} />
       )}
       {d.branding?.showNotice !== false && <Notice text={d.notice} />}
       {d.showRec !== false && <RecDot />}

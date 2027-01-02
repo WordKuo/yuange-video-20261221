@@ -139,7 +139,7 @@ speech.json 示例。以下时间只说明格式，不能直接用于其他配�
 |brand|可选单行 1–12 字|默认 财富认知局，自动加 @|
 |notice|可选单行 1–40 字|默认 本内容为个人观点，仅供参考　｜　独立思考，理性判断|
 |showRec|可选布尔值|默认 true，左上角录制标识|
-|sceneStyle|可选对象|新集建议 `{"shadeOpacity":0,"continuousBackground":true}`，去除全屏暗角蒙层，切入时保持微动画面可见；不填完全兼容旧版|
+|sceneStyle|可选对象|新集建议 `{"shadeOpacity":0.65,"continuousBackground":true}`，恢复更透明的原渐变蒙层；v2 缺省强度 0.65，v1 缺省 1|
 |subtitleLayout|可选对象|本集全局字幕位置，支持 body/hook/brush/chapter 四种角色的 x/y 坐标|
 
 ### 场景 scenes[]
@@ -164,7 +164,7 @@ speech.json 示例。以下时间只说明格式，不能直接用于其他配�
 
 |位置和角色|何时用|样式和组合|
 |---|---|---|
-|subtitles 中 body|口播、解释、举例、引语、数字、风险、提问、行动提示。建议 4–10 字、1.2–3 秒，上限 12 字|默认画面下方居中单行（中心 y=830 px）；开场钩子或少量重点句用 `position: "center"` 回到画面中央，可加 anim 和 hot，不传 brush|
+|subtitles 中 body|口播、解释、举例、引语、数字、风险、提问、行动提示。建议 4–10 字、1.2–3 秒，上限 12 字|新集 v2 默认画面中央单行（中心 y=540 px），开头钩子也居中；v1 缺省正文 y=830 px；开场钩子用 `position: "center"` 指定，可加 anim 和 hot，不传 brush|
 |subtitles 中 brush|开场题眼、情绪转折、结尾金句。建议 2–4 字、1–2 秒，上限 6 字|取代当句正文，可加 brush 对象，禁止 hot 和 anim。连续叙述或金额细节用正文|
 |chapters 中 chapter|章节序号、话题导航、跨句分组。建议 3–10 字、3–8 秒，上限 14 字|顶部居中 y=62 px，思源宋体系列 Noto Serif SC Black 900、52 px 金字、半透明黑底，直接切换，保留标点。四个必填字段，可加 position 调位置；可和正文或毛笔字同时出现|
 
@@ -177,7 +177,7 @@ speech.json 示例。以下时间只说明格式，不能直接用于其他配�
 ```json
 {
   "subtitleLayout": {
-    "body": {"x": 960, "y": 830},
+    "body": {"x": 960, "y": 540},
     "hook": {"x": 960, "y": 540},
     "brush": {"x": 960, "y": 540},
     "chapter": {"x": 960, "y": 98}
@@ -187,13 +187,13 @@ speech.json 示例。以下时间只说明格式，不能直接用于其他配�
 
 |逐条 position|含义|
 |---|---|
-|省略|使用本集角色默认值，未配置全局时沿用上面的坐标|
+|省略|使用本集角色默认值，未配置全局时 v2 正文 y=540，v1 正文 y=830，其余角色沿用上面的坐标|
 |`"center"`|居中（正文钩子使用 subtitleLayout.hook，其他角色固定 960,540）|
-|`"lower"`|靠下（正文使用 subtitleLayout.body，其他角色固定 960,830）|
+|`"lower"`|靠下（正文使用 subtitleLayout.body（未指定时 960,830），其他角色固定 960,830；全局 body 居中时，要强制靠下可写 `{"x":960,"y":830}`）|
 |`"upper"`|靠上（正文/毛笔字 960,240；章节 960,98）|
 |`{"x": 720, "y": 760}`|指定单条字幕中心；可只填 x 或 y，省略的轴继承角色默认|
 
-全局的 body、hook、brush、chapter 可分别省略，也可只写 x 或 y。x 安全范围 240–1680；正文/毛笔/钩子 y 160–880；章节 y 98–980。位置越靠边，文字可用宽度越窄，组件自动收小防止超边，默认坐标仍保留原字号。注意抽查自定义位置是否挡人物、水印或章节，程序不会自动改动你的文案、时间、颜色或动效。旧版毛笔的 `brush.y` 保持兼容，优先于全局 brush.y，单条 position 再覆盖。开场连续钩子必须逐条明确写 `position: "center"`，正式叙事回到 lower，按语义决定，不硬编码秒数或机械跳动。新集避免字幕后面的大面积黑色蒙层：顶层 `sceneStyle: {"shadeOpacity":0,"continuousBackground":true}`。shadeOpacity 为原暗角层整体强度 0–1（0 完全取消，省略为旧版 1）；continuousBackground 为 true 时，玻璃/拼合转场从首帧铺满背景，避免露出黑底。字体、描边、文字阴影和顶部声明不变；已发布旧集未填写该字段的渲染不变。显字检测按各条正文真实坐标取样，不固定在上下两处。plan.json 同样支持全局 subtitleLayout；逐条位置在生成后的 Story 中设置。
+全局的 body、hook、brush、chapter 可分别省略，也可只写 x 或 y。x 安全范围 240–1680；正文/毛笔/钩子 y 160–880；章节 y 98–980。位置越靠边，文字可用宽度越窄，组件自动收小防止超边，默认坐标仍保留原字号。注意抽查自定义位置是否挡人物、水印或章节，程序不会自动改动你的文案、时间、颜色或动效。旧版毛笔的 `brush.y` 保持兼容，优先于全局 brush.y，单条 position 再覆盖。开场钩子仍逐条明确写 `position: "center"`（可使用 hook 样式），正文也默认居中，不必切换 lower。新集采用更透明的原渐变：顶层 `sceneStyle: {"shadeOpacity":0.65,"continuousBackground":true}`。shadeOpacity 为原暗角层整体强度 0–1（0 完全取消，1 原强度；v2 缺省 0.65，原底部最大约 85% × 0.65 = 55%，v1 缺省 1）；continuousBackground 为 true 时，玻璃/拼合转场从首帧铺满背景，避免露出黑底。字体、描边、文字阴影和顶部声明不变；旧版 v1 缺省保持不变，已有 JSON 显式配置优先；按需将旧的 shadeOpacity:0 改为 0.65、正文 y:830 改为 540。显字检测按各条正文真实坐标取样，不固定在上下两处。plan.json 同样支持全局 subtitleLayout；逐条位置在生成后的 Story 中设置。
 
 复用 CenterSubtitle 和 subtitleFit。正文默认中心 y=830（画面高度约 77%），保持单行，两边各留 120 px；毛笔字默认中心仍为 y=540，章节位置不变。移动水印底弧中央下移到约 y=1011，默认避让正文，QA 按每句的实际位置选择显字检测区域。字体保持 Noto Serif SC Black 900，米白 #fffdf6、2 px 深色描边和阴影，字距 2 px。去标点后按 ≤5、6–7、8–9、≥10 字选 166、147、128、112 px，再按含高亮宽度自动缩小。正文和毛笔字去掉这些标点后显示，不能只写标点。
 
@@ -456,7 +456,7 @@ npm run story:qa -- "$run/newer.json" --reference src/cognition/ep08-motion-prop
 
 ## 交给另一个 AI
 
-> 阅读 Yuange-Remotion/STORY.md（尤其第10节）、AGENTS.md 和 story.custom.example.json。根据我提供的真实时间戳、授权素材清单及最终旁白生成一份 version 2 JSON，附两份实际独立对齐证据；旧版仅用于原样复现已有集数。缺时长、文件名或时间戳先向我索取，不编造。按绝对秒给 scenes 写 start、type、src，迁移时保留原有 fx，尤其是首幕 fx 1。静态图保持默认轻推拉，需静止才写 off。微动 micro、实拍 video 原速，禁止循环变速。subtitles 逐句写 type、start、end、text，平叙 body（默认下方居中），开场钩子/重点句 body 加 `"position":"center"`（同组一致）；全局位置用 `subtitleLayout`，单条 body/brush/chapter 可按需加 `position` 预设或 `{"x":...,"y":...}`，金句可用 brush 替换当句，热词只标正文，保留给定 hex，严格遵守上文“完整词语与语义高亮”：先理解前后文，每句只选 0–2 个完整关键语义单元，无重点明确写 `"hot":[]`，禁止截词和机械凑字；交付前逐句审核所有 hot，不能只检查字符串命中。章节另放 chapters 用 chapter，允许跨幕。按意群拆短句，同轨不重叠。财富认知局新集有“好了，这里是财富认知局”时，顶层写 `"outro":"water"`，让“好了”从正文字幕开头起，确保最后一条 end 覆盖完整尾音。只填正文分镜，不重复添加流水或独立尾巴。旧集已展开的收尾镜头原样保留。已有 anim 原样保留。只在指定时选新动效，快句先保可读性。交付时按最终旁白与两份独立时间戳核字、核对 SHA256，按需标注 sfx 并回填真实授权音源；抽样测显字延迟，缺可靠对齐不得出片，不能拿 SRT 或字数估时充当口播时间。遵守字段白名单、可选覆盖及默认模板；执行 npm run story -- check 文件名，修正所有报错并通过真实预览和成片听审再交付。
+> 阅读 Yuange-Remotion/STORY.md（尤其第10节）、AGENTS.md 和 story.custom.example.json。根据我提供的真实时间戳、授权素材清单及最终旁白生成一份 version 2 JSON，附两份实际独立对齐证据；旧版仅用于原样复现已有集数。缺时长、文件名或时间戳先向我索取，不编造。按绝对秒给 scenes 写 start、type、src，迁移时保留原有 fx，尤其是首幕 fx 1。静态图保持默认轻推拉，需静止才写 off。微动 micro、实拍 video 原速，禁止循环变速。subtitles 逐句写 type、start、end、text，平叙 body（新集默认画面中央），开场钩子/重点句 body 加 `"position":"center"`（同组一致）；全局位置用 `subtitleLayout`，单条 body/brush/chapter 可按需加 `position` 预设或 `{"x":...,"y":...}`，金句可用 brush 替换当句，热词只标正文，保留给定 hex，严格遵守上文“完整词语与语义高亮”：先理解前后文，每句只选 0–2 个完整关键语义单元，无重点明确写 `"hot":[]`，禁止截词和机械凑字；交付前逐句审核所有 hot，不能只检查字符串命中。章节另放 chapters 用 chapter，允许跨幕。按意群拆短句，同轨不重叠。财富认知局新集有“好了，这里是财富认知局”时，顶层写 `"outro":"water"`，让“好了”从正文字幕开头起，确保最后一条 end 覆盖完整尾音。只填正文分镜，不重复添加流水或独立尾巴。旧集已展开的收尾镜头原样保留。已有 anim 原样保留。只在指定时选新动效，快句先保可读性。交付时按最终旁白与两份独立时间戳核字、核对 SHA256，按需标注 sfx 并回填真实授权音源；抽样测显字延迟，缺可靠对齐不得出片，不能拿 SRT 或字数估时充当口播时间。遵守字段白名单、可选覆盖及默认模板；执行 npm run story -- check 文件名，修正所有报错并通过真实预览和成片听审再交付。
 
 ## 10. 新版可配置模板 v2（新项目必须遵守；旧版保留）
 
@@ -509,7 +509,7 @@ npm run story:qa -- "$run/newer.json" --reference src/cognition/ep08-motion-prop
 
 ### 10.3 可选模板覆盖：字幕、运镜、转场、叠加、品牌、混音
 
-- 字幕位置：沿用 §5 的 `subtitleLayout`、每句 `position`，普通下方/钩子居中/毛笔居中/小标题顶部保持现状。顶层 `subtitleStyle` 支持 `body`、`hook`、`chapter`，单句正文/章节可写 `style`；优先级：旧默认 → body 或 chapter → 选择 center 的 hook → 单句 style。毛笔继续使用原 `brush` 参数（不是正文 style），保持毛笔画法。
+- 字幕位置：沿用 §5 的 `subtitleLayout`、每句 `position`，新集普通正文、钩子和毛笔居中，小标题顶部；旧版与显式位置保持原样。顶层 `subtitleStyle` 支持 `body`、`hook`、`chapter`，单句正文/章节可写 `style`；优先级：旧默认 → body 或 chapter → 选择 center 的 hook → 单句 style。毛笔继续使用原 `brush` 参数（不是正文 style），保持毛笔画法。
 - 正文字体 `font: "serif"|"sans"`（默认原衬线），`size` 20–200（自适应安全宽高后封顶），`color`、`highlightColor`、`strokeColor` HEX，`strokeWidth` 0–5，`shadowOpacity` 0–1，`weight` 400–900，`letterSpacing` 0–5。高亮指定颜色优先，highlightColor 仅覆盖默认金色。章标题支持 font/size/color/strokeColor/strokeWidth/shadowOpacity/weight/letterSpacing，字号范围 20–72，不支持高亮。既有 anim、animFrames、brush、hot 继续适用。
 - 每幕 `camera`：仅用于 fx=0 或未指定 fx、motion 非 off 的镜头；`zoom` 1–1.35（1.10 表示最大 110%），`cycleSeconds` 1–90（auto/pan 的往返时长），`panX/panY` -1–1（安全范围比例），`focusX/focusY` 0–100（缩放锚点百分比）。默认原自动慢放大/缩小，显式 off 仍关闭。非零 fx 不能同时使用 camera；不能借运镜伪造真实人物微动。原素材时长、尾帧逻辑不变。
 - 每幕 `transition: {"speed":1.2}`：仅非零 fx，speed 0.5–2；数字越大转场越快，默认 1，现有 fx 类型与顺序不变。此参数调入场/展开节奏，不改变素材播放速度。

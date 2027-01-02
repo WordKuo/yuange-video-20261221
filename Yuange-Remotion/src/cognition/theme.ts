@@ -24,6 +24,9 @@ export const fps = 30;
 // 1920×1080 body captions are centered at 76.9% of the frame.
 export const BODY_SUBTITLE_CENTER_Y = 830;
 export const HOOK_SUBTITLE_CENTER_Y = 540;
+// New version-2 stories use centered narration and a lighter original film gradient.
+export const storyBodyDefaultY = (version: 1 | 2) => version === 2 ? HOOK_SUBTITLE_CENTER_Y : BODY_SUBTITLE_CENTER_Y;
+export const NEW_STORY_SHADE_OPACITY = 0.65;
 // Ken Burns 缓慢缩放：展开动画（2.4~3.3s）结束后开始，整章剩余时长内匀速；
 // 奇数章（sceneIndex 偶数）1.0→1.08 放大，偶数章 1.08→1.0 缩小。
 // 展开前停在起始值不跳变；scale 恒 ≥1，配合 overflow hidden 裁切不露边。

@@ -15,12 +15,14 @@ export function CenterSubtitle({
   isOpening,
   sceneStart = 0,
   layout,
+  defaultBodyY,
 }: {
   pages: SubtitlePage[];
   sceneKey?: string;
   isOpening: boolean;
   sceneStart?: number;
   layout?: SubtitleLayout;
+  defaultBodyY?: number;
 }) {
   // Sequence supplies a local frame. Restore its rounded global frame before comparing cue times.
   const { fps } = useVideoConfig(),
@@ -32,7 +34,7 @@ export function CenterSubtitle({
   if (!page) return null;
   const anchor = resolveTextPosition(page.brush ? "brush" : "body",
     page.position ?? (!page.brush && isOpening ? "center" : undefined),
-    layout, page.brush?.y);
+    layout, page.brush?.y, defaultBodyY);
   const { text, marks, colors, size } = subtitleFit(page, sceneKey,
     availableLineWidth(anchor.x), availableBodySize(anchor.y), page.style?.size, page.style?.letterSpacing);
   if (page.brush) return <BrushTitle text={text} style={page.brush} age={t-page.start} anchor={anchor} />;

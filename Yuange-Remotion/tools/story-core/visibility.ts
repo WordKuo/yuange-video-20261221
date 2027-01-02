@@ -6,7 +6,7 @@ import {
   wordGroups,
 } from "../../src/cognition/subtitle-motion";
 import { subtitleFit } from "../../src/cognition/subtitleFit";
-import { BODY_SUBTITLE_CENTER_Y, HOOK_SUBTITLE_CENTER_Y } from "../../src/cognition/theme";
+import { BODY_SUBTITLE_CENTER_Y, HOOK_SUBTITLE_CENTER_Y, storyBodyDefaultY } from "../../src/cognition/theme";
 import { resolveTextPosition, availableLineWidth, availableBodySize } from "../../src/cognition/text-layout";
 import type { Story } from "../../src/cognition/story-types";
 import { frame } from "./validate";
@@ -93,7 +93,7 @@ export function visibility(d: Story, sync: Sync, sample?: Sample) {
     if (s.type !== "body")
       return { cue, anim: "brush", measurement: "unsupported" };
     const anim = s.anim ?? "fade";
-    const anchor = resolveTextPosition("body", s.position, d.subtitleLayout);
+    const anchor = resolveTextPosition("body", s.position, d.subtitleLayout, undefined, storyBodyDefaultY(d.version));
     const { text, marks } = subtitleFit({ ...s, anim }, "global", availableLineWidth(anchor.x), availableBodySize(anchor.y));
     let estimate: number;
     if (isEffect(anim)) {

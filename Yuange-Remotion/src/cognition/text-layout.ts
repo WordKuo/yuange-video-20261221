@@ -12,10 +12,11 @@ export function resolveTextPosition(
   position?: SubtitlePosition,
   layout?: SubtitleLayout,
   legacyBrushY?: number,
+  defaultBodyY = BODY_SUBTITLE_CENTER_Y,
 ): Anchor {
   const base: Anchor = {
     x: 960,
-    y: role === "body" ? BODY_SUBTITLE_CENTER_Y : role === "brush" ? HOOK_SUBTITLE_CENTER_Y : 98,
+    y: role === "body" ? defaultBodyY : role === "brush" ? HOOK_SUBTITLE_CENTER_Y : 98,
   };
   const merge = (a: Anchor, b?: TextAnchor): Anchor => ({
     x: b?.x ?? a.x,
