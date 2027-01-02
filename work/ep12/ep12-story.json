@@ -1,0 +1,902 @@
+{
+  "version": 2,
+  "durationInSeconds": 76.944,
+  "audioSrc": "episodes/ep12/ep12-voice-374.mp3",
+  "chapters": [],
+  "brand": "财富认知局",
+  "notice": "观点解读，非巴菲特原话或原声，仅供参考",
+  "showRec": true,
+  "audioMix": {
+    "voice": 1,
+    "scene": 1,
+    "sfx": 1
+  },
+  "sceneStyle": {
+    "shadeOpacity": 0.65,
+    "continuousBackground": true
+  },
+  "subtitleLayout": {
+    "body": {
+      "x": 960,
+      "y": 540
+    },
+    "hook": {
+      "x": 960,
+      "y": 540
+    }
+  },
+  "scenes": [
+    {
+      "type": "video",
+      "fx": 1,
+      "src": "episodes/ep12/01.mp4",
+      "volume": 0,
+      "start": 0
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep12/05.mp4",
+      "volume": 0,
+      "start": 5,
+      "motion": "off"
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep12/03.mp4",
+      "volume": 0,
+      "start": 7.627,
+      "motion": "off"
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep12/02.mp4",
+      "volume": 0,
+      "start": 10.467,
+      "motion": "off"
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep12/03.mp4",
+      "volume": 0,
+      "start": 15.182,
+      "motion": "off"
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep12/05.mp4",
+      "volume": 0,
+      "start": 19.252,
+      "motion": "off"
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep12/04.mp4",
+      "volume": 0,
+      "start": 20.883,
+      "motion": "off"
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep12/05.mp4",
+      "volume": 0,
+      "start": 25.302,
+      "motion": "off"
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep12/03.mp4",
+      "volume": 0,
+      "start": 29.93,
+      "motion": "off"
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep12/06.mp4",
+      "volume": 0,
+      "start": 32.96,
+      "motion": "off"
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep12/05.mp4",
+      "volume": 0,
+      "start": 36.7,
+      "motion": "off"
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep12/03.mp4",
+      "volume": 0,
+      "start": 41.02,
+      "motion": "off"
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep12/07.mp4",
+      "volume": 0,
+      "start": 44.397,
+      "motion": "off"
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep12/02.mp4",
+      "volume": 0,
+      "start": 49.397,
+      "motion": "off"
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep12/04.mp4",
+      "volume": 0,
+      "start": 54.137,
+      "motion": "off"
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep12/02.mp4",
+      "volume": 0,
+      "start": 58.037,
+      "motion": "off"
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep12/05.mp4",
+      "volume": 0,
+      "start": 61.307,
+      "motion": "off"
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep12/03.mp4",
+      "volume": 0,
+      "start": 65.468,
+      "motion": "off"
+    },
+    {
+      "type": "micro",
+      "fx": 0,
+      "src": "episodes/ep12/05.mp4",
+      "volume": 0,
+      "start": 70.018,
+      "motion": "off"
+    },
+    {
+      "start": 74.4,
+      "type": "micro",
+      "src": "cognition/ep08-motion/closing-water.mp4",
+      "volume": 0.25,
+      "playbackRate": 1,
+      "fx": 0
+    }
+  ],
+  "subtitles": [
+    {
+      "type": "body",
+      "text": "巴菲特说一辈子",
+      "start": 0.09,
+      "end": 1.15,
+      "hot": [],
+      "position": "center"
+    },
+    {
+      "type": "body",
+      "text": "你只需要做对两件事",
+      "start": 1.21,
+      "end": 2.39,
+      "hot": [
+        {
+          "word": "两件事",
+          "color": "gold"
+        }
+      ],
+      "position": "center",
+      "anim": "land",
+      "animFrames": 8
+    },
+    {
+      "type": "body",
+      "text": "就可以很富有",
+      "start": 2.43,
+      "end": 3.12,
+      "hot": [],
+      "position": "center",
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "注意他说的是两件",
+      "start": 3.55,
+      "end": 4.45,
+      "hot": [
+        {
+          "word": "两件",
+          "color": "gold"
+        }
+      ],
+      "position": "center",
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "不是二十件",
+      "start": 4.6,
+      "end": 5.17,
+      "hot": [
+        {
+          "word": "二十件",
+          "color": "cyan"
+        }
+      ],
+      "position": "center",
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "不是两百件",
+      "start": 5.32,
+      "end": 5.98,
+      "hot": [
+        {
+          "word": "两百件",
+          "color": "cyan"
+        }
+      ],
+      "position": "center",
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "因为最顶尖的人都明白",
+      "start": 6.367,
+      "end": 7.527,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "少即是多",
+      "start": 7.627,
+      "end": 8.327,
+      "hot": [
+        {
+          "word": "少即是多",
+          "color": "gold"
+        }
+      ],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "那大多数人的问题在哪",
+      "start": 8.687,
+      "end": 10.007,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "今天追风口明天换赛道",
+      "start": 10.467,
+      "end": 11.907,
+      "hot": [
+        {
+          "word": "风口",
+          "color": "red"
+        },
+        {
+          "word": "赛道",
+          "color": "cyan"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "一辈子瞎忙活",
+      "start": 12.047,
+      "end": 12.937,
+      "hot": [],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "频繁行动是财富的敌人",
+      "start": 13.332,
+      "end": 14.782,
+      "hot": [
+        {
+          "word": "频繁行动",
+          "color": "red"
+        },
+        {
+          "word": "财富的敌人",
+          "color": "red"
+        }
+      ],
+      "anim": "flip",
+      "animFrames": 8
+    },
+    {
+      "type": "body",
+      "text": "如果你一生只有",
+      "start": 15.182,
+      "end": 15.862,
+      "hot": [],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "二十次投资机会",
+      "start": 15.862,
+      "end": 16.692,
+      "hot": [
+        {
+          "word": "二十次投资机会",
+          "color": "cyan"
+        }
+      ],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "你会像对待考试一样",
+      "start": 16.872,
+      "end": 17.882,
+      "hot": [],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "慎重研究等待",
+      "start": 17.882,
+      "end": 19.142,
+      "hot": [
+        {
+          "word": "慎重",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "只在赢面最大的时候出手",
+      "start": 19.252,
+      "end": 20.442,
+      "hot": [
+        {
+          "word": "赢面最大",
+          "color": "gold"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "但现实恰恰相反",
+      "start": 20.883,
+      "end": 21.843,
+      "hot": [],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "大多数人天天交易",
+      "start": 22.023,
+      "end": 23.032,
+      "hot": [
+        {
+          "word": "天天交易",
+          "color": "red"
+        }
+      ],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "今天买明天卖",
+      "start": 23.172,
+      "end": 23.962,
+      "hot": [],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "把股市当赌场",
+      "start": 24.082,
+      "end": 24.883,
+      "hot": [
+        {
+          "word": "赌场",
+          "color": "red"
+        }
+      ],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "巴菲特和芒格可以几年",
+      "start": 25.302,
+      "end": 26.492,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "什么都不做",
+      "start": 26.492,
+      "end": 27.062,
+      "hot": [],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "就坐在那看书思考",
+      "start": 27.212,
+      "end": 28.312,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "他们一生只做两件事",
+      "start": 28.7,
+      "end": 29.79,
+      "hot": [
+        {
+          "word": "两件事",
+          "color": "gold"
+        }
+      ],
+      "anim": "land",
+      "animFrames": 8
+    },
+    {
+      "type": "body",
+      "text": "第一件事",
+      "start": 29.93,
+      "end": 30.44,
+      "hot": [
+        {
+          "word": "第一件事",
+          "color": "gold"
+        }
+      ],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "找到经得起时间检验的生意",
+      "start": 30.5,
+      "end": 32.02,
+      "hot": [
+        {
+          "word": "经得起时间检验",
+          "color": "gold"
+        }
+      ],
+      "anim": "underline",
+      "animFrames": 8
+    },
+    {
+      "type": "body",
+      "text": "越简单越好",
+      "start": 32.11,
+      "end": 32.85,
+      "hot": [],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "就像长江电力",
+      "start": 32.96,
+      "end": 33.84,
+      "hot": [
+        {
+          "word": "长江电力",
+          "color": "gold"
+        }
+      ],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "几十年就干一件事",
+      "start": 33.99,
+      "end": 35.09,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "卖电人人离不开",
+      "start": 35.21,
+      "end": 36.56,
+      "hot": [
+        {
+          "word": "卖电",
+          "color": "cyan"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "经济好它赚钱",
+      "start": 36.7,
+      "end": 37.45,
+      "hot": [],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "经济差它也赚钱",
+      "start": 37.61,
+      "end": 38.53,
+      "hot": [],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "你不用聪明你只需要确定",
+      "start": 38.95,
+      "end": 40.61,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "第二件事更简单",
+      "start": 41.02,
+      "end": 41.86,
+      "hot": [
+        {
+          "word": "第二件事",
+          "color": "gold"
+        }
+      ],
+      "anim": "land",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "简单到没人信买了就别动",
+      "start": 42.02,
+      "end": 43.59,
+      "hot": [
+        {
+          "word": "买了就别动",
+          "color": "green"
+        }
+      ],
+      "anim": "gold"
+    },
+    {
+      "type": "body",
+      "text": "复利需要时间发酵",
+      "start": 43.99,
+      "end": 44.98,
+      "hot": [
+        {
+          "word": "复利",
+          "color": "gold"
+        }
+      ],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "就像酿酒你今天打开尝尝",
+      "start": 45.13,
+      "end": 46.73,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "明天掀开看看",
+      "start": 46.88,
+      "end": 47.65,
+      "hot": [],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "永远等不到那坛好酒",
+      "start": 47.84,
+      "end": 48.95,
+      "hot": [
+        {
+          "word": "好酒",
+          "color": "gold"
+        }
+      ],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "但大多数人怎么做的",
+      "start": 49.397,
+      "end": 50.497,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "股票涨了卖跌了更卖",
+      "start": 50.937,
+      "end": 52.217,
+      "hot": [
+        {
+          "word": "涨了卖",
+          "color": "red"
+        },
+        {
+          "word": "跌了更卖",
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "每天盯盘每一小时刷新",
+      "start": 52.377,
+      "end": 53.717,
+      "hot": [
+        {
+          "word": "盯盘",
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "券商最喜欢这种人",
+      "start": 54.137,
+      "end": 55.187,
+      "hot": [],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "手续费赚得比你收益还多",
+      "start": 55.367,
+      "end": 56.697,
+      "hot": [
+        {
+          "word": "手续费",
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "互联网泡沫时",
+      "start": 57.097,
+      "end": 57.877,
+      "hot": [],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "那些天天交易的人",
+      "start": 58.037,
+      "end": 59.007,
+      "hot": [],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "把法拉利开进去",
+      "start": 59.117,
+      "end": 60.067,
+      "hot": [
+        {
+          "word": "法拉利",
+          "color": "gold"
+        }
+      ],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "自行车骑出来",
+      "start": 60.147,
+      "end": 60.927,
+      "hot": [
+        {
+          "word": "自行车",
+          "color": "cyan"
+        }
+      ],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "而真正赚钱的",
+      "start": 61.307,
+      "end": 62.147,
+      "hot": [],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "从来不是手最快的那个人",
+      "start": 62.317,
+      "end": 63.897,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "是坐得住的那个人",
+      "start": 64.007,
+      "end": 65.027,
+      "hot": [
+        {
+          "word": "坐得住",
+          "color": "gold"
+        }
+      ],
+      "anim": "land",
+      "animFrames": 8
+    },
+    {
+      "type": "body",
+      "text": "所以最聪明的策略",
+      "start": 65.468,
+      "end": 66.578,
+      "hot": []
+    },
+    {
+      "type": "body",
+      "text": "就是减少行动",
+      "start": 66.638,
+      "end": 67.448,
+      "hot": [
+        {
+          "word": "减少行动",
+          "color": "green"
+        }
+      ],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "你不需要很忙",
+      "start": 67.828,
+      "end": 68.568,
+      "hot": [],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "你只需要待在对的位置",
+      "start": 68.758,
+      "end": 69.878,
+      "hot": [
+        {
+          "word": "对的位置",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "type": "body",
+      "text": "然后等",
+      "start": 70.018,
+      "end": 70.438,
+      "hot": [
+        {
+          "word": "等",
+          "color": "gold"
+        }
+      ],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "富人和穷人的差别",
+      "start": 70.848,
+      "end": 71.858,
+      "hot": [],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "从来不是谁更聪明",
+      "start": 71.988,
+      "end": 73.028,
+      "hot": [],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "而是谁更能忍",
+      "start": 73.228,
+      "end": 73.968,
+      "hot": [
+        {
+          "word": "更能忍",
+          "color": "gold"
+        }
+      ],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "这里是财富认知局",
+      "start": 74.4,
+      "end": 75.4,
+      "hot": [],
+      "anim": "focus",
+      "animFrames": 6
+    },
+    {
+      "type": "body",
+      "text": "我们下期再见",
+      "start": 75.58,
+      "end": 76.33,
+      "hot": [],
+      "anim": "focus",
+      "animFrames": 6
+    }
+  ],
+  "quality": {
+    "alignmentSrc": "episodes/ep12/alignment-primary.json",
+    "independentAlignmentSrc": "episodes/ep12/alignment-independent.json",
+    "maxHoldSeconds": 3,
+    "reviewedBoundaries": []
+  },
+  "overlays": [
+    {
+      "type": "badge",
+      "text": "巴菲特实拍 · 观点归纳非原话",
+      "start": 0.09,
+      "end": 5,
+      "x": 960,
+      "y": 825,
+      "size": 34,
+      "color": "#FFFFFF",
+      "background": "#00000070"
+    }
+  ]
+}

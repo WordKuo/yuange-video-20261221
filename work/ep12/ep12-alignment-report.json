@@ -1,0 +1,386 @@
+{
+  "audioSha256": "86769414f6475d5c84cdeb011833c59dc0fa7a98c890346a05666a04e78dff14",
+  "audioDuration": 76.944,
+  "cues": 62,
+  "maxDelta": 0.133,
+  "deltas": [
+    {
+      "cue": 0,
+      "text": "巴菲特说一辈子",
+      "startDelta": 0.05,
+      "endDelta": 0.05
+    },
+    {
+      "cue": 1,
+      "text": "你只需要做对两件事",
+      "startDelta": 0.07,
+      "endDelta": 0.11
+    },
+    {
+      "cue": 2,
+      "text": "就可以很富有",
+      "startDelta": 0.09,
+      "endDelta": 0.02
+    },
+    {
+      "cue": 3,
+      "text": "注意他说的是两件",
+      "startDelta": 0.05,
+      "endDelta": 0.05
+    },
+    {
+      "cue": 4,
+      "text": "不是二十件",
+      "startDelta": 0.04,
+      "endDelta": 0.05
+    },
+    {
+      "cue": 5,
+      "text": "不是两百件",
+      "startDelta": 0.06,
+      "endDelta": 0.04
+    },
+    {
+      "cue": 6,
+      "text": "因为最顶尖的人都明白",
+      "startDelta": 0.053,
+      "endDelta": 0.047
+    },
+    {
+      "cue": 7,
+      "text": "少即是多",
+      "startDelta": 0.133,
+      "endDelta": 0.087
+    },
+    {
+      "cue": 8,
+      "text": "那大多数人的问题在哪",
+      "startDelta": 0.073,
+      "endDelta": 0.047
+    },
+    {
+      "cue": 9,
+      "text": "今天追风口明天换赛道",
+      "startDelta": 0.093,
+      "endDelta": 0.047
+    },
+    {
+      "cue": 10,
+      "text": "一辈子瞎忙活",
+      "startDelta": 0.093,
+      "endDelta": 0.037
+    },
+    {
+      "cue": 11,
+      "text": "频繁行动是财富的敌人",
+      "startDelta": 0.088,
+      "endDelta": 0.042
+    },
+    {
+      "cue": 12,
+      "text": "如果你一生只有",
+      "startDelta": 0.078,
+      "endDelta": 0.002
+    },
+    {
+      "cue": 13,
+      "text": "二十次投资机会",
+      "startDelta": 0.078,
+      "endDelta": 0.052
+    },
+    {
+      "cue": 14,
+      "text": "你会像对待考试一样",
+      "startDelta": 0.048,
+      "endDelta": 0.022
+    },
+    {
+      "cue": 15,
+      "text": "慎重研究等待",
+      "startDelta": 0.118,
+      "endDelta": 0.102
+    },
+    {
+      "cue": 16,
+      "text": "只在赢面最大的时候出手",
+      "startDelta": 0.068,
+      "endDelta": 0.022
+    },
+    {
+      "cue": 17,
+      "text": "但现实恰恰相反",
+      "startDelta": 0.037,
+      "endDelta": 0.043
+    },
+    {
+      "cue": 18,
+      "text": "大多数人天天交易",
+      "startDelta": 0.057,
+      "endDelta": 0.052
+    },
+    {
+      "cue": 19,
+      "text": "今天买明天卖",
+      "startDelta": 0.088,
+      "endDelta": 0.062
+    },
+    {
+      "cue": 20,
+      "text": "把股市当赌场",
+      "startDelta": 0.058,
+      "endDelta": 0.063
+    },
+    {
+      "cue": 21,
+      "text": "巴菲特和芒格可以几年",
+      "startDelta": 0.038,
+      "endDelta": 0.032
+    },
+    {
+      "cue": 22,
+      "text": "什么都不做",
+      "startDelta": 0.128,
+      "endDelta": 0.062
+    },
+    {
+      "cue": 23,
+      "text": "就坐在那看书思考",
+      "startDelta": 0.068,
+      "endDelta": 0.092
+    },
+    {
+      "cue": 24,
+      "text": "他们一生只做两件事",
+      "startDelta": 0.04,
+      "endDelta": 0.07
+    },
+    {
+      "cue": 25,
+      "text": "第一件事",
+      "startDelta": 0.09,
+      "endDelta": 0.12
+    },
+    {
+      "cue": 26,
+      "text": "找到经得起时间检验的生意",
+      "startDelta": 0.06,
+      "endDelta": 0.08
+    },
+    {
+      "cue": 27,
+      "text": "越简单越好",
+      "startDelta": 0.09,
+      "endDelta": 0.07
+    },
+    {
+      "cue": 28,
+      "text": "就像长江电力",
+      "startDelta": 0.08,
+      "endDelta": 0.1
+    },
+    {
+      "cue": 29,
+      "text": "几十年就干一件事",
+      "startDelta": 0.09,
+      "endDelta": 0.09
+    },
+    {
+      "cue": 30,
+      "text": "卖电人人离不开",
+      "startDelta": 0.09,
+      "endDelta": 0.12
+    },
+    {
+      "cue": 31,
+      "text": "经济好它赚钱",
+      "startDelta": 0.08,
+      "endDelta": 0.07
+    },
+    {
+      "cue": 32,
+      "text": "经济差它也赚钱",
+      "startDelta": 0.07,
+      "endDelta": 0.05
+    },
+    {
+      "cue": 33,
+      "text": "你不用聪明你只需要确定",
+      "startDelta": 0.05,
+      "endDelta": 0.01
+    },
+    {
+      "cue": 34,
+      "text": "第二件事更简单",
+      "startDelta": 0.06,
+      "endDelta": 0.06
+    },
+    {
+      "cue": 35,
+      "text": "简单到没人信买了就别动",
+      "startDelta": 0.1,
+      "endDelta": 0.05
+    },
+    {
+      "cue": 36,
+      "text": "复利需要时间发酵",
+      "startDelta": 0.11,
+      "endDelta": 0.06
+    },
+    {
+      "cue": 37,
+      "text": "就像酿酒你今天打开尝尝",
+      "startDelta": 0.09,
+      "endDelta": 0.05
+    },
+    {
+      "cue": 38,
+      "text": "明天掀开看看",
+      "startDelta": 0.06,
+      "endDelta": 0.05
+    },
+    {
+      "cue": 39,
+      "text": "永远等不到那坛好酒",
+      "startDelta": 0.06,
+      "endDelta": 0.01
+    },
+    {
+      "cue": 40,
+      "text": "但大多数人怎么做的",
+      "startDelta": 0.043,
+      "endDelta": 0.037
+    },
+    {
+      "cue": 41,
+      "text": "股票涨了卖跌了更卖",
+      "startDelta": 0.063,
+      "endDelta": 0.077
+    },
+    {
+      "cue": 42,
+      "text": "每天盯盘每一小时刷新",
+      "startDelta": 0.063,
+      "endDelta": 0.017
+    },
+    {
+      "cue": 43,
+      "text": "券商最喜欢这种人",
+      "startDelta": 0.103,
+      "endDelta": 0.067
+    },
+    {
+      "cue": 44,
+      "text": "手续费赚得比你收益还多",
+      "startDelta": 0.113,
+      "endDelta": 0.097
+    },
+    {
+      "cue": 45,
+      "text": "互联网泡沫时",
+      "startDelta": 0.043,
+      "endDelta": 0.097
+    },
+    {
+      "cue": 46,
+      "text": "那些天天交易的人",
+      "startDelta": 0.063,
+      "endDelta": 0.067
+    },
+    {
+      "cue": 47,
+      "text": "把法拉利开进去",
+      "startDelta": 0.063,
+      "endDelta": 0.067
+    },
+    {
+      "cue": 48,
+      "text": "自行车骑出来",
+      "startDelta": 0.093,
+      "endDelta": 0.027
+    },
+    {
+      "cue": 49,
+      "text": "而真正赚钱的",
+      "startDelta": 0.053,
+      "endDelta": 0.027
+    },
+    {
+      "cue": 50,
+      "text": "从来不是手最快的那个人",
+      "startDelta": 0.083,
+      "endDelta": 0.077
+    },
+    {
+      "cue": 51,
+      "text": "是坐得住的那个人",
+      "startDelta": 0.073,
+      "endDelta": 0.047
+    },
+    {
+      "cue": 52,
+      "text": "所以最聪明的策略",
+      "startDelta": 0.072,
+      "endDelta": 0.078
+    },
+    {
+      "cue": 53,
+      "text": "就是减少行动",
+      "startDelta": 0.082,
+      "endDelta": 0.028
+    },
+    {
+      "cue": 54,
+      "text": "你不需要很忙",
+      "startDelta": 0.052,
+      "endDelta": 0.088
+    },
+    {
+      "cue": 55,
+      "text": "你只需要待在对的位置",
+      "startDelta": 0.082,
+      "endDelta": 0.058
+    },
+    {
+      "cue": 56,
+      "text": "然后等",
+      "startDelta": 0.062,
+      "endDelta": 0.078
+    },
+    {
+      "cue": 57,
+      "text": "富人和穷人的差别",
+      "startDelta": 0.092,
+      "endDelta": 0.078
+    },
+    {
+      "cue": 58,
+      "text": "从来不是谁更聪明",
+      "startDelta": 0.112,
+      "endDelta": 0.008
+    },
+    {
+      "cue": 59,
+      "text": "而是谁更能忍",
+      "startDelta": 0.032,
+      "endDelta": 0.048
+    },
+    {
+      "cue": 60,
+      "text": "这里是财富认知局",
+      "startDelta": 0.06,
+      "endDelta": 0.1
+    },
+    {
+      "cue": 61,
+      "text": "我们下期再见",
+      "startDelta": 0.04,
+      "endDelta": 0.03
+    }
+  ],
+  "models": {
+    "primary": "https://huggingface.co/mnaoizyyy/charsiu-js-models/tree/d22b7e9b99d5fb2bed3e10fa8014917c2a4403dd/zh_xlsr_fc_10ms",
+    "independent": "https://huggingface.co/parseh/aligner-zh/tree/920ed68179700a9380364a119744e046e04fb14d"
+  },
+  "diagnostic": "faster-whisper small CPU int8, independent ASR full track and excerpt 44–49.2 / 50.7–54; ASR is diagnostic only",
+  "sourceAudio": "exact user supplied ep12-voice-374.mp3, no respeed"
+}
